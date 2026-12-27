@@ -353,7 +353,7 @@
       if (e.key === "Enter") queryMember();
     });
 
-    // 跨表查詢志工系統 2026 年總時數
+    // 跨表查詢志工系統 2026 年（民國 115 年）總時數
     async function fetch2026VolunteerHours(name) {
       const hoursEl = document.getElementById("pHours");
       const subEl = document.getElementById("pHoursSub");
@@ -361,40 +361,19 @@
       subEl.textContent = "";
 
       try {
-        // 呼叫既有志工系統查詢 API
-        const res = await fetch(`${VOLUNTEER_API_URL}?action=query&name=${encodeURIComponent(name)}`);
+        const url = `${VOLUNTEER_API_URL}?action=queryHours&name=${encodeURIComponent(name)}&year=2026`;
+        const res = await fetch(url);
         const json = await res.json();
 
-        let total2026 = 0;
-        let foundAny = false;
+        if (json && json.ok) {
+          const h = Number(json.totalHours) || 0;
+          const m = Number(json.totalMins) || 0;
+          hoursEl.textContent = m > 0 ? `${h} 小時 ${m} 分` : `${h} 小時`;
 
-        if (json && json.ok !== false) {
-          // 相容常見回傳格式：byYear / summary / records / data
-          if (json.byYear && json.byYear["2026"] !== undefined) {
-            total2026 = Number(json.byYear["2026"]) || 0;
-            foundAny = true;
-          } else if (json.summary && json.summary["2026"] !== undefined) {
-            total2026 = Number(json.summary["2026"]) || 0;
-            foundAny = true;
-          } else if (Array.isArray(json.records || json.data)) {
-            const list = json.records || json.data;
-            list.forEach(r => {
-              const dateStr = String(r.date || r.服務日期 || r.日期 || "");
-              const yearStr = String(r.year || r.年度 || "");
-              if (dateStr.includes("2026") || yearStr.includes("2026") || yearStr === "115") {
-                total2026 += Number(r.hours || r.時數 || r.總時數 || 0);
-                foundAny = true;
-              }
-            });
-          } else if (json.totalHours !== undefined) {
-            total2026 = Number(json.totalHours) || 0;
-            foundAny = true;
-          }
-        }
-
-        if (foundAny) {
-          hoursEl.textContent = `${total2026} 小時`;
-          subEl.textContent = "同步自志工系統";
+          const mohwH = Number(json.mohwHours) || 0;
+          const mohwM = Number(json.mohwMins) || 0;
+          const mohwText = mohwM > 0 ? `${mohwH}h${mohwM}m` : `${mohwH}h`;
+          subEl.textContent = `同步自志工系統（衛福部 ${mohwText}）`;
         } else {
           hoursEl.textContent = "0 小時";
           subEl.textContent = "2026 尚無紀錄";
