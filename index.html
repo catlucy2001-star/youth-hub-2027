@@ -3,171 +3,333 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 青年活動整合平台</title>
+  <title>2027 青年修辦任務牆｜活動整合平台</title>
   <style>
+    /* =========================================
+       方案 A：典雅水墨・仙俠榜單風（CSS 主題變數）
+       之後要換成 B/C/E/F 風格，只需調整這裡即可
+    ========================================= */
     :root {
-      --primary: #b91c1c;
-      --primary-light: #fef2f2;
-      --accent: #0f766e;
-      --accent-light: #f0fdfa;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --bg: #f6f2e9;           /* 宣紙米白底 */
+      --card: #fffdf9;         /* 卷軸卡片白 */
+      --primary: #2d4739;      /* 松墨綠（主色） */
+      --primary-light: #e8efe9;
+      --seal: #a8322d;         /* 硃砂紅（印章色） */
+      --seal-light: #f9ebe9;
+      --gold: #b88b3a;         /* 泥金（邊框/重點色） */
+      --gold-light: #f7f0e1;
+      --text: #2c241b;         /* 濃墨字 */
+      --muted: #6b5e4f;        /* 淡墨字 */
+      --border: #d9cbb2;       /* 宣紙金邊 */
     }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
-      background: var(--bg);
+      font-family: "Noto Serif TC", "PingFang TC", "Microsoft JhengHei", serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 20% 0%, rgba(184, 139, 58, 0.08), transparent 40%),
+                        radial-gradient(circle at 80% 100%, rgba(45, 71, 57, 0.08), transparent 40%);
       color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 40px;
+      line-height: 1.55;
+      padding-bottom: 48px;
     }
+
+    /* 頂部標題區 */
     header {
-      background: linear-gradient(135deg, #991b1b, #b91c1c);
-      color: #fff;
-      padding: 20px 16px;
+      background: linear-gradient(135deg, #1f3328 0%, #2d4739 100%);
+      color: #fffdf9;
+      padding: 24px 16px 20px;
       text-align: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 3px 12px rgba(44, 36, 27, 0.18);
     }
-    header h1 { margin: 0; font-size: 1.25rem; letter-spacing: 0.5px; }
-    header p { margin: 6px 0 0; font-size: 0.88rem; opacity: 0.92; }
-    .container { max-width: 560px; margin: 16px auto; padding: 0 14px; }
+    header h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: 2px;
+      font-weight: 700;
+    }
+    header p {
+      margin: 6px 0 0;
+      font-size: 0.88rem;
+      color: #e6d8be;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      max-width: 580px;
+      margin: 18px auto;
+      padding: 0 14px;
+    }
+
+    /* 通用宣紙卡片 */
     .card {
       background: var(--card);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      margin-bottom: 16px;
+      box-shadow: 0 3px 10px rgba(44, 36, 27, 0.06);
       border: 1px solid var(--border);
+      position: relative;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(184, 139, 58, 0.25);
+      border-radius: 9px;
+      pointer-events: none;
     }
     .card h2 {
       margin: 0 0 12px;
-      font-size: 1.05rem;
+      font-size: 1.12rem;
       display: flex;
       align-items: center;
-      gap: 6px;
-      color: #0f172a;
+      justify-content: space-between;
+      color: var(--primary);
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 8px;
+      letter-spacing: 0.5px;
     }
+
+    /* 任務牆專用樣式 */
+    .board-subtitle {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: normal;
+      letter-spacing: 0;
+    }
+    .mission-card {
+      background: #fffcf5;
+      border: 1px solid #d7c7a9;
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .mission-card.highlight {
+      border-left-color: var(--seal);
+      background: #fdf9f5;
+    }
+    .mission-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .mission-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+    .seal-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--seal);
+      border: 1px solid var(--seal);
+      background: var(--seal-light);
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+    }
+    .seal-tag.open {
+      color: var(--primary);
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .seal-tag.gold {
+      color: #8a6420;
+      border-color: var(--gold);
+      background: var(--gold-light);
+    }
+    .mission-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .mission-meta strong {
+      color: var(--text);
+    }
+    .mission-reward {
+      font-size: 0.82rem;
+      color: #8a6420;
+      background: var(--gold-light);
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-top: 4px;
+    }
+    .mission-actions {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* 表單與按鈕 */
     .row { display: flex; gap: 8px; }
     input[type="text"], select {
       width: 100%;
       padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
+      border: 1px solid #cbbba0;
+      border-radius: 8px;
       font-size: 0.95rem;
       background: #fff;
+      color: var(--text);
+      font-family: inherit;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(45, 71, 57, 0.15);
     }
     button, .btn-link {
       display: inline-block;
       text-align: center;
       text-decoration: none;
       border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 0.95rem;
-      font-weight: 600;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: opacity 0.2s;
+      transition: opacity 0.2s, transform 0.1s;
+      font-family: inherit;
     }
-    button:active, .btn-link:active { opacity: 0.85; }
+    button:active, .btn-link:active { opacity: 0.85; transform: scale(0.98); }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-accent { background: var(--accent); color: #fff; width: 100%; padding: 12px; }
+    .btn-seal { background: var(--seal); color: #fff; }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 6px 12px;
+      font-size: 0.84rem;
+    }
     .btn-checkin {
-      background: linear-gradient(135deg, #0f766e, #0d9488);
+      background: linear-gradient(135deg, #2d4739, #3c5f4c);
       color: #fff;
       width: 100%;
-      padding: 13px 16px;
-      font-size: 1rem;
-      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+      padding: 12px 16px;
+      font-size: 0.98rem;
+      border: 1px solid var(--gold);
     }
+
     .badge {
       display: inline-block;
       padding: 2px 8px;
-      border-radius: 999px;
+      border-radius: 4px;
       font-size: 0.78rem;
-      font-weight: 600;
-      background: var(--accent-light);
-      color: var(--accent);
+      font-weight: 700;
+      background: var(--primary-light);
+      color: var(--primary);
       margin-right: 6px;
+      border: 1px solid #c3d4c7;
     }
     .info-box {
-      background: #f8fafc;
+      background: #f9f6ee;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 8px;
       padding: 12px;
       font-size: 0.9rem;
       margin-top: 10px;
     }
     .info-box div { margin-bottom: 4px; }
+
+    /* 新春團拜表演選項 */
     .group-option {
       display: flex;
       align-items: flex-start;
       gap: 10px;
       padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 8px;
       margin-bottom: 8px;
       cursor: pointer;
+      background: #fff;
     }
     .group-option input { margin-top: 4px; transform: scale(1.15); }
-    .group-option strong { display: block; font-size: 0.95rem; }
+    .group-option strong { display: block; font-size: 0.95rem; color: var(--primary); }
     .group-option span { font-size: 0.8rem; color: var(--muted); }
+
     .link-card {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px;
+      padding: 11px 12px;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 8px;
       margin-bottom: 8px;
       text-decoration: none;
       color: inherit;
       background: #fff;
     }
-    .link-card:hover { border-color: var(--primary); background: var(--primary-light); }
-    .link-card .title { font-weight: 600; font-size: 0.95rem; }
+    .link-card:hover { border-color: var(--gold); background: var(--gold-light); }
+    .link-card .title { font-weight: 700; font-size: 0.94rem; color: var(--primary); }
     .link-card .meta { font-size: 0.8rem; color: var(--muted); }
+
     .hidden { display: none; }
     .status-msg {
       margin-top: 10px;
       padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 500;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
     }
-    .status-ok { background: #dcfce7; color: #166534; }
-    .status-err { background: #fee2e2; color: #991b1b; }
+    .status-ok { background: var(--primary-light); color: var(--primary); border: 1px solid #b5ccb9; }
+    .status-err { background: var(--seal-light); color: var(--seal); border: 1px solid #e2b4b0; }
     label.field-label { display: block; font-size: 0.84rem; color: var(--muted); margin: 10px 0 4px; }
+
     .checkin-box {
-      background: var(--accent-light);
-      border: 1px solid #99f6e4;
-      border-radius: 12px;
+      background: #f3f6f4;
+      border: 1px dashed #9fb3a5;
+      border-radius: 10px;
       padding: 14px;
       text-align: center;
     }
     .checkin-box p {
       margin: 0 0 10px;
-      font-size: 0.86rem;
-      color: #115e59;
+      font-size: 0.85rem;
+      color: var(--primary);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 12px;
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>🧧 2027 青年活動整合平台</h1>
-    <p>新春團拜・冬令營・青年小會師・串連志工打卡</p>
+    <h1>2027 青年修辦任務牆</h1>
+    <p>佛堂修仙歷練榜・積功累德・志在聖賢</p>
   </header>
 
   <div class="container">
-    <!-- 步驟一：查詢姓名 / 建檔 -->
+    <!-- 一、公告欄：當前修仙任務牆 -->
     <div class="card">
-      <h2>① 青年通行證查詢（免重填）</h2>
-      <p style="margin:0 0 10px;font-size:0.86rem;color:var(--muted);">
-        輸入姓名即可代入舊資料與歷年足跡；第一次參加的新夥伴會自動開啟建檔表單。
+      <h2>
+        <span>📜 當前修仙任務（公布欄）</span>
+        <span class="board-subtitle">點選任務可查看／報名</span>
+      </h2>
+      <div id="missionBoard">
+        <!-- 由 JavaScript 動態產生（內建 2027 春季預覽任務 + 自動讀取後台活動） -->
+        <div style="font-size:0.86rem;color:var(--muted);">任務榜單載入中...</div>
+      </div>
+    </div>
+
+    <!-- 二、青年通行證查詢（角色資料） -->
+    <div class="card" id="passportCard">
+      <h2>① 青年通行證（角色資料）</h2>
+      <p style="margin:0 0 10px;font-size:0.85rem;color:var(--muted);">
+        輸入中文姓名即可代入舊資料與歷年足跡；新夥伴會自動開啟簡易建檔。
       </p>
       <div class="row">
         <input type="text" id="searchName" placeholder="請輸入中文姓名（例如：王小明）" />
@@ -207,7 +369,7 @@
 
       <!-- 新人建檔表單 -->
       <div id="newMemberBox" class="info-box hidden">
-        <div style="font-weight:600;color:var(--primary);margin-bottom:6px;">✨ 查無資料，請填寫新人簡易建檔：</div>
+        <div style="font-weight:700;color:var(--seal);margin-bottom:6px;">✨ 查無資料，請填寫新人簡易建檔：</div>
         <label class="field-label">所屬區域</label>
         <select id="newArea">
           <option value="C0.雙溪">C0.雙溪</option>
@@ -234,13 +396,23 @@
         <label class="field-label">手機末 3 碼（選填）</label>
         <input type="text" id="newPhone" maxlength="3" placeholder="例如：123" />
       </div>
+
+      <!-- 單純更新資料時的送出按鈕 -->
+      <div id="updateOnlyBtnWrap" class="hidden" style="margin-top:12px;">
+        <button class="btn-outline" style="width:100%;padding:10px;" onclick="toggleActionSection()">展開「新春團拜表演」組別報名 ▼</button>
+      </div>
     </div>
 
-    <!-- 步驟二：新春團拜報名 -->
+    <!-- 三、新春團拜報名（收合區，查完姓名或點擊任務卡後展開） -->
     <div id="actionSection" class="card hidden">
-      <h2>② 新春團拜表演報名</h2>
+      <h2>
+        <span>② 新春團拜表演報名</span>
+        <button class="btn-outline" style="padding:2px 8px;font-size:0.78rem;" onclick="toggleActionSection(false)">收起</button>
+      </h2>
 
-      <div style="font-size:0.88rem;font-weight:600;margin-bottom:6px;">🎤 勾選欲參加的表演組別（可複選，僅更新資料可略過）</div>
+      <div style="font-size:0.86rem;font-weight:700;color:var(--muted);margin-bottom:8px;">
+        🎤 勾選欲參加的表演組別（可複選，僅更新資料可略過）
+      </div>
       <label class="group-option">
         <input type="checkbox" name="perfGroup" value="手語" />
         <div><strong>🙌 手語</strong><span>招集人：王裕熹助理、簡瑜廷、李惠萍及各區種子</span></div>
@@ -262,28 +434,32 @@
       <input type="text" id="actNote" placeholder="選填" />
 
       <div style="margin-top:14px;">
-        <button class="btn-accent" id="btnSubmit" onclick="handleSubmit()">送出報名 / 更新個人資料</button>
+        <button class="btn-seal" style="width:100%;padding:12px;" id="btnSubmit" onclick="handleSubmit()">送出報名 / 更新個人資料</button>
       </div>
       <div id="submitMsg"></div>
     </div>
 
-    <!-- 步驟三：直接串連既有志工時數打卡系統 -->
+    <!-- 四、志工時數簽到打卡（統一入口） -->
     <div class="card">
       <h2>⏱ 志工時數簽到打卡（統一入口）</h2>
       <div class="checkin-box">
-        <p>志工時數已統一整合至專用打卡系統，請直接點擊下方按鈕進行簽到／簽退打卡，避免重複紀錄。</p>
+        <p>正式志工服務時數已統一整合至專用系統，請直接點擊下方按鈕前往打卡或查詢。</p>
         <a id="checkinLinkBtn" href="https://catlucy2001-star.github.io/volunteer-checkin-2027/" target="_blank" class="btn-link btn-checkin">
           前往志工時數打卡系統 →
         </a>
       </div>
     </div>
 
-    <!-- 步驟四：整年度串連活動外部連結 -->
+    <!-- 五、整年度串連活動外部連結 -->
     <div class="card">
       <h2>③ 年度活動串連專區</h2>
       <div id="externalLinks">
         <div style="font-size:0.86rem;color:var(--muted);">載入中...</div>
       </div>
+    </div>
+
+    <div class="footer-note">
+      ※ 任務牆目前為「方案 A：典雅水墨・仙俠榜單風」第一版預覽
     </div>
   </div>
 
@@ -294,8 +470,113 @@
     let currentMember = null;
     let isNewMember = false;
 
-    // 載入後台開啟的外部活動連結（忽略「打卡」類別，避免重複）
+    // 內建 2027 預覽任務（未來可直接從試算表新增/覆蓋）
+    const DEFAULT_MISSIONS = [
+      {
+        title: "【任務 01】1/3(日) 壇主班＋新春團拜團練",
+        tag: "可接取",
+        tagClass: "open",
+        level: "入門初心（全員可接）",
+        place: "先天道院（13:15 壇主班｜14:00 團練）",
+        reward: "道氣值 +10｜福慧資糧 +1",
+        actionType: "signup"
+      },
+      {
+        title: "【任務 02】1/10(日) 新春團拜團練",
+        tag: "可接取",
+        tagClass: "open",
+        level: "同修合力（全員可接）",
+        place: "忠恕道院（13:00）",
+        reward: "道氣值 +10｜團隊凝聚 +1",
+        actionType: "signup"
+      },
+      {
+        title: "【任務 03】1/23-24 百孝經冬令營",
+        tag: "隊輔歷練",
+        tagClass: "gold",
+        level: "護法精進（限學青／社青幹部）",
+        place: "三峽區",
+        reward: "護法印記｜德性修持 +1",
+        actionType: "none"
+      },
+      {
+        title: "【任務 04】1/30(六) 新春團拜團練",
+        tag: "可接取",
+        tagClass: "open",
+        level: "同修合力（全員可接）",
+        place: "中和堂（09:00）",
+        reward: "道氣值 +10｜演練圓滿 +1",
+        actionType: "signup"
+      },
+      {
+        title: "【任務 05】2/9(二) 大年初四全真團練",
+        tag: "清口限定",
+        tagClass: "",
+        level: "需達【清口圓滿】境界方可接取",
+        place: "忠恕道院（時間待確認）",
+        reward: "道氣值 +15｜團隊圓滿",
+        actionType: "none"
+      },
+      {
+        title: "【仙職挑戰】2028 年度幹部晉升考核",
+        tag: "仙職考驗",
+        tagClass: "",
+        level: "2027 年度出席率達 80% 以上（含全勤鼓勵）",
+        place: "全年度累計考核",
+        reward: "解鎖 2028 年儲備幹部資格",
+        highlight: true,
+        actionType: "none"
+      }
+    ];
+
+    function renderMissionBoard(extraActivities = []) {
+      const board = document.getElementById('missionBoard');
+      board.innerHTML = '';
+
+      DEFAULT_MISSIONS.forEach(m => {
+        const div = document.createElement('div');
+        div.className = 'mission-card' + (m.highlight ? ' highlight' : '');
+        div.innerHTML = `
+          <div class="mission-top">
+            <div class="mission-title">${m.title}</div>
+            <span class="seal-tag ${m.tagClass || ''}">${m.tag}</span>
+          </div>
+          <div class="mission-meta"><strong>接取境界：</strong>${m.level}</div>
+          <div class="mission-meta"><strong>地點時間：</strong>${m.place}</div>
+          <div class="mission-reward">✨ 修行獎勵：${m.reward}</div>
+          ${m.actionType === 'signup' ? `
+            <div class="mission-actions">
+              <button class="btn-outline" onclick="jumpToSignup()">我要報名／選組別 →</button>
+            </div>
+          ` : ''}
+        `;
+        board.appendChild(div);
+      });
+    }
+
+    function jumpToSignup() {
+      const sec = document.getElementById('actionSection');
+      sec.classList.remove('hidden');
+      if (!currentMember) {
+        document.getElementById('passportCard').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('searchName').focus();
+      } else {
+        sec.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function toggleActionSection(forceShow) {
+      const sec = document.getElementById('actionSection');
+      if (typeof forceShow === 'boolean') {
+        sec.classList.toggle('hidden', !forceShow);
+      } else {
+        sec.classList.toggle('hidden');
+      }
+    }
+
+    // 載入後台開啟的外部活動連結
     async function loadActivities() {
+      renderMissionBoard();
       try {
         const res = await fetch(`${API_URL}?action=getActivities`);
         const json = await res.json();
@@ -306,7 +587,6 @@
 
         json.data.forEach(act => {
           if (act.type === '外部連結') {
-            // 若後台也填了 volunteer-checkin-2027，避免與上方大按鈕重複顯示
             if (act.url && act.url.includes('volunteer-checkin-2027')) return;
 
             const a = document.createElement('a');
@@ -318,7 +598,7 @@
                 <div class="title">${act.name}</div>
                 <div class="meta">${act.date}｜${act.location}</div>
               </div>
-              <span style="color:var(--primary);font-weight:700;">前往 →</span>
+              <span style="color:var(--seal);font-weight:700;">前往 →</span>
             `;
             linksDiv.appendChild(a);
           }
@@ -365,7 +645,7 @@
 
           document.getElementById('memberBox').classList.remove('hidden');
           document.getElementById('newMemberBox').classList.add('hidden');
-          msg.innerHTML = '<div class="status-msg status-ok">已找到您的通行證資料！請直接勾選下方項目。</div>';
+          msg.innerHTML = '<div class="status-msg status-ok">已找到您的通行證資料！可點下方按鈕展開表演報名。</div>';
         } else {
           currentMember = { name };
           isNewMember = true;
@@ -373,6 +653,7 @@
           document.getElementById('newMemberBox').classList.remove('hidden');
           msg.innerHTML = '';
         }
+        document.getElementById('updateOnlyBtnWrap').classList.remove('hidden');
         document.getElementById('actionSection').classList.remove('hidden');
       } catch (e) {
         msg.innerHTML = '<div class="status-msg status-err">連線失敗，請確認網路或稍後再試。</div>';
@@ -387,7 +668,6 @@
       msg.innerHTML = '';
 
       try {
-        // 1. 新人建檔 或 舊人更新班別/手機末3碼
         const regPayload = isNewMember ? {
           action: 'registerOrUpdate',
           name: currentMember.name,
@@ -410,7 +690,6 @@
         const regJson = await regRes.json();
         const finalId = regJson.id || (currentMember && currentMember.id);
 
-        // 2. 寫入新春團拜報名（doCheckin 固定為 false，志工打卡統一導流至 volunteer-checkin-2027）
         const groups = [...document.querySelectorAll('input[name="perfGroup"]:checked')].map(el => el.value);
         if (groups.length > 0) {
           const actPayload = {
@@ -436,7 +715,7 @@
           <div class="status-msg status-ok">
             ✅ 已完成！編號：${finalId}${groups.length > 0 ? `（已登記：${groups.join('、')}）` : '（個人資料已更新）'}
             <div style="margin-top:8px;">
-              <a href="${VOLUNTEER_CHECKIN_URL}" target="_blank" style="color:#0f766e;font-weight:700;text-decoration:underline;">
+              <a href="${VOLUNTEER_CHECKIN_URL}" target="_blank" style="color:var(--primary);font-weight:700;text-decoration:underline;">
                 👉 立即前往志工時數打卡系統簽到 →
               </a>
             </div>
