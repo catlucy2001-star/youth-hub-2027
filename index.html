@@ -35,7 +35,6 @@
       padding-bottom: 48px;
     }
 
-    /* 頂部標題區 */
     header {
       background: linear-gradient(135deg, #1f3328 0%, #2d4739 100%);
       color: #fffdf9;
@@ -63,7 +62,6 @@
       padding: 0 14px;
     }
 
-    /* 通用宣紙卡片 */
     .card {
       background: var(--card);
       border-radius: 12px;
@@ -93,9 +91,8 @@
       letter-spacing: 0.5px;
     }
 
-    /* 任務牆專用樣式 */
     .board-subtitle {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
       font-weight: normal;
       letter-spacing: 0;
@@ -170,7 +167,6 @@
       flex-wrap: wrap;
     }
 
-    /* 表單與按鈕 */
     .row { display: flex; gap: 8px; }
     input[type="text"], select {
       width: 100%;
@@ -241,7 +237,6 @@
     }
     .info-box div { margin-bottom: 4px; }
 
-    /* 新春團拜表演選項 */
     .group-option {
       display: flex;
       align-items: flex-start;
@@ -256,22 +251,6 @@
     .group-option input { margin-top: 4px; transform: scale(1.15); }
     .group-option strong { display: block; font-size: 0.95rem; color: var(--primary); }
     .group-option span { font-size: 0.8rem; color: var(--muted); }
-
-    .link-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      margin-bottom: 8px;
-      text-decoration: none;
-      color: inherit;
-      background: #fff;
-    }
-    .link-card:hover { border-color: var(--gold); background: var(--gold-light); }
-    .link-card .title { font-weight: 700; font-size: 0.94rem; color: var(--primary); }
-    .link-card .meta { font-size: 0.8rem; color: var(--muted); }
 
     .hidden { display: none; }
     .status-msg {
@@ -313,14 +292,13 @@
   </header>
 
   <div class="container">
-    <!-- 一、公告欄：當前修仙任務牆 -->
+    <!-- 一、公告欄：當前修仙任務牆（全即時串接後台試算表） -->
     <div class="card">
       <h2>
         <span>📜 當前修仙任務（公布欄）</span>
-        <span class="board-subtitle">點選任務可查看／報名</span>
+        <span class="board-subtitle">即時同步後台試算表</span>
       </h2>
       <div id="missionBoard">
-        <!-- 由 JavaScript 動態產生（內建 2027 春季預覽任務 + 自動讀取後台活動） -->
         <div style="font-size:0.86rem;color:var(--muted);">任務榜單載入中...</div>
       </div>
     </div>
@@ -397,13 +375,12 @@
         <input type="text" id="newPhone" maxlength="3" placeholder="例如：123" />
       </div>
 
-      <!-- 單純更新資料時的送出按鈕 -->
       <div id="updateOnlyBtnWrap" class="hidden" style="margin-top:12px;">
         <button class="btn-outline" style="width:100%;padding:10px;" onclick="toggleActionSection()">展開「新春團拜表演」組別報名 ▼</button>
       </div>
     </div>
 
-    <!-- 三、新春團拜報名（收合區，查完姓名或點擊任務卡後展開） -->
+    <!-- 三、新春團拜報名（收合區） -->
     <div id="actionSection" class="card hidden">
       <h2>
         <span>② 新春團拜表演報名</span>
@@ -443,23 +420,15 @@
     <div class="card">
       <h2>⏱ 志工時數簽到打卡（統一入口）</h2>
       <div class="checkin-box">
-        <p>正式志工服務時數已統一整合至專用系統，請直接點擊下方按鈕前往打卡或查詢。</p>
+        <p>正式志工服務時數已統一整合至專用系統，請直接點擊下方按鈕進行簽到／簽退打卡。</p>
         <a id="checkinLinkBtn" href="https://catlucy2001-star.github.io/volunteer-checkin-2027/" target="_blank" class="btn-link btn-checkin">
           前往志工時數打卡系統 →
         </a>
       </div>
     </div>
 
-    <!-- 五、整年度串連活動外部連結 -->
-    <div class="card">
-      <h2>③ 年度活動串連專區</h2>
-      <div id="externalLinks">
-        <div style="font-size:0.86rem;color:var(--muted);">載入中...</div>
-      </div>
-    </div>
-
     <div class="footer-note">
-      ※ 任務牆目前為「方案 A：典雅水墨・仙俠榜單風」第一版預覽
+      ※ 任務牆已與後台「活動開關與設定」即時連動，修改試算表並重新整理即可更新
     </div>
   </div>
 
@@ -467,91 +436,72 @@
     const API_URL = "https://script.google.com/macros/s/AKfycbzRGqnHn0JW-h2MzsmgULY6cT1lS_7DzGVNtRkb-6p_Giys2sKoSEax9tl71qzg0vS_/exec";
     const VOLUNTEER_CHECKIN_URL = "https://catlucy2001-star.github.io/volunteer-checkin-2027/";
 
+    // L 欄圖示代號對應 Emoji（未來換 B/E/F 版可直接換成插圖 PNG）
+    const ICON_MAP = {
+      drum: "🥁",
+      camp: "⛺",
+      bagua: "☯️",
+      crown: "👑",
+      default: "📜"
+    };
+
     let currentMember = null;
     let isNewMember = false;
 
-    // 內建 2027 預覽任務（未來可直接從試算表新增/覆蓋）
-    const DEFAULT_MISSIONS = [
-      {
-        title: "【任務 01】1/3(日) 壇主班＋新春團拜團練",
-        tag: "可接取",
-        tagClass: "open",
-        level: "入門初心（全員可接）",
-        place: "先天道院（13:15 壇主班｜14:00 團練）",
-        reward: "道氣值 +10｜福慧資糧 +1",
-        actionType: "signup"
-      },
-      {
-        title: "【任務 02】1/10(日) 新春團拜團練",
-        tag: "可接取",
-        tagClass: "open",
-        level: "同修合力（全員可接）",
-        place: "忠恕道院（13:00）",
-        reward: "道氣值 +10｜團隊凝聚 +1",
-        actionType: "signup"
-      },
-      {
-        title: "【任務 03】1/23-24 百孝經冬令營",
-        tag: "隊輔歷練",
-        tagClass: "gold",
-        level: "護法精進（限學青／社青幹部）",
-        place: "三峽區",
-        reward: "護法印記｜德性修持 +1",
-        actionType: "none"
-      },
-      {
-        title: "【任務 04】1/30(六) 新春團拜團練",
-        tag: "可接取",
-        tagClass: "open",
-        level: "同修合力（全員可接）",
-        place: "中和堂（09:00）",
-        reward: "道氣值 +10｜演練圓滿 +1",
-        actionType: "signup"
-      },
-      {
-        title: "【任務 05】2/9(二) 大年初四全真團練",
-        tag: "清口限定",
-        tagClass: "",
-        level: "需達【清口圓滿】境界方可接取",
-        place: "忠恕道院（時間待確認）",
-        reward: "道氣值 +15｜團隊圓滿",
-        actionType: "none"
-      },
-      {
-        title: "【仙職挑戰】2028 年度幹部晉升考核",
-        tag: "仙職考驗",
-        tagClass: "",
-        level: "2027 年度出席率達 80% 以上（含全勤鼓勵）",
-        place: "全年度累計考核",
-        reward: "解鎖 2028 年儲備幹部資格",
-        highlight: true,
-        actionType: "none"
-      }
-    ];
-
-    function renderMissionBoard(extraActivities = []) {
+    async function loadActivities() {
       const board = document.getElementById('missionBoard');
-      board.innerHTML = '';
+      try {
+        const res = await fetch(`${API_URL}?action=getActivities`);
+        const json = await res.json();
+        if (json.status !== 'ok') throw new Error('API error');
 
-      DEFAULT_MISSIONS.forEach(m => {
-        const div = document.createElement('div');
-        div.className = 'mission-card' + (m.highlight ? ' highlight' : '');
-        div.innerHTML = `
-          <div class="mission-top">
-            <div class="mission-title">${m.title}</div>
-            <span class="seal-tag ${m.tagClass || ''}">${m.tag}</span>
-          </div>
-          <div class="mission-meta"><strong>接取境界：</strong>${m.level}</div>
-          <div class="mission-meta"><strong>地點時間：</strong>${m.place}</div>
-          <div class="mission-reward">✨ 修行獎勵：${m.reward}</div>
-          ${m.actionType === 'signup' ? `
-            <div class="mission-actions">
-              <button class="btn-outline" onclick="jumpToSignup()">我要報名／選組別 →</button>
+        board.innerHTML = '';
+        let count = 0;
+
+        json.data.forEach(act => {
+          // 志工打卡統一放在下方專屬大按鈕，不在任務牆重複顯示
+          if (act.url && act.url.includes('volunteer-checkin-2027')) return;
+
+          count++;
+          const iconEmoji = ICON_MAP[(act.icon || 'default').trim()] || '📜';
+          const isExternal = act.type === '外部連結' && act.url && act.url.startsWith('http');
+          const isSignup = act.type === '報名';
+
+          let tagText = '可接取';
+          let tagClass = 'open';
+          if (act.condition && act.condition.includes('清口')) {
+            tagText = '清口限定'; tagClass = '';
+          } else if (act.condition && act.condition.includes('幹部')) {
+            tagText = '幹部歷練'; tagClass = 'gold';
+          } else if (isExternal) {
+            tagText = '任務傳送門'; tagClass = 'gold';
+          }
+
+          const div = document.createElement('div');
+          div.className = 'mission-card' + (tagClass === '' ? ' highlight' : '');
+          div.innerHTML = `
+            <div class="mission-top">
+              <div class="mission-title">${iconEmoji} ${act.name}</div>
+              <span class="seal-tag ${tagClass}">${tagText}</span>
             </div>
-          ` : ''}
-        `;
-        board.appendChild(div);
-      });
+            <div class="mission-meta"><strong>日期地點：</strong>${act.date || '待公告'}｜${act.location || '待公告'}</div>
+            <div class="mission-meta"><strong>接取境界：</strong>${act.condition || '全員可接'}</div>
+            ${act.note ? `<div class="mission-meta"><strong>任務說明：</strong>${act.note}</div>` : ''}
+            <div class="mission-reward">✨ 修行獎勵：${act.reward || '道氣值 +10'}</div>
+            <div class="mission-actions">
+              ${isSignup ? `<button class="btn-outline" onclick="jumpToSignup()">我要報名／選組別 →</button>` : ''}
+              ${isExternal ? `<a href="${act.url}" target="_blank" class="btn-outline">前往任務 →</a>` : ''}
+            </div>
+          `;
+          board.appendChild(div);
+        });
+
+        if (count === 0) {
+          board.innerHTML = '<div style="font-size:0.86rem;color:var(--muted);">目前後台尚未開啟任何任務。</div>';
+        }
+      } catch (e) {
+        board.innerHTML = '<div style="font-size:0.86rem;color:var(--seal);">任務榜單載入失敗，請確認網路或稍後重新整理。</div>';
+      }
     }
 
     function jumpToSignup() {
@@ -571,44 +521,6 @@
         sec.classList.toggle('hidden', !forceShow);
       } else {
         sec.classList.toggle('hidden');
-      }
-    }
-
-    // 載入後台開啟的外部活動連結
-    async function loadActivities() {
-      renderMissionBoard();
-      try {
-        const res = await fetch(`${API_URL}?action=getActivities`);
-        const json = await res.json();
-        if (json.status !== 'ok') return;
-
-        const linksDiv = document.getElementById('externalLinks');
-        linksDiv.innerHTML = '';
-
-        json.data.forEach(act => {
-          if (act.type === '外部連結') {
-            if (act.url && act.url.includes('volunteer-checkin-2027')) return;
-
-            const a = document.createElement('a');
-            a.className = 'link-card';
-            a.href = act.url && act.url.startsWith('http') ? act.url : '#';
-            if (act.url && act.url.startsWith('http')) a.target = '_blank';
-            a.innerHTML = `
-              <div>
-                <div class="title">${act.name}</div>
-                <div class="meta">${act.date}｜${act.location}</div>
-              </div>
-              <span style="color:var(--seal);font-weight:700;">前往 →</span>
-            `;
-            linksDiv.appendChild(a);
-          }
-        });
-
-        if (!linksDiv.innerHTML) {
-          linksDiv.innerHTML = '<div style="font-size:0.86rem;color:var(--muted);">目前尚無其他外部連結。</div>';
-        }
-      } catch (e) {
-        document.getElementById('externalLinks').innerHTML = '<div style="font-size:0.86rem;color:var(--muted);">活動列表載入失敗，請稍後重試。</div>';
       }
     }
 
