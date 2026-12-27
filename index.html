@@ -502,14 +502,26 @@
           const isExternal = act.type === '外部連結' && act.url && act.url.startsWith('http');
           const isSignup = act.type === '報名';
 
-          let tagText = '可接取';
+          // 直接優先讀取試算表 M 欄「右上標籤」；若該格留空，才用原本的自動判斷
+          let tagText = (act.tag || '').trim();
           let tagClass = 'open';
-          if (act.condition && act.condition.includes('清口')) {
-            tagText = '清口限定'; tagClass = '';
-          } else if (act.condition && act.condition.includes('幹部')) {
-            tagText = '幹部歷練'; tagClass = 'gold';
-          } else if (isExternal) {
-            tagText = '任務傳送門'; tagClass = 'gold';
+          if (tagText) {
+            if (tagText.includes('限定') || tagText.includes('清口') || tagText.includes('考驗')) {
+              tagClass = '';       // 硃砂紅
+            } else if (tagText.includes('幹部') || tagText.includes('傳送門') || tagText.includes('歷練')) {
+              tagClass = 'gold';   // 泥金色
+            } else {
+              tagClass = 'open';   // 松墨綠
+            }
+          } else {
+            tagText = '可接取';
+            if (act.condition && act.condition.includes('清口')) {
+              tagText = '清口限定'; tagClass = '';
+            } else if (act.condition && act.condition.includes('幹部')) {
+              tagText = '幹部歷練'; tagClass = 'gold';
+            } else if (isExternal) {
+              tagText = '任務傳送門'; tagClass = 'gold';
+            }
           }
 
           const div = document.createElement('div');
