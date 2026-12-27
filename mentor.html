@@ -181,6 +181,11 @@
       color: var(--primary);
       margin-top: 2px;
     }
+    .stat-sub {
+      font-size: 0.74rem;
+      color: var(--accent);
+      margin-top: 2px;
+    }
     .section-title {
       font-size: 0.92rem;
       font-weight: 700;
@@ -266,7 +271,7 @@
         <button class="btn-outline" onclick="lockAgain()">鎖定</button>
       </div>
       <div class="row">
-        <input type="text" id="memberName" placeholder="輸入前賢中文姓名（例如：吳佩霖）" />
+        <input type="text" id="memberName" placeholder="輸入前賢中文姓名（例如：許玉鈴）" />
         <button class="btn-primary" id="btnQuery" onclick="queryMember()">查詢</button>
       </div>
       <div id="queryMsg"></div>
@@ -286,7 +291,8 @@
         <div class="stat-grid">
           <div class="stat-box">
             <div class="stat-label">2026 累計志工時數</div>
-<div class="stat-value" id="pHours">0 小時</div>
+            <div class="stat-value" id="pHours">讀取中...</div>
+            <div class="stat-sub" id="pHoursSub"></div>
           </div>
           <div class="stat-box">
             <div class="stat-label">最近參與日期</div>
@@ -307,6 +313,7 @@
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzRGqnHn0JW-h2MzsmgULY6cT1lS_7DzGVNtRkb-6p_Giys2sKoSEax9tl71qzg0vS_/exec";
+    const VOLUNTEER_API_URL = "https://script.google.com/macros/s/AKfycbzeEgJHFJUPLGV8LwRAJYbvDtzsU_XkQw8HfnnwYON3udNbNPUz5v92MtzX9dNLS6dW8w/exec";
     const PASSCODE = "2027"; // 可自行改成其他通行碼
 
     // 若同一瀏覽器已解鎖過，自動開啟查詢區
@@ -346,6 +353,58 @@
       if (e.key === "Enter") queryMember();
     });
 
+    // 跨表查詢志工系統 2026 年總時數
+    async function fetch2026VolunteerHours(name) {
+      const hoursEl = document.getElementById("pHours");
+      const subEl = document.getElementById("pHoursSub");
+      hoursEl.textContent = "查詢中...";
+      subEl.textContent = "";
+
+      try {
+        // 呼叫既有志工系統查詢 API
+        const res = await fetch(`${VOLUNTEER_API_URL}?action=query&name=${encodeURIComponent(name)}`);
+        const json = await res.json();
+
+        let total2026 = 0;
+        let foundAny = false;
+
+        if (json && json.ok !== false) {
+          // 相容常見回傳格式：byYear / summary / records / data
+          if (json.byYear && json.byYear["2026"] !== undefined) {
+            total2026 = Number(json.byYear["2026"]) || 0;
+            foundAny = true;
+          } else if (json.summary && json.summary["2026"] !== undefined) {
+            total2026 = Number(json.summary["2026"]) || 0;
+            foundAny = true;
+          } else if (Array.isArray(json.records || json.data)) {
+            const list = json.records || json.data;
+            list.forEach(r => {
+              const dateStr = String(r.date || r.服務日期 || r.日期 || "");
+              const yearStr = String(r.year || r.年度 || "");
+              if (dateStr.includes("2026") || yearStr.includes("2026") || yearStr === "115") {
+                total2026 += Number(r.hours || r.時數 || r.總時數 || 0);
+                foundAny = true;
+              }
+            });
+          } else if (json.totalHours !== undefined) {
+            total2026 = Number(json.totalHours) || 0;
+            foundAny = true;
+          }
+        }
+
+        if (foundAny) {
+          hoursEl.textContent = `${total2026} 小時`;
+          subEl.textContent = "同步自志工系統";
+        } else {
+          hoursEl.textContent = "0 小時";
+          subEl.textContent = "2026 尚無紀錄";
+        }
+      } catch (e) {
+        hoursEl.textContent = "—";
+        subEl.textContent = "志工系統暫時無法連線";
+      }
+    }
+
     async function queryMember() {
       const name = document.getElementById("memberName").value.trim();
       const msg = document.getElementById("queryMsg");
@@ -383,11 +442,10 @@
         document.getElementById("pMeta").textContent = metaParts.join("｜") || "尚無區域資料";
 
         document.getElementById("pClass").textContent = m.currentClass || "未填班別";
-        document.getElementById("pHours").textContent = `${m.hours2027 || 0} 小時`;
         document.getElementById("pLastDate").textContent = m.lastDate ? String(m.lastDate).slice(0, 10) : "2026 年紀錄";
         document.getElementById("pHistoryClass").textContent = m.historyClass || m.currentClass || "尚無紀錄";
 
-        // 拆解歷年足跡成時間軸（支援 → 或 ｜ 分隔）
+        // 拆解歷年足跡成時間軸
         const rawFootprint = String(m.fullFootprint || m.footprint2026 || "").trim();
         const ul = document.getElementById("pTimeline");
         ul.innerHTML = "";
@@ -403,6 +461,9 @@
         }
 
         profile.classList.remove("hidden");
+
+        // 同步跨表讀取志工系統的 2026 累計時數
+        fetch2026VolunteerHours(m.name || name);
       } catch (err) {
         msg.innerHTML = '<div class="status-msg status-err">連線異常，請稍後再試。</div>';
       } finally {
