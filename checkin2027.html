@@ -332,8 +332,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  // 請將此處替換為您部署完成的 Google Apps Script Web App (/exec) 網址
-  const GAS_URL = 'const GAS_URL = 'https://script.google.com/macros/s/AKfycbzRGqnHn0JW-h2MzsmgULY6cT1lS_7DzGVNtRkb-6p_Giys2sKoSEax9tl71qzg0vS_/exec';';
+  const GAS_URL = 'https://script.google.com/macros/s/AKfycbzRGqnHn0JW-h2MzsmgULY6cT1lS_7DzGVNtRkb-6p_Giys2sKoSEax9tl71qzg0vS_/exec';
 
   let state = {
     events: [
@@ -344,12 +343,7 @@
       { id: 'E2027-0123', date: '2027/01/23', name: '1/23 冬令營 Day1', type: '營隊', scope: '全員' },
       { id: 'E2027-0124', date: '2027/01/24', name: '1/24 冬令營 Day2', type: '營隊', scope: '全員' }
     ],
-    members: [
-      { name: '範例-王小明', className: '忠恕學院', family: '第一家族' },
-      { name: '範例-陳小華', className: '2-1', family: '第二家族' },
-      { name: '範例-林美玲', className: '2-1', family: '第一家族' },
-      { name: '範例-張家豪', className: '學青', family: '第三家族' }
-    ],
+    members: [],
     records: {},
     currentEventId: 'E2027-0102'
   };
@@ -358,47 +352,60 @@
     const el = document.getElementById('toast');
     el.textContent = msg;
     el.classList.add('show');
-    setTimeout(() => el.classList.remove('show'), 2200);
+    setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  async function postToGas(payload) {
+    const res = await fetch(GAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      redirect: 'follow'
+    });
+    const text = await res.text();
+    try {
+      return JSON.parse(text);
+    } catch (e) {
+      throw new Error('後端非 JSON 回應：' + text.slice(0, 120));
+    }
   }
 
   async function refreshData(eventId) {
     const targetId = eventId || state.currentEventId;
-    if (GAS_URL.includes('請替換')) {
-      initUI();
-      showToast('目前為本機預覽模式（尚未填入 GAS_URL）');
-      return;
-    }
     try {
-      const res = await fetch(`${GAS_URL}?action=getCheckinInitData&eventId=${encodeURIComponent(targetId)}`);
+      const res = await fetch(`${GAS_URL}?action=getCheckinInitData&eventId=${encodeURIComponent(targetId)}`, {
+        redirect: 'follow'
+      });
       const data = await res.json();
-      if (data && data.events) {
+      if (data && Array.isArray(data.events)) {
         state.events = data.events;
         state.members = data.members || [];
         state.records = data.records || {};
-        state.currentEventId = data.currentEventId || targetId;
-        initUI();
-        showToast('已同步最新點名資料');
+        state.currentEventId = data.currentEventId || (data.events[0]?.id || targetId);
+        showToast(`已同步（${state.members.length} 人）`);
+      } else {
+        showToast('回傳格式異常，請檢查 doGet');
       }
     } catch (err) {
-      showToast('連線失敗，請確認 GAS 網址與權限');
+      console.error(err);
+      showToast('連線失敗：' + err.message);
+    } finally {
+      initUI();
     }
   }
 
   function initUI() {
-    // 場次下拉
     const evSel = document.getElementById('eventSelect');
     evSel.innerHTML = state.events.map(e =>
       `<option value="${e.id}" ${e.id === state.currentEventId ? 'selected' : ''}>${e.name} (${e.type})</option>`
     ).join('');
 
-    // 班級下拉
     const classes = [...new Set(state.members.map(m => m.className))].sort();
     const clsSel = document.getElementById('classSelect');
     const prevCls = clsSel.value;
     clsSel.innerHTML = `<option value="">全部班級</option>` + classes.map(c => `<option value="${c}">${c}</option>`).join('');
     if (classes.includes(prevCls)) clsSel.value = prevCls;
 
-    // 家族下拉
     const fams = [...new Set(state.members.map(m => m.family))].sort();
     const famSel = document.getElementById('familySelect');
     const prevFam = famSel.value;
@@ -459,6 +466,8 @@
     box.innerHTML = list.map(m => {
       const st = state.records[m.name]?.status || '';
       const safeName = m.name.replace(/'/g, "\\'");
+      const safeClass = m.className.replace(/'/g, "\\'");
+      const safeFam = m.family.replace(/'/g, "\\'");
       return `
         <div class="card status-${st}">
           <div class="card-head">
@@ -475,11 +484,11 @@
           </div>
           <div class="actions">
             <button class="act-btn ${st === '實體出席' ? 'active-present' : ''}"
-              onclick="toggleStatus('${safeName}','${m.className}','${m.family}','實體出席')">實體報到</button>
+              onclick="toggleStatus('${safeName}','${safeClass}','${safeFam}','實體出席')">實體報到</button>
             <button class="act-btn ${st === '線上黑星星' ? 'active-star' : ''}"
-              onclick="toggleStatus('${safeName}','${m.className}','${m.family}','線上黑星星')">★ 線上</button>
+              onclick="toggleStatus('${safeName}','${safeClass}','${safeFam}','線上黑星星')">★ 線上</button>
             <button class="act-btn ${st === '請假' ? 'active-leave' : ''}"
-              onclick="toggleStatus('${safeName}','${m.className}','${m.family}','請假')">請假</button>
+              onclick="toggleStatus('${safeName}','${safeClass}','${safeFam}','請假')">請假</button>
           </div>
         </div>`;
     }).join('');
@@ -488,43 +497,44 @@
   async function toggleStatus(name, className, family, targetStatus) {
     const current = state.records[name]?.status || '';
     const nextStatus = current === targetStatus ? '取消' : targetStatus;
+    const prevRecord = state.records[name];
 
     if (nextStatus === '取消') delete state.records[name];
     else state.records[name] = { status: nextStatus, note: '' };
     renderList();
 
     const ev = state.events.find(e => e.id === state.currentEventId);
-    if (GAS_URL.includes('請替換')) {
-      showToast(`${name}：${nextStatus === '取消' ? '已取消' : nextStatus}（預覽）`);
-      return;
-    }
     try {
-      await fetch(GAS_URL, {
-        method: 'POST',
-        body: JSON.stringify({
-          action: 'saveAttendance',
-          eventId: state.currentEventId,
-          dateStr: ev ? ev.date : '',
-          name, className, family, status: nextStatus
-        })
+      const data = await postToGas({
+        action: 'saveAttendance',
+        eventId: state.currentEventId,
+        dateStr: ev ? ev.date : '',
+        name, className, family, status: nextStatus
       });
-      showToast(`已更新：${name} → ${nextStatus === '取消' ? '未到' : nextStatus}`);
+      if (data && data.success) {
+        showToast(`已更新：${name} → ${nextStatus === '取消' ? '未到' : nextStatus}`);
+      } else {
+        throw new Error(data?.message || '寫入失敗');
+      }
     } catch (e) {
-      showToast('儲存失敗，請稍後重試');
+      if (prevRecord) state.records[name] = prevRecord;
+      else delete state.records[name];
+      renderList();
+      showToast('儲存失敗：' + e.message);
     }
   }
 
   function copyAbsentList() {
     const ev = state.events.find(e => e.id === state.currentEventId);
-    const cls = document.getElementById('classSelect').value || '全班級';
-    const fam = document.getElementById('familySelect').value || '全家族';
+    const cls = document.getElementById('classSelect').value;
+    const fam = document.getElementById('familySelect').value;
     const absents = state.members.filter(m => {
-      if (document.getElementById('classSelect').value && m.className !== cls) return false;
-      if (document.getElementById('familySelect').value && m.family !== fam) return false;
+      if (cls && m.className !== cls) return false;
+      if (fam && m.family !== fam) return false;
       return !state.records[m.name]?.status;
     }).map(m => m.name);
 
-    const text = `【${ev ? ev.name : ''} 未到名單】\n篩選：${cls} / ${fam}\n未到（${absents.length}人）：${absents.length ? absents.join('、') : '全員已到！'}`;
+    const text = `【${ev ? ev.name : ''} 未到名單】\n篩選：${cls || '全班級'} / ${fam || '全家族'}\n未到（${absents.length}人）：${absents.length ? absents.join('、') : '全員已到！'}`;
     navigator.clipboard.writeText(text).then(() => showToast('已複製未到名單，可直接貼到 LINE'));
   }
 
@@ -539,27 +549,19 @@
     if (!rawDate || !name) { showToast('請填寫日期與場次名稱'); return; }
     const dateStr = rawDate.replace(/-/g, '/');
 
-    if (GAS_URL.includes('請替換')) {
-      const id = 'E' + rawDate.replace(/-/g, '') + '-' + Math.floor(Math.random() * 90 + 10);
-      state.events.push({ id, date: dateStr, name, type, scope });
-      state.currentEventId = id;
-      state.records = {};
-      closeModal();
-      initUI();
-      showToast(`已新增場次：${name}（預覽）`);
-      return;
-    }
     try {
-      const res = await fetch(GAS_URL, {
-        method: 'POST',
-        body: JSON.stringify({ action: 'addEventSession', dateStr, name, type, scope })
-      });
-      const data = await res.json();
-      closeModal();
-      document.getElementById('newName').value = '';
-      if (data.success) refreshData(data.id);
+      const data = await postToGas({ action: 'addEventSession', dateStr, name, type, scope });
+      if (data && data.success) {
+        closeModal();
+        document.getElementById('newName').value = '';
+        showToast(`已新增場次：${name}`);
+        await refreshData(data.id);
+      } else {
+        showToast('新增失敗：' + (data?.message || '請檢查 doPost'));
+      }
     } catch (e) {
-      showToast('新增場次失敗');
+      console.error(e);
+      showToast('新增場次失敗：' + e.message);
     }
   }
 
