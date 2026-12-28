@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 青年《修辦道程圖》連動點名系統</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #b91c1c;
+      --primary-light: #fef2f2;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --star: #1f2937;
+      --star-bg: #e5e7eb;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --border: #e5e7eb;
+      --text: #1f2937;
+      --muted: #6b7280;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 48px;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .header-row {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-white { background: #fff; color: var(--primary); }
+    .btn-white:hover { background: var(--primary-light); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .container {
+      max-width: 960px;
+      margin: 16px auto;
+      padding: 0 14px;
+    }
+    .panel {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    select, input[type="text"], input[type="date"] {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .stat-box {
+      padding: 10px 6px;
+      border-radius: 10px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+    }
+    .stat-num { font-size: 1.35rem; font-weight: 800; }
+    .stat-lbl { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .stat-present .stat-num { color: var(--green); }
+    .stat-star .stat-num { color: var(--star); }
+    .stat-leave .stat-num { color: var(--amber); }
+    .stat-absent .stat-num { color: var(--primary); }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 10px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid #d1d5db;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card.status-實體出席 { border-left-color: var(--green); background: #f0fdf4; }
+    .card.status-線上黑星星 { border-left-color: var(--star); background: #f3f4f6; }
+    .card.status-請假 { border-left-color: var(--amber); background: #fffbeb; }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .member-name { font-size: 1.05rem; font-weight: 700; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .badge {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: #eef2ff;
+      color: #3730a3;
+      font-weight: 600;
+    }
+    .badge-fam { background: #fce7f3; color: #9d174d; }
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .act-btn {
+      padding: 7px 4px;
+      border-radius: 7px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .act-btn.active-present { background: var(--green); color: #fff; border-color: var(--green); }
+    .act-btn.active-star { background: var(--star); color: #fff; border-color: var(--star); }
+    .act-btn.active-leave { background: var(--amber); color: #fff; border-color: var(--amber); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .modal h2 { margin: 0 0 14px; font-size: 1.1rem; }
+    .field { margin-bottom: 12px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; }
+    .empty { text-align: center; color: var(--muted); padding: 36px 12px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-row">
+    <h1>2027 青年《修辦道程圖》連動點名</h1>
+    <button class="btn btn-white" onclick="openModal()">＋ 新增場次</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- 場次與連動篩選 -->
+  <div class="panel">
+    <div class="controls">
+      <div>
+        <label for="eventSelect">目前點名場次</label>
+        <select id="eventSelect" onchange="changeEvent()"></select>
+      </div>
+      <div>
+        <label for="classSelect">依「班別」篩選（連動）</label>
+        <select id="classSelect" onchange="renderList()"></select>
+      </div>
+      <div>
+        <label for="familySelect">依「家族」篩選（連動）</label>
+        <select id="familySelect" onchange="renderList()"></select>
+      </div>
+      <div>
+        <label for="searchInput">搜尋姓名</label>
+        <input type="text" id="searchInput" placeholder="輸入姓名關鍵字..." oninput="renderList()" />
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <label class="toggle-wrap">
+        <input type="checkbox" id="absentOnly" onchange="renderList()" />
+        只看未到名單（追蹤誰未到）
+      </label>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-outline" onclick="copyAbsentList()">複製未到名單</button>
+        <button class="btn btn-outline" onclick="refreshData()">重新整理</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 即時統計 -->
+  <div class="panel">
+    <div class="stats">
+      <div class="stat-box stat-present">
+        <div class="stat-num" id="cntPresent">0</div>
+        <div class="stat-lbl">實體出席</div>
+      </div>
+      <div class="stat-box stat-star">
+        <div class="stat-num" id="cntStar">0</div>
+        <div class="stat-lbl">★ 線上黑星星</div>
+      </div>
+      <div class="stat-box stat-leave">
+        <div class="stat-num" id="cntLeave">0</div>
+        <div class="stat-lbl">請假</div>
+      </div>
+      <div class="stat-box stat-absent">
+        <div class="stat-num" id="cntAbsent">0</div>
+        <div class="stat-lbl">未到</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 名單卡片區 -->
+  <div id="memberList" class="list"></div>
+</div>
+
+<!-- 新增場次 Modal -->
+<div class="modal-backdrop" id="eventModal">
+  <div class="modal">
+    <h2>新增上課 / 活動場次</h2>
+    <div class="field">
+      <label>日期</label>
+      <input type="date" id="newDate" value="2027-01-02" />
+    </div>
+    <div class="field">
+      <label>場次名稱（例如：1/16 壇務培訓）</label>
+      <input type="text" id="newName" placeholder="請輸入場次名稱" />
+    </div>
+    <div class="field">
+      <label>活動類型</label>
+      <select id="newType">
+        <option value="例行上課">例行上課</option>
+        <option value="合併活動">合併活動（跨班）</option>
+        <option value="營隊">營隊</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>適用範圍</label>
+      <input type="text" id="newScope" value="全班級 / 跨班" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal()">取消</button>
+      <button class="btn btn-primary" onclick="submitNewEvent()">建立場次</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // 請將此處替換為您部署完成的 Google Apps Script Web App (/exec) 網址
+  const GAS_URL = 'https://script.google.com/macros/s/請替換成您的部署網址/exec';
+
+  let state = {
+    events: [
+      { id: 'E2027-0102', date: '2027/01/02', name: '1/2 正常開班', type: '例行上課', scope: '全班級' },
+      { id: 'E2027-0103', date: '2027/01/03', name: '1/3 壇主班動唱', type: '合併活動', scope: '跨班' },
+      { id: 'E2027-0109', date: '2027/01/09', name: '1/9 正常開班', type: '例行上課', scope: '全班級' },
+      { id: 'E2027-0110', date: '2027/01/10', name: '1/10 團練', type: '合併活動', scope: '跨班' },
+      { id: 'E2027-0123', date: '2027/01/23', name: '1/23 冬令營 Day1', type: '營隊', scope: '全員' },
+      { id: 'E2027-0124', date: '2027/01/24', name: '1/24 冬令營 Day2', type: '營隊', scope: '全員' }
+    ],
+    members: [
+      { name: '範例-王小明', className: '忠恕學院', family: '第一家族' },
+      { name: '範例-陳小華', className: '2-1', family: '第二家族' },
+      { name: '範例-林美玲', className: '2-1', family: '第一家族' },
+      { name: '範例-張家豪', className: '學青', family: '第三家族' }
+    ],
+    records: {},
+    currentEventId: 'E2027-0102'
+  };
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  async function refreshData(eventId) {
+    const targetId = eventId || state.currentEventId;
+    if (GAS_URL.includes('請替換')) {
+      initUI();
+      showToast('目前為本機預覽模式（尚未填入 GAS_URL）');
+      return;
+    }
+    try {
+      const res = await fetch(`${GAS_URL}?action=getCheckinInitData&eventId=${encodeURIComponent(targetId)}`);
+      const data = await res.json();
+      if (data && data.events) {
+        state.events = data.events;
+        state.members = data.members || [];
+        state.records = data.records || {};
+        state.currentEventId = data.currentEventId || targetId;
+        initUI();
+        showToast('已同步最新點名資料');
+      }
+    } catch (err) {
+      showToast('連線失敗，請確認 GAS 網址與權限');
+    }
+  }
+
+  function initUI() {
+    // 場次下拉
+    const evSel = document.getElementById('eventSelect');
+    evSel.innerHTML = state.events.map(e =>
+      `<option value="${e.id}" ${e.id === state.currentEventId ? 'selected' : ''}>${e.name} (${e.type})</option>`
+    ).join('');
+
+    // 班級下拉
+    const classes = [...new Set(state.members.map(m => m.className))].sort();
+    const clsSel = document.getElementById('classSelect');
+    const prevCls = clsSel.value;
+    clsSel.innerHTML = `<option value="">全部班級</option>` + classes.map(c => `<option value="${c}">${c}</option>`).join('');
+    if (classes.includes(prevCls)) clsSel.value = prevCls;
+
+    // 家族下拉
+    const fams = [...new Set(state.members.map(m => m.family))].sort();
+    const famSel = document.getElementById('familySelect');
+    const prevFam = famSel.value;
+    famSel.innerHTML = `<option value="">全部家族</option>` + fams.map(f => `<option value="${f}">${f}</option>`).join('');
+    if (fams.includes(prevFam)) famSel.value = prevFam;
+
+    renderList();
+  }
+
+  function changeEvent() {
+    const id = document.getElementById('eventSelect').value;
+    state.currentEventId = id;
+    refreshData(id);
+  }
+
+  function getFilteredMembers() {
+    const cls = document.getElementById('classSelect').value;
+    const fam = document.getElementById('familySelect').value;
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const absentOnly = document.getElementById('absentOnly').checked;
+
+    return state.members.filter(m => {
+      if (cls && m.className !== cls) return false;
+      if (fam && m.family !== fam) return false;
+      if (q && !m.name.toLowerCase().includes(q)) return false;
+      const rec = state.records[m.name];
+      if (absentOnly && rec && rec.status) return false;
+      return true;
+    });
+  }
+
+  function renderList() {
+    const cls = document.getElementById('classSelect').value;
+    const fam = document.getElementById('familySelect').value;
+    const baseList = state.members.filter(m => (!cls || m.className === cls) && (!fam || m.family === fam));
+
+    let present = 0, star = 0, leave = 0, absent = 0;
+    baseList.forEach(m => {
+      const s = state.records[m.name]?.status;
+      if (s === '實體出席') present++;
+      else if (s === '線上黑星星') star++;
+      else if (s === '請假') leave++;
+      else absent++;
+    });
+
+    document.getElementById('cntPresent').textContent = present;
+    document.getElementById('cntStar').textContent = star;
+    document.getElementById('cntLeave').textContent = leave;
+    document.getElementById('cntAbsent').textContent = absent;
+
+    const list = getFilteredMembers();
+    const box = document.getElementById('memberList');
+    if (!list.length) {
+      box.innerHTML = `<div class="panel empty">目前篩選條件下沒有符合的人員</div>`;
+      return;
+    }
+
+    box.innerHTML = list.map(m => {
+      const st = state.records[m.name]?.status || '';
+      const safeName = m.name.replace(/'/g, "\\'");
+      return `
+        <div class="card status-${st}">
+          <div class="card-head">
+            <div>
+              <div class="member-name">${m.name}</div>
+              <div class="badges">
+                <span class="badge">${m.className}</span>
+                <span class="badge badge-fam">${m.family}</span>
+              </div>
+            </div>
+            <div style="font-size:0.8rem;font-weight:700;color:${st ? '#374151' : '#b91c1c'}">
+              ${st === '線上黑星星' ? '★ 線上出席' : (st || '未到')}
+            </div>
+          </div>
+          <div class="actions">
+            <button class="act-btn ${st === '實體出席' ? 'active-present' : ''}"
+              onclick="toggleStatus('${safeName}','${m.className}','${m.family}','實體出席')">實體報到</button>
+            <button class="act-btn ${st === '線上黑星星' ? 'active-star' : ''}"
+              onclick="toggleStatus('${safeName}','${m.className}','${m.family}','線上黑星星')">★ 線上</button>
+            <button class="act-btn ${st === '請假' ? 'active-leave' : ''}"
+              onclick="toggleStatus('${safeName}','${m.className}','${m.family}','請假')">請假</button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  async function toggleStatus(name, className, family, targetStatus) {
+    const current = state.records[name]?.status || '';
+    const nextStatus = current === targetStatus ? '取消' : targetStatus;
+
+    if (nextStatus === '取消') delete state.records[name];
+    else state.records[name] = { status: nextStatus, note: '' };
+    renderList();
+
+    const ev = state.events.find(e => e.id === state.currentEventId);
+    if (GAS_URL.includes('請替換')) {
+      showToast(`${name}：${nextStatus === '取消' ? '已取消' : nextStatus}（預覽）`);
+      return;
+    }
+    try {
+      await fetch(GAS_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: 'saveAttendance',
+          eventId: state.currentEventId,
+          dateStr: ev ? ev.date : '',
+          name, className, family, status: nextStatus
+        })
+      });
+      showToast(`已更新：${name} → ${nextStatus === '取消' ? '未到' : nextStatus}`);
+    } catch (e) {
+      showToast('儲存失敗，請稍後重試');
+    }
+  }
+
+  function copyAbsentList() {
+    const ev = state.events.find(e => e.id === state.currentEventId);
+    const cls = document.getElementById('classSelect').value || '全班級';
+    const fam = document.getElementById('familySelect').value || '全家族';
+    const absents = state.members.filter(m => {
+      if (document.getElementById('classSelect').value && m.className !== cls) return false;
+      if (document.getElementById('familySelect').value && m.family !== fam) return false;
+      return !state.records[m.name]?.status;
+    }).map(m => m.name);
+
+    const text = `【${ev ? ev.name : ''} 未到名單】\n篩選：${cls} / ${fam}\n未到（${absents.length}人）：${absents.length ? absents.join('、') : '全員已到！'}`;
+    navigator.clipboard.writeText(text).then(() => showToast('已複製未到名單，可直接貼到 LINE'));
+  }
+
+  function openModal() { document.getElementById('eventModal').classList.add('open'); }
+  function closeModal() { document.getElementById('eventModal').classList.remove('open'); }
+
+  async function submitNewEvent() {
+    const rawDate = document.getElementById('newDate').value;
+    const name = document.getElementById('newName').value.trim();
+    const type = document.getElementById('newType').value;
+    const scope = document.getElementById('newScope').value.trim();
+    if (!rawDate || !name) { showToast('請填寫日期與場次名稱'); return; }
+    const dateStr = rawDate.replace(/-/g, '/');
+
+    if (GAS_URL.includes('請替換')) {
+      const id = 'E' + rawDate.replace(/-/g, '') + '-' + Math.floor(Math.random() * 90 + 10);
+      state.events.push({ id, date: dateStr, name, type, scope });
+      state.currentEventId = id;
+      state.records = {};
+      closeModal();
+      initUI();
+      showToast(`已新增場次：${name}（預覽）`);
+      return;
+    }
+    try {
+      const res = await fetch(GAS_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'addEventSession', dateStr, name, type, scope })
+      });
+      const data = await res.json();
+      closeModal();
+      document.getElementById('newName').value = '';
+      if (data.success) refreshData(data.id);
+    } catch (e) {
+      showToast('新增場次失敗');
+    }
+  }
+
+  refreshData();
+</script>
+</body>
+</html>
