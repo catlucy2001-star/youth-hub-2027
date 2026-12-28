@@ -227,6 +227,45 @@
     }
     .toast.show { opacity: 1; }
     .empty { text-align: center; color: var(--muted); padding: 36px 12px; }
+
+    /* 班級快捷小卡 */
+    .quick-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .q-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .q-card:hover {
+      border-color: #f87171;
+      background: #fef2f2;
+    }
+    .q-card.active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+    .q-card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .q-card-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .q-card.active .q-card-sub {
+      color: #fee2e2;
+    }
   </style>
 </head>
 <body>
@@ -239,6 +278,38 @@
 </header>
 
 <div class="container">
+  <!-- 班級快捷點名小卡 -->
+  <div class="quick-cards">
+    <div class="q-card" id="qcard-2-1" onclick="selectQuickClass('2-1')">
+      <div class="q-card-title">2-1 班</div>
+      <div class="q-card-sub" id="qstat-2-1">載入中...</div>
+    </div>
+    <div class="q-card" id="qcard-2-2" onclick="selectQuickClass('2-2')">
+      <div class="q-card-title">2-2 班</div>
+      <div class="q-card-sub" id="qstat-2-2">載入中...</div>
+    </div>
+    <div class="q-card" id="qcard-2-3" onclick="selectQuickClass('2-3')">
+      <div class="q-card-title">2-3 班</div>
+      <div class="q-card-sub" id="qstat-2-3">載入中...</div>
+    </div>
+    <div class="q-card" id="qcard-幼幼" onclick="selectQuickClass('幼幼')">
+      <div class="q-card-title">幼幼班</div>
+      <div class="q-card-sub" id="qstat-幼幼">載入中...</div>
+    </div>
+    <div class="q-card" id="qcard-國小" onclick="selectQuickClass('國小')">
+      <div class="q-card-title">國小班</div>
+      <div class="q-card-sub" id="qstat-國小">載入中...</div>
+    </div>
+    <div class="q-card" id="qcard-學青" onclick="selectQuickClass('學青')">
+      <div class="q-card-title">學青班</div>
+      <div class="q-card-sub" id="qstat-學青">載入中...</div>
+    </div>
+    <div class="q-card" id="qcard-社青" onclick="selectQuickClass('社青')">
+      <div class="q-card-title">社青班</div>
+      <div class="q-card-sub" id="qstat-社青">載入中...</div>
+    </div>
+  </div>
+
   <!-- 場次與連動篩選 -->
   <div class="panel">
     <div class="controls">
@@ -248,7 +319,7 @@
       </div>
       <div>
         <label for="classSelect">依「班別」篩選（連動）</label>
-        <select id="classSelect" onchange="renderList()"></select>
+        <select id="classSelect" onchange="activeQuickClass=''; renderList()"></select>
       </div>
       <div>
         <label for="familySelect">依「家族」篩選（連動）</label>
@@ -333,6 +404,8 @@
 
 <script>
   const GAS_URL = 'https://script.google.com/macros/s/AKfycbzRGqnHn0JW-h2MzsmgULY6cT1lS_7DzGVNtRkb-6p_Giys2sKoSEax9tl71qzg0vS_/exec';
+
+  let activeQuickClass = ''; // '' | '2-1' | '2-2' | '2-3' | '幼幼' | '國小' | '學青' | '社青'
 
   let state = {
     events: [
@@ -421,6 +494,43 @@
     refreshData(id);
   }
 
+  function selectQuickClass(prefix) {
+    activeQuickClass = (activeQuickClass === prefix) ? '' : prefix;
+    if (activeQuickClass) {
+      document.getElementById('classSelect').value = '';
+    }
+    renderList();
+  }
+
+  function matchClassFilter(className, clsDropdown) {
+    if (activeQuickClass) {
+      return String(className || '').startsWith(activeQuickClass);
+    }
+    if (clsDropdown) {
+      return className === clsDropdown;
+    }
+    return true;
+  }
+
+  function updateQuickCards() {
+    ['2-1', '2-2', '2-3', '幼幼', '國小', '學青', '社青'].forEach(prefix => {
+      const card = document.getElementById(`qcard-${prefix}`);
+      const sub = document.getElementById(`qstat-${prefix}`);
+      if (!card || !sub) return;
+
+      card.classList.toggle('active', activeQuickClass === prefix);
+
+      const group = state.members.filter(m => String(m.className || '').startsWith(prefix));
+      let arrived = 0, absent = 0;
+      group.forEach(m => {
+        const s = state.records[m.name]?.status;
+        if (s === '實體出席' || s === '線上黑星星') arrived++;
+        else if (!s) absent++;
+      });
+      sub.textContent = `已到 ${arrived} / ${group.length}（未到 ${absent}）`;
+    });
+  }
+
   function getFilteredMembers() {
     const cls = document.getElementById('classSelect').value;
     const fam = document.getElementById('familySelect').value;
@@ -428,7 +538,7 @@
     const absentOnly = document.getElementById('absentOnly').checked;
 
     return state.members.filter(m => {
-      if (cls && m.className !== cls) return false;
+      if (!matchClassFilter(m.className, cls)) return false;
       if (fam && m.family !== fam) return false;
       if (q && !m.name.toLowerCase().includes(q)) return false;
       const rec = state.records[m.name];
@@ -440,7 +550,7 @@
   function renderList() {
     const cls = document.getElementById('classSelect').value;
     const fam = document.getElementById('familySelect').value;
-    const baseList = state.members.filter(m => (!cls || m.className === cls) && (!fam || m.family === fam));
+    const baseList = state.members.filter(m => matchClassFilter(m.className, cls) && (!fam || m.family === fam));
 
     let present = 0, star = 0, leave = 0, absent = 0;
     baseList.forEach(m => {
@@ -460,6 +570,7 @@
     const box = document.getElementById('memberList');
     if (!list.length) {
       box.innerHTML = `<div class="panel empty">目前篩選條件下沒有符合的人員</div>`;
+      updateQuickCards();
       return;
     }
 
@@ -492,6 +603,8 @@
           </div>
         </div>`;
     }).join('');
+
+    updateQuickCards();
   }
 
   async function toggleStatus(name, className, family, targetStatus) {
@@ -529,12 +642,13 @@
     const cls = document.getElementById('classSelect').value;
     const fam = document.getElementById('familySelect').value;
     const absents = state.members.filter(m => {
-      if (cls && m.className !== cls) return false;
+      if (!matchClassFilter(m.className, cls)) return false;
       if (fam && m.family !== fam) return false;
       return !state.records[m.name]?.status;
     }).map(m => m.name);
 
-    const text = `【${ev ? ev.name : ''} 未到名單】\n篩選：${cls || '全班級'} / ${fam || '全家族'}\n未到（${absents.length}人）：${absents.length ? absents.join('、') : '全員已到！'}`;
+    const clsLabel = activeQuickClass ? `${activeQuickClass}班` : (cls || '全班級');
+    const text = `【${ev ? ev.name : ''} 未到名單】\n篩選：${clsLabel} / ${fam || '全家族'}\n未到（${absents.length}人）：${absents.length ? absents.join('、') : '全員已到！'}`;
     navigator.clipboard.writeText(text).then(() => showToast('已複製未到名單，可直接貼到 LINE'));
   }
 
