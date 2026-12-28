@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 青年修仙冒險任務牆｜RPG 版</title>
+  <title>青年《修辦道程圖》軌跡查詢</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
   <style>
     /* =========================================
-       方案 E：像素 RPG 冒險風（CSS 主題變數）
+       方案 E 升級版：青年《修辦道程圖》像素 RPG 冒險風
     ========================================= */
     :root {
       --bg-sky: #8ecae6;       /* 天空藍像素背景 */
@@ -45,7 +45,6 @@
       padding-bottom: 48px;
     }
 
-    /* 像素風格標題字 */
     .pixel-font {
       font-family: "DotGothic16", "Noto Sans TC", sans-serif;
       letter-spacing: 1.5px;
@@ -80,12 +79,12 @@
     }
     .banner-fallback h1 {
       margin: 0;
-      font-size: 1.5rem;
+      font-size: 1.35rem;
       text-shadow: 3px 3px 0 #4a2e1b;
     }
     .banner-fallback p {
       margin: 8px 0 0;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       color: #fef3c7;
       font-weight: 700;
       text-shadow: 1px 1px 0 #4a2e1b;
@@ -127,6 +126,56 @@
       border-radius: 4px;
       font-weight: 700;
       white-space: nowrap;
+    }
+
+    /* 四宮格道程定位卡片 */
+    .quad-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .quad-box {
+      background: #fffdf5;
+      border: 2px solid var(--wood-dark);
+      border-radius: 6px;
+      padding: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .quad-title {
+      font-weight: 900;
+      font-size: 0.85rem;
+      color: #7c2d12;
+      border-bottom: 1px dashed #d97706;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .quad-val {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* 目標導引區 */
+    .target-box {
+      background: #fef3c7;
+      border: 2px solid var(--gold-dark);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .target-title {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: #b45309;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 4px;
     }
 
     /* 任務卡片 */
@@ -327,33 +376,21 @@
 <body>
   <header>
     <div class="banner-wrap">
-      <!-- 若已上傳 banner.jpg 會顯示像素橫幅；尚未上傳則自動顯示下方像素標題框 -->
-      <img src="banner.jpg" alt="2027 青年修仙冒險任務牆" class="banner-img"
+      <img src="banner.jpg" alt="青年《修辦道程圖》軌跡查詢" class="banner-img"
            onerror="this.style.display='none'; document.getElementById('bannerFallback').style.display='block';" />
       <div id="bannerFallback" class="banner-fallback" style="display:none;">
-        <h1 class="pixel-font">2027 青年修仙冒險任務牆</h1>
-        <p>★ 行功立德・共闖修仙關卡・積聚福慧資糧 ★</p>
+        <h1 class="pixel-font">青年《修辦道程圖》軌跡查詢</h1>
+        <p>★ 天職 • 班程 • 十組 ｜ 記錄修辦足跡 • 看見成長方向 ★</p>
       </div>
     </div>
   </header>
 
   <div class="container">
-    <!-- 一、公告欄：當前修仙任務牆 -->
-    <div class="card">
-      <h2>
-        <span class="pixel-font">📜 當前修仙任務（公布欄）</span>
-        <span class="board-subtitle">即時同步後台</span>
-      </h2>
-      <div id="missionBoard">
-        <div style="font-size:0.86rem;color:var(--muted);">任務榜單讀取中...</div>
-      </div>
-    </div>
-
-    <!-- 二、修士玉簡（個人修行檔案） -->
+    <!-- 一、修士玉簡：個人修辦道程查詢 -->
     <div class="card" id="passportCard">
-      <h2 class="pixel-font">① 修士玉簡（個人修行檔案）</h2>
+      <h2 class="pixel-font">① 查驗修辦道程軌跡</h2>
       <p style="margin:0 0 10px;font-size:0.85rem;color:var(--muted);">
-        輸入修士姓名即可調閱歷年修辦足跡；初入山門之新夥伴將自動開啟立檔。
+        輸入修士姓名，即可調閱天職、班程、十組現階段成果與下一階段學習目標：
       </p>
       <div class="row">
         <input type="text" id="searchName" placeholder="請輸入修士姓名（例如：王小明）" />
@@ -361,28 +398,48 @@
       </div>
       <div id="searchMsg"></div>
 
-      <!-- 舊人資料顯示 -->
+      <!-- 舊人資料：四宮格修辦道程圖 -->
       <div id="memberBox" class="info-box hidden">
         <div><span class="badge" id="mId"></span><strong id="mName"></strong>（<span id="mArea"></span>）</div>
-        <div style="font-size:0.83rem;color:var(--muted);margin-top:4px;">歷年修辦足跡：<span id="mFootprint"></span></div>
 
-        <label class="field-label">目前修持班別（若有升學或異動可直接更新，系統將保留歷年紀錄）</label>
+        <div class="quad-container">
+          <div class="quad-box">
+            <div class="quad-title">🌟 天職現況</div>
+            <div class="quad-val" id="mDuty">載入中...</div>
+          </div>
+          <div class="quad-box">
+            <div class="quad-title">🎓 主修班程</div>
+            <div class="quad-val" id="mClassDisp">載入中...</div>
+          </div>
+          <div class="quad-box">
+            <div class="quad-title">📚 進階副修</div>
+            <div class="quad-val" id="mMinor">載入中...</div>
+          </div>
+          <div class="quad-box">
+            <div class="quad-title">🛠️ 十組歷練</div>
+            <div class="quad-val" id="mGroups">載入中...</div>
+          </div>
+        </div>
+
+        <div class="target-box">
+          <div class="target-title">🎯 下一階段學習目標</div>
+          <div style="font-size:0.86rem;font-weight:700;" id="mTarget">根據班程與十組歷練引導中...</div>
+        </div>
+
+        <div style="font-size:0.82rem;color:var(--muted);margin-top:10px;border-top:1px dashed #d9cbb2;padding-top:6px;">
+          歷年修辦足跡：<span id="mFootprint"></span> (累計: <span id="mHours">0</span> 小時)
+        </div>
+
+        <!-- 快速更新/變更目前的班程與資訊 -->
+        <label class="field-label">更新目前主修班程</label>
         <select id="mClass">
-          <option value="幼幼(學員)">幼幼(學員)</option>
-          <option value="幼幼(師資)">幼幼(師資)</option>
-          <option value="國小(學員)">國小(學員)</option>
-          <option value="國小(幹部)">國小(幹部)</option>
-          <option value="學青(學員)">學青(學員)</option>
-          <option value="學青(幹部)">學青(幹部)</option>
-          <option value="社青(學員)">社青(學員)</option>
-          <option value="社青(幹部)">社青(幹部)</option>
-          <option value="2-1(學員)">2-1(學員)</option>
-          <option value="2-1(幹部)">2-1(幹部)</option>
-          <option value="2-2(學員)">2-2(學員)</option>
-          <option value="2-2(幹部)">2-2(幹部)</option>
-          <option value="2-3(學員)">2-3(學員)</option>
-          <option value="2-3(幹部)">2-3(幹部)</option>
-          <option value="壇主">壇主</option>
+          <option value="幼幼班">幼幼班</option>
+          <option value="國小班">國小班</option>
+          <option value="學青班">學青班</option>
+          <option value="社青班">社青班</option>
+          <option value="忠恕學院二班一年級(2-1)">忠恕學院二班一年級(2-1)</option>
+          <option value="忠恕學院二班二年級(2-2)">忠恕學院二班二年級(2-2)</option>
+          <option value="忠恕學院二班三年級(2-3)">忠恕學院二班三年級(2-3)</option>
           <option value="陪同">陪同</option>
           <option value="其他">其他</option>
         </select>
@@ -408,12 +465,13 @@
           <option value="C9.中南區">C9.中南區</option>
           <option value="其他">其他</option>
         </select>
-        <label class="field-label">目前修持班別</label>
+        <label class="field-label">主修班程</label>
         <select id="newClass">
-          <option value="學青(學員)">學青(學員)</option>
-          <option value="社青(學員)">社青(學員)</option>
-          <option value="國小(學員)">國小(學員)</option>
-          <option value="幼幼(學員)">幼幼(學員)</option>
+          <option value="學青班">學青班</option>
+          <option value="社青班">社青班</option>
+          <option value="國小班">國小班</option>
+          <option value="幼幼班">幼幼班</option>
+          <option value="忠恕學院二班一年級(2-1)">忠恕學院二班一年級(2-1)</option>
           <option value="陪同">陪同</option>
           <option value="其他">其他</option>
         </select>
@@ -423,6 +481,17 @@
 
       <div id="updateOnlyBtnWrap" class="hidden" style="margin-top:12px;">
         <button class="btn-outline" style="width:100%;padding:10px;" onclick="toggleActionSection()">展開「新春團拜表演」接取組別 ▼</button>
+      </div>
+    </div>
+
+    <!-- 二、公告欄：當前修辦任務公布欄 -->
+    <div class="card">
+      <h2>
+        <span class="pixel-font">📜 當前修辦任務（公布欄）</span>
+        <span class="board-subtitle">即時同步後台</span>
+      </h2>
+      <div id="missionBoard">
+        <div style="font-size:0.86rem;color:var(--muted);">任務榜單讀取中...</div>
       </div>
     </div>
 
@@ -474,7 +543,7 @@
     </div>
 
     <div class="footer-note">
-      ★ 任務牆已與後台「活動開關與設定」即時連動｜方案 E：像素 RPG 冒險風 ★
+      ★ 青年《修辦道程圖》軌跡查詢｜天職 • 班程 • 十組 ★
     </div>
   </div>
 
@@ -500,6 +569,35 @@
     let currentMember = null;
     let isNewMember = false;
 
+    // 根據目前的班程推算點傳師期待的「下一階段學習目標」
+    function calculateNextTarget(curClass, minor, duty) {
+      const cls = (curClass || '').trim();
+      const min = (minor || '').trim();
+      
+      if (cls.includes('幼幼') || cls.includes('國小')) {
+        return "🌱 進修學青班、參與基礎班程學習，實習初階十組（服務/接待/炊事組）。";
+      }
+      if (cls.includes('學青')) {
+        return "🚀 邁向社青班、進修忠恕學院二班一年級(2-1)、參與十組實務歷練。";
+      }
+      if (cls.includes('社青')) {
+        return "✨ 報考忠恕學院二班、進修中級部一年級、參與十組核心會務（活動/文書/總務）。";
+      }
+      if (cls.includes('2-1') || cls.includes('一年級')) {
+        return "📖 升讀學院二班二年級(2-2)、進修中級部、立愿清口、投入十組實務承擔。";
+      }
+      if (cls.includes('2-2') || cls.includes('二年級')) {
+        return "🎯 升讀學院二班三年級(2-3)、進修中級部高年級、歷練講員班、承擔天職。";
+      }
+      if (cls.includes('2-3') || cls.includes('三年級')) {
+        return "👑 學院圓滿畢業！進修高級部/講員班、發心領受辦事人員/壇主天職、主責十組會務。";
+      }
+      if (cls.includes('壇主') || cls.includes('幹部')) {
+        return "🌟 深化高級部法施學系/講員班、帶動後學、十組核心策劃、行功修辦圓滿。";
+      }
+      return "💫 依序進修班程、發心投入十組行功實務、邁向天職歷練。";
+    }
+
     async function loadActivities() {
       const board = document.getElementById('missionBoard');
       try {
@@ -511,7 +609,6 @@
         let count = 0;
 
         json.data.forEach(act => {
-          // 志工打卡統一放在下方專屬大按鈕，不在任務牆重複顯示
           if (act.url && act.url.includes('volunteer-checkin-2027')) return;
 
           count++;
@@ -519,7 +616,6 @@
           const isExternal = act.type === '外部連結' && act.url && act.url.startsWith('http');
           const isSignup = act.type === '報名';
 
-          // 直接優先讀取試算表 M 欄「右上標籤」；若該格留空，才用原本的自動判斷
           let tagText = (act.tag || '').trim();
           let tagClass = 'open';
           if (tagText) {
@@ -605,11 +701,22 @@
           const m = json.data[0];
           currentMember = m;
           isNewMember = false;
+
           document.getElementById('mId').textContent = m.id;
           document.getElementById('mName').textContent = m.name;
           document.getElementById('mArea').textContent = m.area || '未填區別';
           document.getElementById('mFootprint').textContent = m.fullFootprint || m.footprint2026 || '尚無紀錄';
+          document.getElementById('mHours').textContent = m.hours2027 || 0;
           document.getElementById('mPhone').value = m.phoneLast3 || '';
+
+          // 讀取天職、主修、副修、十組
+          document.getElementById('mDuty').textContent = m.duty || '學習中/道親';
+          document.getElementById('mClassDisp').textContent = m.currentClass || '未填班程';
+          document.getElementById('mMinor').textContent = m.minorClass || '尚無副修班程';
+          document.getElementById('mGroups').textContent = m.tenGroups || '尚未參與十組實務';
+
+          // 計算下一階段學習目標
+          document.getElementById('mTarget').textContent = calculateNextTarget(m.currentClass, m.minorClass, m.duty);
 
           const sel = document.getElementById('mClass');
           if ([...sel.options].some(o => o.value === m.currentClass)) {
