@@ -320,12 +320,12 @@
       font-weight: 700;
     }
     .sum-table thead th.sticky-col { z-index: 3; }
-    .c-2 { background: #e0e7ff; }       /* 二班 紫藍色 */
-    .c-yy { background: #dcfce7; }      /* 幼幼 綠色 */
-    .c-sq { background: #e0f2fe; }      /* 社青 淺藍色 */
-    .c-gs { background: #fef3c7; }      /* 國小 黃橘色 */
-    .c-xq { background: #ffe4e6; }      /* 學青 粉紅色 */
-    .c-tot { background: #fef08a; font-weight: 800; } /* 小計/總計 黃色 */
+    .c-2 { background: #e0e7ff; }
+    .c-yy { background: #dcfce7; }
+    .c-sq { background: #e0f2fe; }
+    .c-gs { background: #fef3c7; }
+    .c-xq { background: #ffe4e6; }
+    .c-tot { background: #fef08a; font-weight: 800; }
     .sum-table tr.total-row td {
       background: #f1f5f9;
       font-weight: 800;
@@ -432,7 +432,7 @@
       </div>
       <div class="stat-box stat-absent">
         <div class="stat-num" id="cntAbsent">0</div>
-        <div class="stat-lbl">未到</div>
+        <div class="stat-lbl">未到（不含未分班）</div>
       </div>
     </div>
   </div>
@@ -494,7 +494,7 @@
 <script>
   const GAS_URL = 'https://script.google.com/macros/s/AKfycbzRGqnHn0JW-h2MzsmgULY6cT1lS_7DzGVNtRkb-6p_Giys2sKoSEax9tl71qzg0vS_/exec';
 
-  let activeQuickClass = ''; // '' | '2-1' | '2-2' | '2-3' | '幼幼' | '國小' | '學青' | '社青'
+  let activeQuickClass = '';
 
   let state = {
     events: [
@@ -509,6 +509,11 @@
     records: {},
     currentEventId: 'E2027-0102'
   };
+
+  function isUnassignedClass(className) {
+    const c = String(className || '').trim();
+    return !c || c === '未分班';
+  }
 
   function showToast(msg) {
     const el = document.getElementById('toast');
@@ -638,7 +643,10 @@
       if (fam && m.family !== fam) return false;
       if (q && !m.name.toLowerCase().includes(q)) return false;
       const rec = state.records[m.name];
-      if (absentOnly && rec && rec.status) return false;
+      if (absentOnly) {
+        if (rec && rec.status) return false;
+        if (!cls && !activeQuickClass && isUnassignedClass(m.className)) return false;
+      }
       return true;
     });
   }
@@ -654,7 +662,7 @@
       if (s === '實體出席') present++;
       else if (s === '線上黑星星') star++;
       else if (s === '請假') leave++;
-      else absent++;
+      else if (!isUnassignedClass(m.className)) absent++;
     });
 
     document.getElementById('cntPresent').textContent = present;
@@ -740,10 +748,12 @@
     const absents = state.members.filter(m => {
       if (!matchClassFilter(m.className, cls)) return false;
       if (fam && m.family !== fam) return false;
-      return !state.records[m.name]?.status;
+      if (state.records[m.name]?.status) return false;
+      if (!cls && !activeQuickClass && isUnassignedClass(m.className)) return false;
+      return true;
     }).map(m => m.name);
 
-    const clsLabel = activeQuickClass ? `${activeQuickClass}班` : (cls || '全班級');
+    const clsLabel = activeQuickClass ? `${activeQuickClass}班` : (cls || '全班級（不含未分班）');
     const text = `【${ev ? ev.name : ''} 未到名單】\n篩選：${clsLabel} / ${fam || '全家族'}\n未到（${absents.length}人）：${absents.length ? absents.join('、') : '全員已到！'}`;
     navigator.clipboard.writeText(text).then(() => showToast('已複製未到名單，可直接貼到 LINE'));
   }
