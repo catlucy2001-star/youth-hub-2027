@@ -578,7 +578,7 @@
         card.classList.remove('hidden');
 
         // 非同步抓取衛福部志工時數
-        fetchVolunteerHours(m.name, Number(m.hours2027) || 0);
+        // fetchVolunteerHours(m.name, Number(m.hours2027) || 0);
       } catch (e) {
         msg.innerHTML = '<div class="status-msg status-err">連線失敗，請稍後再試。</div>';
       }
