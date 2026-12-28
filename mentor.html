@@ -563,6 +563,10 @@
         }
         document.getElementById('mEtiquette').textContent = m.etiquette || '尚無紀錄（持續學習中）';
         
+        // 雙年志工時數對比
+        document.getElementById('mHours2026').textContent = m.hours2026 || 0;
+        document.getElementById('mHours2027').textContent = m.hours2027 || 0;
+
         // 最近參與日期
         const rawDate = m.lastDate ? String(m.lastDate).slice(0, 10) : '-';
         document.getElementById('mLastDate').textContent = rawDate;
