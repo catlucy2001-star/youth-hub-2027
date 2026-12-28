@@ -548,9 +548,16 @@
         document.getElementById('mGroups').textContent = m.tenGroups || '尚未參與十組';
 
         // 經典背誦與禮節
-        document.getElementById('mClassics').textContent = m.classics || '尚無紀錄（持續累積中）';
+        // 經典背誦與禮節
+        const classicsEl = document.getElementById('mClassics');
+        const classicsVal = (m.classics || '').trim();
+        if (classicsVal.startsWith('http')) {
+          classicsEl.innerHTML = `<a href="${classicsVal}" target="_blank" style="color:var(--primary-dark);font-weight:900;text-decoration:underline;">前往讀經電子護照查詢 →</a>`;
+        } else {
+          classicsEl.textContent = classicsVal || '尚無紀錄（持續累積中）';
+        }
         document.getElementById('mEtiquette').textContent = m.etiquette || '尚無紀錄（持續學習中）';
-
+        
         // 最近參與日期
         const rawDate = m.lastDate ? String(m.lastDate).slice(0, 10) : '-';
         document.getElementById('mLastDate').textContent = rawDate;
