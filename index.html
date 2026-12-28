@@ -12,18 +12,18 @@
        方案 E 升級版：青年《修辦道程圖》像素 RPG 冒險風
     ========================================= */
     :root {
-      --bg-sky: #8ecae6;       /* 天空藍像素背景 */
-      --bg-grass: #e9f5db;     /* 草原米綠點綴 */
-      --wood-dark: #4a2e1b;    /* 深木邊框 */
-      --wood-mid: #7c4d2b;     /* 中木框 */
-      --card: #fff8e7;         /* 羊皮紙米黃卡片 */
+      --bg-sky: #f5ebd6;       /* 暖米羊皮紙底 */
+      --bg-grass: #e9dec4;     /* 淡茶褐點綴 */
+      --wood-dark: #4a2e1b;    /* 深木邊框（保留） */
+      --wood-mid: #7c4d2b;     /* 中木框（保留） */
+      --card: #fffdf7;         /* 溫暖奶油白卡片 */
       --card-inner: #fdf0d5;   /* 內層任務框 */
-      --primary: #2a9d8f;      /* 冒險者翠綠 */
-      --primary-dark: #1f746a;
-      --seal: #e63946;         /* 勇者朱紅 */
-      --seal-dark: #b82935;
-      --gold: #f4a261;         /* 寶箱金橘 */
-      --gold-dark: #d97706;
+      --primary: #3b7a57;      /* 溫潤道院翠綠（搭圖裡的綠衣修士） */
+      --primary-dark: #28563c;
+      --seal: #b83b32;         /* 溫潤燈籠紅（搭圖裡的紅燈籠） */
+      --seal-dark: #8c2821;
+      --gold: #e8a848;         /* 卷軸金橘 */
+      --gold-dark: #b87314;
       --gold-light: #fef3c7;
       --text: #3b2314;         /* 深褐像素字 */
       --muted: #6e4f3a;        /* 淺褐字 */
@@ -35,10 +35,10 @@
     body {
       margin: 0;
       font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      background-color: #dceef7;
+      background-color: #f3ead8; /* 柔和暖羊皮紙底色 */
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.35) 2px, transparent 2px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.35) 2px, transparent 2px);
+        linear-gradient(rgba(124, 77, 43, 0.08) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(124, 77, 43, 0.08) 2px, transparent 2px);
       background-size: 24px 24px;
       color: var(--text);
       line-height: 1.55;
@@ -50,13 +50,13 @@
       letter-spacing: 1.5px;
     }
 
-    /* 頂部橫幅區 */
+    /* 頂部橫幅區：改為與橫幅同色系的暖金米色漸層 */
     header {
-      background: linear-gradient(180deg, #56b4d3 0%, #8ecae6 100%);
+      background: linear-gradient(180deg, #ead8b7 0%, #f5ebd6 100%);
       border-bottom: 5px solid var(--wood-dark);
       padding: 14px 12px 18px;
       text-align: center;
-      box-shadow: 0 4px 0 rgba(74, 46, 27, 0.18);
+      box-shadow: 0 4px 0 rgba(74, 46, 27, 0.14);
     }
     .banner-wrap {
       max-width: 560px;
