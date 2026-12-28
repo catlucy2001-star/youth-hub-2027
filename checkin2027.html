@@ -10,6 +10,8 @@
       --card: #ffffff;
       --primary: #b91c1c;
       --primary-light: #fef2f2;
+      --blue: #0284c7;
+      --blue-bg: #e0f2fe;
       --green: #15803d;
       --green-bg: #dcfce7;
       --star: #1f2937;
@@ -99,18 +101,24 @@
     }
     .stats {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
       text-align: center;
     }
+    @media (max-width: 480px) {
+      .stats {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
     .stat-box {
-      padding: 10px 6px;
+      padding: 10px 4px;
       border-radius: 10px;
       background: #f9fafb;
       border: 1px solid var(--border);
     }
-    .stat-num { font-size: 1.35rem; font-weight: 800; }
-    .stat-lbl { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .stat-num { font-size: 1.25rem; font-weight: 800; }
+    .stat-lbl { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .stat-will .stat-num { color: var(--blue); }
     .stat-present .stat-num { color: var(--green); }
     .stat-star .stat-num { color: var(--star); }
     .stat-leave .stat-num { color: var(--amber); }
@@ -149,6 +157,7 @@
       flex-direction: column;
       gap: 10px;
     }
+    .card.status-我會到 { border-left-color: var(--blue); background: #f0f9ff; }
     .card.status-實體出席 { border-left-color: var(--green); background: #f0fdf4; }
     .card.status-線上黑星星 { border-left-color: var(--star); background: #f3f4f6; }
     .card.status-請假 { border-left-color: var(--amber); background: #fffbeb; }
@@ -171,18 +180,26 @@
     .badge-fam { background: #fce7f3; color: #9d174d; }
     .actions {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+    @media (max-width: 360px) {
+      .actions {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
     .act-btn {
-      padding: 7px 4px;
+      padding: 7px 2px;
       border-radius: 7px;
       border: 1px solid #d1d5db;
       background: #fff;
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
     }
+    .act-btn.active-will { background: var(--blue); color: #fff; border-color: var(--blue); }
     .act-btn.active-present { background: var(--green); color: #fff; border-color: var(--green); }
     .act-btn.active-star { background: var(--star); color: #fff; border-color: var(--star); }
     .act-btn.active-leave { background: var(--amber); color: #fff; border-color: var(--amber); }
@@ -418,6 +435,10 @@
   <!-- 即時統計 -->
   <div class="panel">
     <div class="stats">
+      <div class="stat-box stat-will">
+        <div class="stat-num" id="cntWill">0</div>
+        <div class="stat-lbl">🙋 我會到</div>
+      </div>
       <div class="stat-box stat-present">
         <div class="stat-num" id="cntPresent">0</div>
         <div class="stat-lbl">實體出席</div>
@@ -656,15 +677,17 @@
     const fam = document.getElementById('familySelect').value;
     const baseList = state.members.filter(m => matchClassFilter(m.className, cls) && (!fam || m.family === fam));
 
-    let present = 0, star = 0, leave = 0, absent = 0;
+    let will = 0, present = 0, star = 0, leave = 0, absent = 0;
     baseList.forEach(m => {
       const s = state.records[m.name]?.status;
-      if (s === '實體出席') present++;
+      if (s === '我會到') will++;
+      else if (s === '實體出席') present++;
       else if (s === '線上黑星星') star++;
       else if (s === '請假') leave++;
       else if (!isUnassignedClass(m.className)) absent++;
     });
 
+    document.getElementById('cntWill').textContent = will;
     document.getElementById('cntPresent').textContent = present;
     document.getElementById('cntStar').textContent = star;
     document.getElementById('cntLeave').textContent = leave;
@@ -683,6 +706,12 @@
       const safeName = m.name.replace(/'/g, "\\'");
       const safeClass = m.className.replace(/'/g, "\\'");
       const safeFam = m.family.replace(/'/g, "\\'");
+      let statusLabel = '未到';
+      let statusColor = '#b91c1c';
+      if (st === '我會到') { statusLabel = '🙋 我會到'; statusColor = '#0284c7'; }
+      else if (st === '線上黑星星') { statusLabel = '★ 線上出席'; statusColor = '#374151'; }
+      else if (st) { statusLabel = st; statusColor = '#374151'; }
+
       return `
         <div class="card status-${st}">
           <div class="card-head">
@@ -693,11 +722,13 @@
                 <span class="badge badge-fam">${m.family}</span>
               </div>
             </div>
-            <div style="font-size:0.8rem;font-weight:700;color:${st ? '#374151' : '#b91c1c'}">
-              ${st === '線上黑星星' ? '★ 線上出席' : (st || '未到')}
+            <div style="font-size:0.8rem;font-weight:700;color:${statusColor}">
+              ${statusLabel}
             </div>
           </div>
           <div class="actions">
+            <button class="act-btn ${st === '我會到' ? 'active-will' : ''}"
+              onclick="toggleStatus('${safeName}','${safeClass}','${safeFam}','我會到')">我會到</button>
             <button class="act-btn ${st === '實體出席' ? 'active-present' : ''}"
               onclick="toggleStatus('${safeName}','${safeClass}','${safeFam}','實體出席')">實體報到</button>
             <button class="act-btn ${st === '線上黑星星' ? 'active-star' : ''}"
