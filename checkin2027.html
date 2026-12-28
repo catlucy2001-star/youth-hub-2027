@@ -255,7 +255,7 @@
       color: #fff;
     }
     .q-card-title {
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 800;
       margin-bottom: 4px;
     }
@@ -266,6 +266,74 @@
     .q-card.active .q-card-sub {
       color: #fee2e2;
     }
+
+    /* 當日各區各班人數小卡 & 交叉統計表 */
+    .q-card-summary {
+      border-color: #2563eb;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+    .q-card-summary:hover {
+      background: #dbeafe;
+      border-color: #1d4ed8;
+    }
+    .q-card-summary .q-card-sub {
+      color: #3b82f6;
+      font-weight: 600;
+    }
+    .summary-modal {
+      max-width: 96vw;
+      width: 1120px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+    }
+    .sum-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .sum-table th, .sum-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+    }
+    .sum-table th.sticky-col, .sum-table td.sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: #f8fafc;
+      font-weight: 700;
+    }
+    .sum-table thead th.sticky-col { z-index: 3; }
+    .c-2 { background: #e0e7ff; }       /* 二班 紫藍色 */
+    .c-yy { background: #dcfce7; }      /* 幼幼 綠色 */
+    .c-sq { background: #e0f2fe; }      /* 社青 淺藍色 */
+    .c-gs { background: #fef3c7; }      /* 國小 黃橘色 */
+    .c-xq { background: #ffe4e6; }      /* 學青 粉紅色 */
+    .c-tot { background: #fef08a; font-weight: 800; } /* 小計/總計 黃色 */
+    .sum-table tr.total-row td {
+      background: #f1f5f9;
+      font-weight: 800;
+    }
+    .sum-table tr.total-row td.c-tot {
+      background: #fde047;
+    }
+    .sum-table td.zero-val { color: #cbd5e1; }
   </style>
 </head>
 <body>
@@ -307,6 +375,10 @@
     <div class="q-card" id="qcard-社青" onclick="selectQuickClass('社青')">
       <div class="q-card-title">社青班</div>
       <div class="q-card-sub" id="qstat-社青">載入中...</div>
+    </div>
+    <div class="q-card q-card-summary" onclick="openSummaryModal()">
+      <div class="q-card-title">📊 當日各區各班人數</div>
+      <div class="q-card-sub" id="qstat-summary">點擊檢視總表</div>
     </div>
   </div>
 
@@ -396,6 +468,23 @@
     <div class="modal-actions">
       <button class="btn btn-outline" onclick="closeModal()">取消</button>
       <button class="btn btn-primary" onclick="submitNewEvent()">建立場次</button>
+    </div>
+  </div>
+</div>
+
+<!-- 當日各區各班人數 Modal -->
+<div class="modal-backdrop" id="summaryModal">
+  <div class="modal summary-modal">
+    <div class="summary-head">
+      <h2 id="summaryTitle" style="margin:0;">當日各區各班人數總計</h2>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-outline" onclick="copySummaryText()">複製總表文字</button>
+        <button class="btn btn-primary" onclick="closeSummaryModal()">關閉</button>
+      </div>
+    </div>
+    <div class="table-wrap" id="summaryTableWrap"></div>
+    <div style="font-size:0.78rem; color:#6b7280; margin-top:8px;">
+      ※ 統計範圍為目前所選場次的「已到人數」（含實體出席 ＋ ★ 線上黑星星）。
     </div>
   </div>
 </div>
@@ -529,6 +618,13 @@
       });
       sub.textContent = `已到 ${arrived} / ${group.length}（未到 ${absent}）`;
     });
+
+    const totalArrived = state.members.filter(m => {
+      const s = state.records[m.name]?.status;
+      return s === '實體出席' || s === '線上黑星星';
+    }).length;
+    const sumSub = document.getElementById('qstat-summary');
+    if (sumSub) sumSub.textContent = `目前共到 ${totalArrived} 人`;
   }
 
   function getFilteredMembers() {
@@ -677,6 +773,104 @@
       console.error(e);
       showToast('新增場次失敗：' + e.message);
     }
+  }
+
+  const SUMMARY_COLS = [
+    { key: '2-1(幹部)', cls: 'c-2' },
+    { key: '2-1(學員)', cls: 'c-2' },
+    { key: '2-2(幹部)', cls: 'c-2' },
+    { key: '2-2(學員)', cls: 'c-2' },
+    { key: '2-3(幹部)', cls: 'c-2' },
+    { key: '2-3(學員)', cls: 'c-2' },
+    { key: '幼幼(師資)', cls: 'c-yy' },
+    { key: '幼幼(學員)', cls: 'c-yy' },
+    { key: '社青(幹部)', cls: 'c-sq' },
+    { key: '社青(學員)', cls: 'c-sq' },
+    { key: '國小(幹部)', cls: 'c-gs' },
+    { key: '國小(學員)', cls: 'c-gs' },
+    { key: '學青(幹部)', cls: 'c-xq' },
+    { key: '學青(學員)', cls: 'c-xq' }
+  ];
+
+  function openSummaryModal() {
+    const ev = state.events.find(e => e.id === state.currentEventId);
+    document.getElementById('summaryTitle').textContent =
+      `📊 ${ev ? ev.name : '當日'}｜各區各班出席人數總計`;
+
+    const arrivedMembers = state.members.filter(m => {
+      const s = state.records[m.name]?.status;
+      return s === '實體出席' || s === '線上黑星星';
+    });
+
+    const areaSet = new Set(state.members.map(m => m.area || '未分區'));
+    const areas = [...areaSet].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+
+    const matrix = {};
+    areas.forEach(a => {
+      matrix[a] = {};
+      SUMMARY_COLS.forEach(c => matrix[a][c.key] = 0);
+    });
+
+    arrivedMembers.forEach(m => {
+      const a = m.area || '未分區';
+      if (matrix[a] && matrix[a][m.className] !== undefined) {
+        matrix[a][m.className]++;
+      }
+    });
+
+    let html = `<table class="sum-table"><thead><tr><th class="sticky-col">區域</th>`;
+    SUMMARY_COLS.forEach(c => {
+      html += `<th class="${c.cls}">${c.key}</th>`;
+    });
+    html += `<th class="c-tot">小計</th></tr></thead><tbody>`;
+
+    const colTotals = {};
+    SUMMARY_COLS.forEach(c => colTotals[c.key] = 0);
+    let grandTotal = 0;
+
+    areas.forEach(a => {
+      let rowSum = 0;
+      let rowHtml = `<tr><td class="sticky-col">${a}</td>`;
+      SUMMARY_COLS.forEach(c => {
+        const val = matrix[a][c.key];
+        rowSum += val;
+        colTotals[c.key] += val;
+        rowHtml += `<td class="${c.cls} ${val === 0 ? 'zero-val' : ''}">${val}</td>`;
+      });
+      grandTotal += rowSum;
+      rowHtml += `<td class="c-tot">${rowSum}</td></tr>`;
+      html += rowHtml;
+    });
+
+    html += `<tr class="total-row"><td class="sticky-col">總和</td>`;
+    SUMMARY_COLS.forEach(c => {
+      html += `<td class="${c.cls}">${colTotals[c.key]}</td>`;
+    });
+    html += `<td class="c-tot">${grandTotal}</td></tr></tbody></table>`;
+
+    document.getElementById('summaryTableWrap').innerHTML = html;
+    document.getElementById('summaryModal').classList.add('open');
+  }
+
+  function closeSummaryModal() {
+    document.getElementById('summaryModal').classList.remove('open');
+  }
+
+  function copySummaryText() {
+    const ev = state.events.find(e => e.id === state.currentEventId);
+    const arrived = state.members.filter(m => {
+      const s = state.records[m.name]?.status;
+      return s === '實體出席' || s === '線上黑星星';
+    });
+    const byArea = {};
+    arrived.forEach(m => {
+      const a = m.area || '未分區';
+      byArea[a] = (byArea[a] || 0) + 1;
+    });
+    const lines = Object.keys(byArea).sort((a, b) => a.localeCompare(b, 'zh-Hant'))
+      .map(a => `${a}：${byArea[a]}人`);
+    const text = `【${ev ? ev.name : '當日'} 各區出席總計】\n總出席：${arrived.length} 人\n` + lines.join('\n');
+    navigator.clipboard.writeText(text).then(() => showToast('已複製各區人數摘要，可貼到 LINE'));
   }
 
   refreshData();
