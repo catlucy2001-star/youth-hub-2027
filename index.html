@@ -3,57 +3,92 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 青年修辦任務牆｜活動整合平台</title>
+  <title>2027 青年修辦冒險任務牆｜RPG 版</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
   <style>
     /* =========================================
-       方案 A：典雅水墨・仙俠榜單風（CSS 主題變數）
-       之後要換成 B/C/E/F 風格，只需調整這裡即可
+       方案 E：像素 RPG 冒險風（CSS 主題變數）
     ========================================= */
     :root {
-      --bg: #f6f2e9;           /* 宣紙米白底 */
-      --card: #fffdf9;         /* 卷軸卡片白 */
-      --primary: #2d4739;      /* 松墨綠（主色） */
-      --primary-light: #e8efe9;
-      --seal: #a8322d;         /* 硃砂紅（印章色） */
-      --seal-light: #f9ebe9;
-      --gold: #b88b3a;         /* 泥金（邊框/重點色） */
-      --gold-light: #f7f0e1;
-      --text: #2c241b;         /* 濃墨字 */
-      --muted: #6b5e4f;        /* 淡墨字 */
-      --border: #d9cbb2;       /* 宣紙金邊 */
+      --bg-sky: #8ecae6;       /* 天空藍像素背景 */
+      --bg-grass: #e9f5db;     /* 草原米綠點綴 */
+      --wood-dark: #4a2e1b;    /* 深木邊框 */
+      --wood-mid: #7c4d2b;     /* 中木框 */
+      --card: #fff8e7;         /* 羊皮紙米黃卡片 */
+      --card-inner: #fdf0d5;   /* 內層任務框 */
+      --primary: #2a9d8f;      /* 冒險者翠綠 */
+      --primary-dark: #1f746a;
+      --seal: #e63946;         /* 勇者朱紅 */
+      --seal-dark: #b82935;
+      --gold: #f4a261;         /* 寶箱金橘 */
+      --gold-dark: #d97706;
+      --gold-light: #fef3c7;
+      --text: #3b2314;         /* 深褐像素字 */
+      --muted: #6e4f3a;        /* 淺褐字 */
+      --shadow: 4px 4px 0px #4a2e1b;
+      --shadow-sm: 2px 2px 0px #4a2e1b;
     }
 
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Noto Serif TC", "PingFang TC", "Microsoft JhengHei", serif;
-      background-color: var(--bg);
-      background-image: radial-gradient(circle at 20% 0%, rgba(184, 139, 58, 0.08), transparent 40%),
-                        radial-gradient(circle at 80% 100%, rgba(45, 71, 57, 0.08), transparent 40%);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background-color: #dceef7;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.35) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.35) 2px, transparent 2px);
+      background-size: 24px 24px;
       color: var(--text);
       line-height: 1.55;
       padding-bottom: 48px;
     }
 
+    /* 像素風格標題字 */
+    .pixel-font {
+      font-family: "DotGothic16", "Noto Sans TC", sans-serif;
+      letter-spacing: 1.5px;
+    }
+
+    /* 頂部橫幅區 */
     header {
-      background: linear-gradient(135deg, #1f3328 0%, #2d4739 100%);
-      color: #fffdf9;
-      padding: 24px 16px 20px;
+      background: linear-gradient(180deg, #56b4d3 0%, #8ecae6 100%);
+      border-bottom: 5px solid var(--wood-dark);
+      padding: 14px 12px 18px;
       text-align: center;
-      border-bottom: 3px solid var(--gold);
-      box-shadow: 0 3px 12px rgba(44, 36, 27, 0.18);
+      box-shadow: 0 4px 0 rgba(74, 46, 27, 0.18);
     }
-    header h1 {
+    .banner-wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      border: 4px solid var(--wood-dark);
+      background: var(--wood-mid);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border-radius: 6px;
+    }
+    .banner-img {
+      width: 100%;
+      display: block;
+      image-rendering: auto;
+    }
+    .banner-fallback {
+      padding: 20px 14px;
+      background: linear-gradient(135deg, #2b6cb0 0%, #38a169 100%);
+      color: #fff8e7;
+    }
+    .banner-fallback h1 {
       margin: 0;
-      font-size: 1.45rem;
-      letter-spacing: 2px;
-      font-weight: 700;
+      font-size: 1.5rem;
+      text-shadow: 3px 3px 0 #4a2e1b;
     }
-    header p {
-      margin: 6px 0 0;
-      font-size: 0.88rem;
-      color: #e6d8be;
-      letter-spacing: 1px;
+    .banner-fallback p {
+      margin: 8px 0 0;
+      font-size: 0.9rem;
+      color: #fef3c7;
+      font-weight: 700;
+      text-shadow: 1px 1px 0 #4a2e1b;
     }
 
     .container {
@@ -62,22 +97,15 @@
       padding: 0 14px;
     }
 
+    /* RPG 木框羊皮紙卡片 */
     .card {
       background: var(--card);
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 3px 10px rgba(44, 36, 27, 0.06);
-      border: 1px solid var(--border);
+      border: 4px solid var(--wood-dark);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
       position: relative;
-    }
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 4px;
-      border: 1px solid rgba(184, 139, 58, 0.25);
-      border-radius: 9px;
-      pointer-events: none;
     }
     .card h2 {
       margin: 0 0 12px;
@@ -85,30 +113,35 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      color: var(--primary);
-      border-bottom: 1px dashed var(--border);
+      gap: 8px;
+      color: var(--wood-dark);
+      border-bottom: 3px dashed #c8a986;
       padding-bottom: 8px;
-      letter-spacing: 0.5px;
+    }
+    .board-subtitle {
+      font-size: 0.76rem;
+      color: #fff;
+      background: var(--primary);
+      padding: 2px 8px;
+      border: 2px solid var(--wood-dark);
+      border-radius: 4px;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
-    .board-subtitle {
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-weight: normal;
-      letter-spacing: 0;
-    }
+    /* 任務卡片 */
     .mission-card {
-      background: #fffcf5;
-      border: 1px solid #d7c7a9;
-      border-left: 4px solid var(--gold);
-      border-radius: 8px;
+      background: #fffdf7;
+      border: 3px solid var(--wood-dark);
+      border-left: 8px solid var(--gold-dark);
+      border-radius: 6px;
       padding: 12px 14px;
-      margin-bottom: 10px;
-      position: relative;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
     }
     .mission-card.highlight {
       border-left-color: var(--seal);
-      background: #fdf9f5;
+      background: #fff5f5;
     }
     .mission-top {
       display: flex;
@@ -118,102 +151,104 @@
       margin-bottom: 6px;
     }
     .mission-title {
-      font-weight: 700;
-      font-size: 0.98rem;
+      font-weight: 900;
+      font-size: 1rem;
       color: var(--text);
     }
+
+    /* 右上角像素印章標籤 */
     .seal-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--seal);
-      border: 1px solid var(--seal);
-      background: var(--seal-light);
-      padding: 2px 6px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: #fff;
+      border: 2px solid var(--wood-dark);
+      background: var(--seal);
+      padding: 2px 8px;
       border-radius: 4px;
       white-space: nowrap;
-      letter-spacing: 0.5px;
+      box-shadow: 2px 2px 0 var(--wood-dark);
     }
-    .seal-tag.open {
-      color: var(--primary);
-      border-color: var(--primary);
-      background: var(--primary-light);
-    }
-    .seal-tag.gold {
-      color: #8a6420;
-      border-color: var(--gold);
-      background: var(--gold-light);
-    }
+    .seal-tag.open { background: var(--primary); }
+    .seal-tag.gold { background: var(--gold-dark); }
+
     .mission-meta {
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       color: var(--muted);
       margin-bottom: 4px;
     }
-    .mission-meta strong {
-      color: var(--text);
-    }
+    .mission-meta strong { color: var(--text); }
+
+    /* EXP 獎勵條 */
     .mission-reward {
       font-size: 0.82rem;
-      color: #8a6420;
+      font-weight: 700;
+      color: #92400e;
       background: var(--gold-light);
+      border: 2px solid var(--gold-dark);
       display: inline-block;
-      padding: 2px 8px;
+      padding: 3px 10px;
       border-radius: 4px;
-      margin-top: 4px;
+      margin-top: 6px;
     }
     .mission-actions {
-      margin-top: 8px;
+      margin-top: 10px;
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
 
+    /* 輸入框與按鈕（按下去會有像素卡楯感） */
     .row { display: flex; gap: 8px; }
     input[type="text"], select {
       width: 100%;
       padding: 10px 12px;
-      border: 1px solid #cbbba0;
-      border-radius: 8px;
+      border: 3px solid var(--wood-dark);
+      border-radius: 6px;
       font-size: 0.95rem;
       background: #fff;
       color: var(--text);
       font-family: inherit;
+      font-weight: 700;
     }
     input:focus, select:focus {
       outline: none;
+      background: #fffbeb;
       border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(45, 71, 57, 0.15);
     }
     button, .btn-link {
       display: inline-block;
       text-align: center;
       text-decoration: none;
-      border: none;
-      border-radius: 8px;
+      border: 3px solid var(--wood-dark);
+      border-radius: 6px;
       padding: 9px 14px;
       font-size: 0.92rem;
-      font-weight: 700;
+      font-weight: 900;
       cursor: pointer;
-      transition: opacity 0.2s, transform 0.1s;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.08s, box-shadow 0.08s;
       font-family: inherit;
     }
-    button:active, .btn-link:active { opacity: 0.85; transform: scale(0.98); }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button:active, .btn-link:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--wood-dark);
+    }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-seal { background: var(--seal); color: #fff; }
     .btn-outline {
       background: #fff;
-      color: var(--primary);
-      border: 1px solid var(--primary);
-      padding: 6px 12px;
-      font-size: 0.84rem;
+      color: var(--wood-dark);
+      padding: 7px 12px;
+      font-size: 0.85rem;
     }
+    .btn-outline:hover { background: var(--gold-light); }
     .btn-checkin {
-      background: linear-gradient(135deg, #2d4739, #3c5f4c);
+      background: var(--primary);
       color: #fff;
       width: 100%;
       padding: 12px 16px;
       font-size: 0.98rem;
-      border: 1px solid var(--gold);
     }
 
     .badge {
@@ -221,19 +256,19 @@
       padding: 2px 8px;
       border-radius: 4px;
       font-size: 0.78rem;
-      font-weight: 700;
-      background: var(--primary-light);
-      color: var(--primary);
+      font-weight: 900;
+      background: var(--primary);
+      color: #fff;
       margin-right: 6px;
-      border: 1px solid #c3d4c7;
+      border: 2px solid var(--wood-dark);
     }
     .info-box {
-      background: #f9f6ee;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      background: var(--card-inner);
+      border: 3px solid var(--wood-dark);
+      border-radius: 6px;
       padding: 12px;
       font-size: 0.9rem;
-      margin-top: 10px;
+      margin-top: 12px;
     }
     .info-box div { margin-bottom: 4px; }
 
@@ -242,44 +277,48 @@
       align-items: flex-start;
       gap: 10px;
       padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      border: 3px solid var(--wood-dark);
+      border-radius: 6px;
       margin-bottom: 8px;
       cursor: pointer;
       background: #fff;
     }
-    .group-option input { margin-top: 4px; transform: scale(1.15); }
-    .group-option strong { display: block; font-size: 0.95rem; color: var(--primary); }
+    .group-option:hover { background: var(--gold-light); }
+    .group-option input { margin-top: 4px; transform: scale(1.2); }
+    .group-option strong { display: block; font-size: 0.96rem; color: var(--wood-dark); }
     .group-option span { font-size: 0.8rem; color: var(--muted); }
 
     .hidden { display: none; }
     .status-msg {
       margin-top: 10px;
       padding: 10px 12px;
-      border-radius: 8px;
+      border-radius: 6px;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 700;
+      border: 2px solid var(--wood-dark);
     }
-    .status-ok { background: var(--primary-light); color: var(--primary); border: 1px solid #b5ccb9; }
-    .status-err { background: var(--seal-light); color: var(--seal); border: 1px solid #e2b4b0; }
-    label.field-label { display: block; font-size: 0.84rem; color: var(--muted); margin: 10px 0 4px; }
+    .status-ok { background: #d1fae5; color: #065f46; }
+    .status-err { background: #fee2e2; color: #991b1b; }
+    label.field-label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--muted); margin: 10px 0 4px; }
 
     .checkin-box {
-      background: #f3f6f4;
-      border: 1px dashed #9fb3a5;
-      border-radius: 10px;
+      background: #e0f2fe;
+      border: 3px dashed #0369a1;
+      border-radius: 8px;
       padding: 14px;
       text-align: center;
     }
     .checkin-box p {
       margin: 0 0 10px;
-      font-size: 0.85rem;
-      color: var(--primary);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #0c4a6e;
     }
 
     .footer-note {
       text-align: center;
       font-size: 0.78rem;
+      font-weight: 700;
       color: var(--muted);
       margin-top: 12px;
     }
@@ -287,31 +326,38 @@
 </head>
 <body>
   <header>
-    <h1>2027 青年修辦任務牆</h1>
-    <p>佛堂修仙歷練榜・積功累德・志在聖賢</p>
+    <div class="banner-wrap">
+      <!-- 若已上傳 banner.jpg 會顯示像素橫幅；尚未上傳則自動顯示下方像素標題框 -->
+      <img src="banner.jpg" alt="2027 青年修辦冒險任務牆" class="banner-img"
+           onerror="this.style.display='none'; document.getElementById('bannerFallback').style.display='block';" />
+      <div id="bannerFallback" class="banner-fallback" style="display:none;">
+        <h1 class="pixel-font">2027 青年修辦冒險任務牆</h1>
+        <p>★ 行功立德・共闖修辦關卡・積聚福慧資糧 ★</p>
+      </div>
+    </div>
   </header>
 
   <div class="container">
-    <!-- 一、公告欄：當前修仙任務牆（全即時串接後台試算表） -->
+    <!-- 一、公告欄：當前修仙任務牆 -->
     <div class="card">
       <h2>
-        <span>📜 當前修仙任務（公布欄）</span>
-        <span class="board-subtitle">即時同步後台試算表</span>
+        <span class="pixel-font">📜 當前修辦任務（公布欄）</span>
+        <span class="board-subtitle">即時同步後台</span>
       </h2>
       <div id="missionBoard">
-        <div style="font-size:0.86rem;color:var(--muted);">任務榜單載入中...</div>
+        <div style="font-size:0.86rem;color:var(--muted);">任務榜單讀取中...</div>
       </div>
     </div>
 
     <!-- 二、修士玉簡（個人修行檔案） -->
     <div class="card" id="passportCard">
-      <h2>① 修士玉簡（個人修行檔案）</h2>
+      <h2 class="pixel-font">① 修士玉簡（個人修行檔案）</h2>
       <p style="margin:0 0 10px;font-size:0.85rem;color:var(--muted);">
         輸入修士姓名即可調閱歷年修辦足跡；初入山門之新夥伴將自動開啟立檔。
       </p>
       <div class="row">
         <input type="text" id="searchName" placeholder="請輸入修士姓名（例如：王小明）" />
-        <button class="btn-primary" id="btnSearch" onclick="handleSearch()">查驗仙籍</button>
+        <button class="btn-primary" id="btnSearch" onclick="handleSearch()" style="white-space:nowrap;">查驗仙籍</button>
       </div>
       <div id="searchMsg"></div>
 
@@ -347,7 +393,7 @@
 
       <!-- 新人建檔表單 -->
       <div id="newMemberBox" class="info-box hidden">
-        <div style="font-weight:700;color:var(--seal);margin-bottom:6px;">✨ 初入山門！請填寫修士入門立檔：</div>
+        <div style="font-weight:900;color:var(--seal);margin-bottom:6px;">✨ 初入山門！請填寫修士入門立檔：</div>
         <label class="field-label">所屬區域</label>
         <select id="newArea">
           <option value="C0.雙溪">C0.雙溪</option>
@@ -380,50 +426,15 @@
       </div>
     </div>
 
-      <!-- 新人建檔表單 -->
-      <div id="newMemberBox" class="info-box hidden">
-        <div style="font-weight:700;color:var(--seal);margin-bottom:6px;">✨ 查無資料，請填寫新人簡易建檔：</div>
-        <label class="field-label">所屬區域</label>
-        <select id="newArea">
-          <option value="C0.雙溪">C0.雙溪</option>
-          <option value="C1.萬華">C1.萬華</option>
-          <option value="C2.松山">C2.松山</option>
-          <option value="C3.士林">C3.士林</option>
-          <option value="C4.新店">C4.新店</option>
-          <option value="C5.三重">C5.三重</option>
-          <option value="C6.板橋">C6.板橋</option>
-          <option value="C7.樹林">C7.樹林</option>
-          <option value="C8.林口">C8.林口</option>
-          <option value="C9.中南區">C9.中南區</option>
-          <option value="其他">其他</option>
-        </select>
-        <label class="field-label">目前班別</label>
-        <select id="newClass">
-          <option value="學青(學員)">學青(學員)</option>
-          <option value="社青(學員)">社青(學員)</option>
-          <option value="國小(學員)">國小(學員)</option>
-          <option value="幼幼(學員)">幼幼(學員)</option>
-          <option value="陪同">陪同</option>
-          <option value="其他">其他</option>
-        </select>
-        <label class="field-label">手機末 3 碼（選填）</label>
-        <input type="text" id="newPhone" maxlength="3" placeholder="例如：123" />
-      </div>
-
-      <div id="updateOnlyBtnWrap" class="hidden" style="margin-top:12px;">
-        <button class="btn-outline" style="width:100%;padding:10px;" onclick="toggleActionSection()">展開「新春團拜表演」組別報名 ▼</button>
-      </div>
-    </div>
-
-    <!-- 三、新春團拜報名（收合區） -->
+    <!-- 三、新春團拜表演任務接取（收合區） -->
     <div id="actionSection" class="card hidden">
       <h2>
-        <span>② 新春團拜表演報名</span>
+        <span class="pixel-font">② 接取新春團拜表演任務</span>
         <button class="btn-outline" style="padding:2px 8px;font-size:0.78rem;" onclick="toggleActionSection(false)">收起</button>
       </h2>
 
       <div style="font-size:0.86rem;font-weight:700;color:var(--muted);margin-bottom:8px;">
-        🎤 勾選欲參加的表演組別（可複選，僅更新資料可略過）
+        ⚔️ 選擇欲加入的修行組別（可複選，僅更新修士檔案可略過）
       </div>
       <label class="group-option">
         <input type="checkbox" name="perfGroup" value="手語" />
@@ -446,14 +457,14 @@
       <input type="text" id="actNote" placeholder="選填" />
 
       <div style="margin-top:14px;">
-        <button class="btn-seal" style="width:100%;padding:12px;" id="btnSubmit" onclick="handleSubmit()">送出報名 / 更新個人資料</button>
+        <button class="btn-seal" style="width:100%;padding:12px;" id="btnSubmit" onclick="handleSubmit()">立下任務狀 / 更新修士檔案</button>
       </div>
       <div id="submitMsg"></div>
     </div>
 
-    <!-- 四、志工時數簽到打卡（統一入口） -->
+    <!-- 四、志工功德・時數打卡（統一入口） -->
     <div class="card">
-      <h2>⏱ 志工時數簽到打卡（統一入口）</h2>
+      <h2 class="pixel-font">⏱ 志工功德・時數打卡（統一入口）</h2>
       <div class="checkin-box">
         <p>正式志工服務時數已統一整合至專用系統，請直接點擊下方按鈕進行簽到／簽退打卡。</p>
         <a id="checkinLinkBtn" href="https://catlucy2001-star.github.io/volunteer-checkin-2027/" target="_blank" class="btn-link btn-checkin">
@@ -463,7 +474,7 @@
     </div>
 
     <div class="footer-note">
-      ※ 任務牆已與後台「活動開關與設定」即時連動，修改試算表並重新整理即可更新
+      ★ 任務牆已與後台「活動開關與設定」即時連動｜方案 E：像素 RPG 冒險風 ★
     </div>
   </div>
 
@@ -471,12 +482,18 @@
     const API_URL = "https://script.google.com/macros/s/AKfycbzRGqnHn0JW-h2MzsmgULY6cT1lS_7DzGVNtRkb-6p_Giys2sKoSEax9tl71qzg0vS_/exec";
     const VOLUNTEER_CHECKIN_URL = "https://catlucy2001-star.github.io/volunteer-checkin-2027/";
 
-    // L 欄圖示代號對應 Emoji（未來換 B/E/F 版可直接換成插圖 PNG）
+    // L 欄圖示代號對應 Emoji
     const ICON_MAP = {
       drum: "🥁",
       camp: "⛺",
       bagua: "☯️",
       crown: "👑",
+      scroll: "📜",
+      chest: "🎁",
+      exp: "🪙",
+      elixir: "🏺",
+      stamp: "🔖",
+      map: "🗺️",
       default: "📜"
     };
 
@@ -507,11 +524,11 @@
           let tagClass = 'open';
           if (tagText) {
             if (tagText.includes('限定') || tagText.includes('清口') || tagText.includes('考驗')) {
-              tagClass = '';       // 硃砂紅
+              tagClass = '';       // 朱紅
             } else if (tagText.includes('幹部') || tagText.includes('傳送門') || tagText.includes('歷練')) {
-              tagClass = 'gold';   // 泥金色
+              tagClass = 'gold';   // 金橘
             } else {
-              tagClass = 'open';   // 松墨綠
+              tagClass = 'open';   // 翠綠
             }
           } else {
             tagText = '可接取';
@@ -575,10 +592,10 @@
       const name = document.getElementById('searchName').value.trim();
       const msg = document.getElementById('searchMsg');
       if (!name) {
-        msg.innerHTML = '<div class="status-msg status-err">請先輸入姓名</div>';
+        msg.innerHTML = '<div class="status-msg status-err">請先輸入修士姓名</div>';
         return;
       }
-      msg.innerHTML = '<div style="font-size:0.86rem;color:var(--muted);margin-top:8px;">查詢中...</div>';
+      msg.innerHTML = '<div style="font-size:0.86rem;color:var(--muted);margin-top:8px;">查驗仙籍中...</div>';
       document.getElementById('submitMsg').innerHTML = '';
 
       try {
@@ -623,7 +640,7 @@
       const btn = document.getElementById('btnSubmit');
       const msg = document.getElementById('submitMsg');
       btn.disabled = true;
-      btn.textContent = '送出中...';
+      btn.textContent = '立狀送出中...';
       msg.innerHTML = '';
 
       try {
@@ -672,9 +689,9 @@
 
         msg.innerHTML = `
           <div class="status-msg status-ok">
-            ✅ 已完成！編號：${finalId}${groups.length > 0 ? `（已登記：${groups.join('、')}）` : '（個人資料已更新）'}
+            ✅ 任務接取完成！修士編號：${finalId}${groups.length > 0 ? `（已登記：${groups.join('、')}）` : '（修士檔案已更新）'}
             <div style="margin-top:8px;">
-              <a href="${VOLUNTEER_CHECKIN_URL}" target="_blank" style="color:var(--primary);font-weight:700;text-decoration:underline;">
+              <a href="${VOLUNTEER_CHECKIN_URL}" target="_blank" style="color:#065f46;font-weight:900;text-decoration:underline;">
                 👉 立即前往志工時數打卡系統簽到 →
               </a>
             </div>
@@ -683,7 +700,7 @@
         msg.innerHTML = '<div class="status-msg status-err">送出失敗，請稍後重試。</div>';
       } finally {
         btn.disabled = false;
-        btn.textContent = '送出報名 / 更新個人資料';
+        btn.textContent = '立下任務狀 / 更新修士檔案';
       }
     }
 
