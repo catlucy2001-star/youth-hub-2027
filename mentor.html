@@ -3,451 +3,502 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>點傳師專屬｜前賢修辦足跡查詢卡</title>
+  <title>青年《修辦道程圖》軌跡查詢</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #1e3a5f;
-      --primary-light: #eff6ff;
-      --gold: #b45309;
-      --gold-bg: #fffbeb;
-      --gold-border: #fde68a;
-      --accent: #0f766e;
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --bg-sky: #f5ebd6;       /* 暖米羊皮紙底 */
+      --wood-dark: #4a2e1b;    /* 深木邊框 */
+      --wood-mid: #7c4d2b;     /* 中木框 */
+      --card: #fffdf7;         /* 溫暖奶油白卡片 */
+      --card-inner: #fdf0d5;   /* 內層任務框 */
+      --primary: #3b7a57;      /* 溫潤道院翠綠 */
+      --primary-dark: #28563c;
+      --seal: #b83b32;         /* 溫潤燈籠紅 */
+      --gold: #e8a848;         /* 卷軸金橘 */
+      --gold-dark: #b87314;
+      --gold-light: #fef3c7;
+      --blue-soft: #e0f2fe;
+      --blue-dark: #0369a1;
+      --text: #3b2314;
+      --muted: #6e4f3a;
+      --shadow: 4px 4px 0px #4a2e1b;
+      --shadow-sm: 2px 2px 0px #4a2e1b;
     }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      background: var(--bg);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background-color: #f3ead8;
+      background-image:
+        linear-gradient(rgba(124, 77, 43, 0.08) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(124, 77, 43, 0.08) 2px, transparent 2px);
+      background-size: 24px 24px;
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.55;
       padding-bottom: 48px;
     }
+
+    .pixel-font {
+      font-family: "DotGothic16", "Noto Sans TC", sans-serif;
+      letter-spacing: 1.5px;
+    }
+
     header {
-      background: linear-gradient(135deg, #0f2942, #1e3a5f);
-      color: #fff;
-      padding: 22px 16px 20px;
+      background: linear-gradient(180deg, #ead8b7 0%, #f5ebd6 100%);
+      border-bottom: 5px solid var(--wood-dark);
+      padding: 16px 12px 18px;
       text-align: center;
-      box-shadow: 0 3px 10px rgba(15, 41, 66, 0.2);
+      box-shadow: 0 4px 0 rgba(74, 46, 27, 0.14);
     }
     header h1 {
       margin: 0;
-      font-size: 1.3rem;
-      letter-spacing: 0.8px;
+      font-size: 1.4rem;
+      color: var(--wood-dark);
     }
     header p {
       margin: 6px 0 0;
-      font-size: 0.88rem;
-      opacity: 0.9;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 700;
     }
+
     .container {
-      max-width: 540px;
+      max-width: 620px;
       margin: 18px auto;
       padding: 0 14px;
     }
+
     .card {
       background: var(--card);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.06);
-      border: 1px solid var(--border);
+      border: 4px solid var(--wood-dark);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
     }
     .card h2 {
       margin: 0 0 12px;
       font-size: 1.08rem;
-      color: var(--primary);
+      color: var(--wood-dark);
+      border-bottom: 3px dashed #c8a986;
+      padding-bottom: 8px;
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 6px;
     }
-    .row {
-      display: flex;
-      gap: 8px;
-    }
-    input[type="text"], input[type="password"] {
+
+    .row { display: flex; gap: 8px; }
+    input[type="text"] {
       width: 100%;
-      padding: 12px 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 1rem;
+      padding: 10px 12px;
+      border: 3px solid var(--wood-dark);
+      border-radius: 6px;
+      font-size: 0.95rem;
       background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+    }
+    input:focus {
+      outline: none;
+      background: #fffbeb;
+      border-color: var(--primary);
     }
     button {
-      border: none;
-      border-radius: 10px;
-      padding: 12px 18px;
-      font-size: 0.98rem;
-      font-weight: 700;
+      border: 3px solid var(--wood-dark);
+      border-radius: 6px;
+      padding: 9px 18px;
+      font-size: 0.95rem;
+      font-weight: 900;
       cursor: pointer;
-      white-space: nowrap;
-      transition: opacity 0.2s;
-    }
-    button:active { opacity: 0.82; }
-    .btn-primary {
+      box-shadow: var(--shadow-sm);
       background: var(--primary);
       color: #fff;
+      font-family: inherit;
+      white-space: nowrap;
     }
-    .btn-outline {
-      background: #f8fafc;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      font-size: 0.88rem;
+    button:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--wood-dark);
     }
-    .hidden { display: none !important; }
-    .status-msg {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-    }
-    .status-err { background: #fee2e2; color: #991b1b; }
-    .status-info { background: #e0f2fe; color: #075985; }
 
-    /* 足跡履歷卡樣式 */
-    .profile-card {
-      border-top: 5px solid var(--gold);
-      padding: 0;
-      overflow: hidden;
-    }
+    /* 個人基本抬頭 */
     .profile-header {
-      background: var(--gold-bg);
-      padding: 18px 20px;
-      border-bottom: 1px solid var(--gold-border);
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
+      border-bottom: 3px solid var(--gold);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
     }
-    .profile-name {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: #0f172a;
-      margin: 0;
-    }
-    .profile-id {
+    .id-badge {
       display: inline-block;
-      background: var(--primary);
-      color: #fff;
+      background: var(--wood-dark);
+      color: #fff8e7;
       font-size: 0.78rem;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-      margin-bottom: 6px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 4px;
     }
-    .profile-meta {
-      font-size: 0.92rem;
-      color: #475569;
-      margin-top: 4px;
+    .member-name {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--wood-dark);
+      margin: 2px 0;
     }
-    .class-badge {
-      background: #fff;
-      border: 1.5px solid var(--gold);
-      color: var(--gold);
+    .member-sub {
       font-size: 0.86rem;
+      color: var(--muted);
       font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
+    }
+    .class-pill {
+      background: var(--gold-light);
+      color: #92400e;
+      border: 2px solid var(--gold-dark);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.86rem;
+      font-weight: 900;
       white-space: nowrap;
     }
-    .profile-body {
-      padding: 18px 20px;
-    }
-    .stat-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .stat-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-    }
-    .stat-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    .stat-value {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-top: 2px;
-    }
-    .stat-sub {
-      font-size: 0.74rem;
-      color: var(--accent);
-      margin-top: 2px;
-    }
-    .section-title {
+
+    /* 三線分類卡片 */
+    .track-title {
       font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--primary);
+      font-weight: 900;
+      color: var(--wood-dark);
       margin: 14px 0 8px;
       display: flex;
       align-items: center;
       gap: 6px;
     }
-    .history-class-box {
-      background: var(--primary-light);
-      color: var(--primary);
-      border-radius: 10px;
+    .three-lines {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .three-lines { grid-template-columns: 1fr; }
+    }
+    .line-card {
+      background: #fff;
+      border: 3px solid var(--wood-dark);
+      border-radius: 8px;
+      padding: 12px 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .line-card.duty { border-top: 8px solid var(--seal); }
+    .line-card.class { border-top: 8px solid var(--primary); }
+    .line-card.group { border-top: 8px solid var(--gold-dark); }
+    .line-label {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .line-value {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .line-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #d9cbb2;
+    }
+
+    /* 經典背誦與禮節進度 */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    @media (max-width: 480px) {
+      .progress-grid { grid-template-columns: 1fr; }
+    }
+    .progress-card {
+      background: #fdf6e7;
+      border: 2px solid var(--wood-dark);
+      border-radius: 6px;
       padding: 10px 12px;
-      font-size: 0.92rem;
-      font-weight: 600;
     }
-    .timeline {
-      list-style: none;
-      margin: 0;
-      padding: 0 0 0 14px;
-      border-left: 2px solid #cbd5e1;
+    .progress-card strong {
+      display: block;
+      font-size: 0.88rem;
+      color: #7c2d12;
+      margin-bottom: 4px;
     }
-    .timeline li {
-      position: relative;
-      padding: 0 0 12px 14px;
-      font-size: 0.94rem;
+    .progress-card span {
+      font-size: 0.85rem;
+      font-weight: 700;
       color: var(--text);
     }
-    .timeline li::before {
-      content: "";
-      position: absolute;
-      left: -20px;
-      top: 6px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--gold);
-      border: 2px solid #fff;
-      box-shadow: 0 0 0 2px var(--gold);
+
+    /* 統計雙格 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
     }
-    .timeline li:last-child {
-      padding-bottom: 0;
-    }
-    .back-link {
-      display: block;
+    .stat-box {
+      background: #f5ebd6;
+      border: 2px solid var(--wood-dark);
+      border-radius: 6px;
+      padding: 12px;
       text-align: center;
-      margin-top: 10px;
-      font-size: 0.88rem;
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
     }
-    .hint {
-      font-size: 0.82rem;
+    .stat-label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+    .stat-val { font-size: 1.35rem; font-weight: 900; color: var(--wood-dark); margin: 4px 0; }
+    .stat-note { font-size: 0.75rem; color: var(--primary-dark); font-weight: 700; }
+
+    /* 下一階段學習目標 */
+    .target-box {
+      background: var(--gold-light);
+      border: 3px solid var(--gold-dark);
+      border-radius: 6px;
+      padding: 12px;
+      margin-top: 14px;
+    }
+    .target-box strong {
+      display: block;
+      color: #92400e;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+    .target-box div {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* 歷年足跡 */
+    .footprint-box {
+      margin-top: 12px;
+      font-size: 0.85rem;
       color: var(--muted);
-      margin: 8px 0 0;
+      background: #fff;
+      border: 2px dashed #c8a986;
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+    .footprint-box strong { color: var(--wood-dark); }
+
+    .hidden { display: none; }
+    .status-msg {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 2px solid var(--wood-dark);
+    }
+    .status-err { background: #fee2e2; color: #991b1b; }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 12px;
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>📋 點傳師專屬｜前賢足跡查詢卡</h1>
-    <p>2026–2027 青年修辦履歷・歷年班別與活動一覽</p>
+    <h1 class="pixel-font">青年《修辦道程圖》軌跡查詢</h1>
+    <p>★ 三線分類（天職・班程・十組）｜ 經典背誦 • 禮節進度 • 志工足跡 ★</p>
   </header>
 
   <div class="container">
-    <!-- 簡易通行碼解鎖 -->
-    <div id="lockCard" class="card">
-      <h2>🔒 請輸入查詢通行碼</h2>
+    <!-- 查詢區（所有人皆可查詢，免密碼） -->
+    <div class="card">
+      <h2><span class="pixel-font">🔍 查詢個人修辦道程軌跡</span></h2>
       <div class="row">
-        <input type="password" id="passcodeInput" placeholder="請輸入通行碼" inputmode="numeric" />
-        <button class="btn-primary" onclick="unlock()">進入</button>
+        <input type="text" id="searchName" placeholder="請輸入姓名（例如：許玉鈴）"
+               onkeydown="if(event.key==='Enter') handleSearch()" />
+        <button onclick="handleSearch()">查詢</button>
       </div>
-      <div id="lockMsg"></div>
-      <p class="hint">※ 為保護前賢資料，僅供點傳師與成全團隊內部查閱（預設通行碼：<code>2027</code>，可於程式內修改）。</p>
+      <div id="searchMsg"></div>
+      <a href="index.html" class="back-link">← 返回活動任務牆首頁</a>
     </div>
 
-    <!-- 查詢區 -->
-    <div id="searchCard" class="card hidden">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h2 style="margin:0;">🔍 查詢前賢修辦足跡</h2>
-        <button class="btn-outline" onclick="lockAgain()">鎖定</button>
-      </div>
-      <div class="row">
-        <input type="text" id="memberName" placeholder="輸入前賢中文姓名（例如：許玉鈴）" />
-        <button class="btn-primary" id="btnQuery" onclick="queryMember()">查詢</button>
-      </div>
-      <div id="queryMsg"></div>
-    </div>
-
-    <!-- 前賢修辦足跡卡（結果呈現） -->
-    <div id="profileCard" class="card profile-card hidden">
+    <!-- 查詢結果卡片 -->
+    <div id="resultCard" class="card hidden">
       <div class="profile-header">
         <div>
-          <span class="profile-id" id="pId">Y2027-000</span>
-          <h3 class="profile-name" id="pName">姓名</h3>
-          <div class="profile-meta" id="pMeta">區域｜家族</div>
+          <span class="id-badge" id="mId"></span>
+          <div class="member-name" id="mName"></div>
+          <div class="member-sub" id="mSub"></div>
         </div>
-        <span class="class-badge" id="pClass">班別</span>
+        <div class="class-pill" id="mClassPill"></div>
       </div>
-      <div class="profile-body">
-        <div class="stat-grid">
-          <div class="stat-box">
-            <div class="stat-label">2026 累計志工時數</div>
-            <div class="stat-value" id="pHours">讀取中...</div>
-            <div class="stat-sub" id="pHoursSub"></div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">最近參與日期</div>
-            <div class="stat-value" id="pLastDate" style="font-size:1.02rem;">尚無紀錄</div>
-          </div>
+
+      <!-- 一、三線分類 -->
+      <div class="track-title">🧭 三線修辦道程分類</div>
+      <div class="three-lines">
+        <div class="line-card duty">
+          <div class="line-label">🌟 天職線</div>
+          <div class="line-value" id="mDuty">學習中 / 道親</div>
+          <div class="line-sub">護持道務與承擔天職</div>
         </div>
+        <div class="line-card class">
+          <div class="line-label">🎓 班程線</div>
+          <div class="line-value" id="mClass">-</div>
+          <div class="line-sub" id="mMinor">進階副修：尚無紀錄</div>
+        </div>
+        <div class="line-card group">
+          <div class="line-label">🛠️ 十組線</div>
+          <div class="line-value" id="mGroups">尚未參與十組</div>
+          <div class="line-sub">道務實務與服務歷練</div>
+        </div>
+      </div>
 
-        <div class="section-title">🎓 歷年班別成長軌跡</div>
-        <div class="history-class-box" id="pHistoryClass">—</div>
+      <!-- 二、經典背誦與禮節進度 -->
+      <div class="track-title">📚 學修進度（經典背誦・禮節）</div>
+      <div class="progress-grid">
+        <div class="progress-card">
+          <strong>📖 經典背誦進度</strong>
+          <span id="mClassics">尚無紀錄（持續累積中）</span>
+        </div>
+        <div class="progress-card">
+          <strong>🙏 禮節學習進度</strong>
+          <span id="mEtiquette">尚無紀錄（持續學習中）</span>
+        </div>
+      </div>
 
-        <div class="section-title">👣 歷年活動足跡時間軸</div>
-        <ul class="timeline" id="pTimeline"></ul>
+      <!-- 三、志工時數與最近參與 -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">累計志工時數</div>
+          <div class="stat-val"><span id="mHours">0</span> 小時</div>
+          <div class="stat-note">同步自志工系統</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">最近參與日期</div>
+          <div class="stat-val" id="mLastDate" style="font-size:1.15rem;">-</div>
+          <div class="stat-note">2026–2027 修辦紀錄</div>
+        </div>
+      </div>
+
+      <!-- 四、下一階段學習目標 -->
+      <div class="target-box">
+        <strong>🎯 下一階段學習目標</strong>
+        <div id="mTarget"></div>
+      </div>
+
+      <!-- 五、歷年修辦足跡 -->
+      <div class="footprint-box">
+        <strong>📜 歷年修辦足跡：</strong>
+        <span id="mFootprint">尚無紀錄</span>
       </div>
     </div>
 
-    <a href="./index.html" class="back-link">← 返回 2027 青年活動整合入口</a>
+    <div class="footer-note">
+      ★ 公開查詢版（無顯示手機等個資）｜青年《修辦道程圖》軌跡查詢 ★
+    </div>
   </div>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzRGqnHn0JW-h2MzsmgULY6cT1lS_7DzGVNtRkb-6p_Giys2sKoSEax9tl71qzg0vS_/exec";
-    const VOLUNTEER_API_URL = "https://script.google.com/macros/s/AKfycbzeEgJHFJUPLGV8LwRAJYbvDtzsU_XkQw8HfnnwYON3udNbNPUz5v92MtzX9dNLS6dW8w/exec";
-    const PASSCODE = "2027"; // 可自行改成其他通行碼
 
-    // 若同一瀏覽器已解鎖過，自動開啟查詢區
-    if (sessionStorage.getItem("dm_unlocked") === "1") {
-      showSearchUI();
-    }
-
-    function unlock() {
-      const val = document.getElementById("passcodeInput").value.trim();
-      const msg = document.getElementById("lockMsg");
-      if (val === PASSCODE) {
-        sessionStorage.setItem("dm_unlocked", "1");
-        msg.innerHTML = "";
-        showSearchUI();
-      } else {
-        msg.innerHTML = '<div class="status-msg status-err">通行碼不正確，請重新輸入。</div>';
+    function calculateNextTarget(curClass, minor, duty) {
+      const cls = (curClass || '').trim();
+      if (cls.includes('幼幼') || cls.includes('國小')) {
+        return "🌱 進修學青班、參與基礎班程與經典背誦，實習初階十組（服務／接待／炊事組）。";
       }
-    }
-
-    function lockAgain() {
-      sessionStorage.removeItem("dm_unlocked");
-      document.getElementById("passcodeInput").value = "";
-      document.getElementById("lockCard").classList.remove("hidden");
-      document.getElementById("searchCard").classList.add("hidden");
-      document.getElementById("profileCard").classList.add("hidden");
-    }
-
-    function showSearchUI() {
-      document.getElementById("lockCard").classList.add("hidden");
-      document.getElementById("searchCard").classList.remove("hidden");
-    }
-
-    document.getElementById("passcodeInput").addEventListener("keydown", e => {
-      if (e.key === "Enter") unlock();
-    });
-    document.getElementById("memberName").addEventListener("keydown", e => {
-      if (e.key === "Enter") queryMember();
-    });
-
-    // 跨表查詢志工系統 2026 年（民國 115 年）總時數
-    async function fetch2026VolunteerHours(name) {
-      const hoursEl = document.getElementById("pHours");
-      const subEl = document.getElementById("pHoursSub");
-      hoursEl.textContent = "查詢中...";
-      subEl.textContent = "";
-
-      try {
-        const url = `${VOLUNTEER_API_URL}?action=queryHours&name=${encodeURIComponent(name)}&year=2026`;
-        const res = await fetch(url);
-        const json = await res.json();
-
-        if (json && json.ok) {
-          const h = Number(json.totalHours) || 0;
-          const m = Number(json.totalMins) || 0;
-          hoursEl.textContent = m > 0 ? `${h} 小時 ${m} 分` : `${h} 小時`;
-
-          const mohwH = Number(json.mohwHours) || 0;
-          const mohwM = Number(json.mohwMins) || 0;
-          const mohwText = mohwM > 0 ? `${mohwH}h${mohwM}m` : `${mohwH}h`;
-          subEl.textContent = `同步自志工系統（衛福部 ${mohwText}）`;
-        } else {
-          hoursEl.textContent = "0 小時";
-          subEl.textContent = "2026 尚無紀錄";
-        }
-      } catch (e) {
-        hoursEl.textContent = "—";
-        subEl.textContent = "志工系統暫時無法連線";
+      if (cls.includes('學青')) {
+        return "🚀 邁向社青班、進修忠恕學院二班一年級(2-1)、加強禮節與十組實務歷練。";
       }
+      if (cls.includes('社青')) {
+        return "✨ 報考忠恕學院二班、進修中級部一年級、參與十組核心會務（活動／文書／總務）。";
+      }
+      if (cls.includes('2-1') || cls.includes('一年級')) {
+        return "📖 升讀學院二班二年級(2-2)、進修中級部、精進經典背誦與禮節、投入十組承擔。";
+      }
+      if (cls.includes('2-2') || cls.includes('二年級')) {
+        return "🎯 升讀學院二班三年級(2-3)、進修中級部高年級、歷練講員班、承擔天職。";
+      }
+      if (cls.includes('2-3') || cls.includes('三年級')) {
+        return "👑 學院圓滿畢業！進修高級部／講員班、發心領受辦事人員／壇主天職、主責十組會務。";
+      }
+      if (cls.includes('壇主') || cls.includes('幹部') || cls.includes('師資')) {
+        return "🌟 深化高級部法施學系／講員班、帶動後學經典與禮節學習、十組核心策劃。";
+      }
+      return "💫 依序進修班程、累積經典背誦與禮節學習、發心投入十組行功實務。";
     }
 
-    async function queryMember() {
-      const name = document.getElementById("memberName").value.trim();
-      const msg = document.getElementById("queryMsg");
-      const profile = document.getElementById("profileCard");
-      profile.classList.add("hidden");
+    async function handleSearch() {
+      const name = document.getElementById('searchName').value.trim();
+      const msg = document.getElementById('searchMsg');
+      const card = document.getElementById('resultCard');
+      card.classList.add('hidden');
 
       if (!name) {
-        msg.innerHTML = '<div class="status-msg status-err">請先輸入前賢姓名</div>';
+        msg.innerHTML = '<div class="status-msg status-err">請先輸入要查詢的姓名</div>';
         return;
       }
-
-      const btn = document.getElementById("btnQuery");
-      btn.disabled = true;
-      btn.textContent = "查詢中...";
-      msg.innerHTML = '<div class="status-msg status-info">正在讀取年度人員主檔...</div>';
+      msg.innerHTML = '<div style="font-size:0.86rem;color:var(--muted);margin-top:8px;">資料查詢中...</div>';
 
       try {
         const res = await fetch(`${API_URL}?action=searchMember&name=${encodeURIComponent(name)}`);
         const json = await res.json();
 
-        if (!json.found || !json.data || json.data.length === 0) {
-          msg.innerHTML = `<div class="status-msg status-err">查無「${name}」的紀錄，請確認姓名是否正確。</div>`;
+        if (!json.found || json.data.length === 0) {
+          msg.innerHTML = '<div class="status-msg status-err">查無此姓名的修辦紀錄，請確認是否輸入正確。</div>';
           return;
         }
 
         const m = json.data[0];
-        msg.innerHTML = "";
-        document.getElementById("pId").textContent = m.id || "—";
-        document.getElementById("pName").textContent = m.name || name;
+        msg.innerHTML = '';
 
-        const metaParts = [];
-        if (m.area) metaParts.push(m.area);
-        if (m.family) metaParts.push(`家族：${m.family}`);
-        if (m.phoneLast3) metaParts.push(`手機末三碼：${m.phoneLast3}`);
-        document.getElementById("pMeta").textContent = metaParts.join("｜") || "尚無區域資料";
+        document.getElementById('mId').textContent = m.id || '-';
+        document.getElementById('mName').textContent = m.name || '-';
+        // 不顯示手機末三碼等個資
+        document.getElementById('mSub').textContent = `${m.area || '未填區別'}${m.family ? ` ｜ 家族：${m.family}` : ''}`;
+        document.getElementById('mClassPill').textContent = m.currentClass || '未分類';
 
-        document.getElementById("pClass").textContent = m.currentClass || "未填班別";
-        document.getElementById("pLastDate").textContent = m.lastDate ? String(m.lastDate).slice(0, 10) : "2026 年紀錄";
-        document.getElementById("pHistoryClass").textContent = m.historyClass || m.currentClass || "尚無紀錄";
+        // 三線分類
+        document.getElementById('mDuty').textContent = m.duty || '學習中 / 道親';
+        document.getElementById('mClass').textContent = m.currentClass || '未填班程';
+        document.getElementById('mMinor').textContent = `進階副修：${m.minorClass || '尚無紀錄'}`;
+        document.getElementById('mGroups').textContent = m.tenGroups || '尚未參與十組';
 
-        // 拆解歷年足跡成時間軸
-        const rawFootprint = String(m.fullFootprint || m.footprint2026 || "").trim();
-        const ul = document.getElementById("pTimeline");
-        ul.innerHTML = "";
-        if (!rawFootprint) {
-          ul.innerHTML = "<li>尚無活動足跡紀錄</li>";
-        } else {
-          const steps = rawFootprint.split("→").map(s => s.trim()).filter(Boolean).reverse();
-          steps.forEach(step => {
-            const li = document.createElement("li");
-            li.textContent = step;
-            ul.appendChild(li);
-          });
-        }
+        // 經典背誦與禮節（預留欄位，之後試算表補上即自動顯示）
+        document.getElementById('mClassics').textContent = m.classics || '尚無紀錄（持續累積中）';
+        document.getElementById('mEtiquette').textContent = m.etiquette || '尚無紀錄（持續學習中）';
 
-        profile.classList.remove("hidden");
+        // 時數與日期
+        document.getElementById('mHours').textContent = m.hours2027 || 0;
+        const rawDate = m.lastDate ? String(m.lastDate).slice(0, 10) : '-';
+        document.getElementById('mLastDate').textContent = rawDate;
 
-        // 同步跨表讀取志工系統的 2026 累計時數
-        fetch2026VolunteerHours(m.name || name);
-      } catch (err) {
-        msg.innerHTML = '<div class="status-msg status-err">連線異常，請稍後再試。</div>';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "查詢";
+        // 下一階段目標 & 足跡
+        document.getElementById('mTarget').textContent = calculateNextTarget(m.currentClass, m.minorClass, m.duty);
+        document.getElementById('mFootprint').textContent = m.fullFootprint || m.footprint2026 || '尚無紀錄';
+
+        card.classList.remove('hidden');
+      } catch (e) {
+        msg.innerHTML = '<div class="status-msg status-err">連線失敗，請稍後再試。</div>';
       }
     }
   </script>
