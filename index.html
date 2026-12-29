@@ -122,9 +122,13 @@
       padding: 10px;
       box-shadow: var(--shadow-sm);
     }
+    .quad-box.vip {
+      background: #fffbeb;
+      border-color: var(--gold-dark);
+    }
     .quad-title {
       font-weight: 900;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: #7c2d12;
       border-bottom: 1px dashed #d97706;
       padding-bottom: 4px;
@@ -152,7 +156,6 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      margin-bottom: 4px;
     }
 
     /* 我的冒險小隊（地緣母細胞小組）卡片 */
@@ -172,11 +175,7 @@
       margin-bottom: 4px;
       flex-wrap: wrap;
     }
-    .cell-title {
-      font-weight: 900;
-      font-size: 0.88rem;
-      color: var(--primary-dark);
-    }
+    .cell-title { font-weight: 900; font-size: 0.88rem; color: var(--primary-dark); }
     .cell-badge {
       font-size: 0.72rem;
       font-weight: 900;
@@ -192,7 +191,7 @@
     .cell-members { font-size: 0.84rem; color: var(--text); font-weight: 700; margin-top: 4px; }
     .cell-tip     { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
 
-    /* 點傳師慈悲叮嚀／鼓勵區（溫和無壓力） */
+    /* 點傳師慈悲叮嚀／鼓勵區 */
     .mentor-box {
       background: #fff8ee;
       border: 2px dashed #b87314;
@@ -207,23 +206,10 @@
       gap: 6px;
       margin-bottom: 4px;
     }
-    .mentor-title {
-      font-weight: 900;
-      font-size: 0.86rem;
-      color: #7c4d2b;
-    }
-    .mentor-text {
-      font-size: 0.86rem;
-      color: var(--text);
-      white-space: pre-wrap;
-      line-height: 1.5;
-    }
-    .mentor-meta {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 6px;
-      text-align: right;
-    }
+    .mentor-title { font-weight: 900; font-size: 0.86rem; color: #7c4d2b; }
+    .mentor-text { font-size: 0.86rem; color: var(--text); white-space: pre-wrap; line-height: 1.5; }
+    .mentor-meta { font-size: 0.76rem; color: var(--muted); margin-top: 6px; text-align: right; }
+
     .edit-panel {
       background: #fff;
       border: 2px solid var(--wood-dark);
@@ -231,12 +217,7 @@
       padding: 10px 12px;
       margin-top: 10px;
     }
-    .chip-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .chip-btn {
       font-size: 0.76rem;
       padding: 3px 8px;
@@ -307,11 +288,7 @@
       font-weight: 700;
     }
     textarea { resize: vertical; min-height: 76px; font-weight: 500; line-height: 1.45; }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      background: #fffbeb;
-      border-color: var(--primary);
-    }
+    input:focus, select:focus, textarea:focus { outline: none; background: #fffbeb; border-color: var(--primary); }
     button, .btn-link {
       display: inline-block;
       text-align: center;
@@ -442,28 +419,28 @@
         </div>
 
         <div class="quad-container">
-          <div class="quad-box">
-            <div class="quad-title">🌟 天職現況</div>
+          <div class="quad-box" id="boxDuty">
+            <div class="quad-title" id="lblDuty">🌟 天職現況</div>
             <div class="quad-val" id="mDuty">載入中...</div>
           </div>
           <div class="quad-box">
-            <div class="quad-title">🎓 主修班程</div>
+            <div class="quad-title" id="lblClass">🎓 主修班程</div>
             <div class="quad-val" id="mClassDisp">載入中...</div>
           </div>
           <div class="quad-box">
-            <div class="quad-title">📚 進階副修</div>
+            <div class="quad-title" id="lblMinor">📚 進階副修</div>
             <div class="quad-val" id="mMinor">載入中...</div>
           </div>
           <div class="quad-box">
-            <div class="quad-title">🛠️ 十組歷練</div>
+            <div class="quad-title" id="lblGroups">🛠️ 十組歷練（功能組）</div>
             <div class="quad-val" id="mGroups">載入中...</div>
           </div>
         </div>
 
-        <!-- 自主更新表單（已移至四宮格正下方，點右上角按鈕立刻展開並捲動對齊） -->
+        <!-- 自主更新表單（位於四宮格正下方，點右上角按鈕立刻展開並捲動對齊） -->
         <div id="selfEditPanel" class="edit-panel hidden">
           <div style="font-weight:900;font-size:0.9rem;color:var(--primary-dark);margin-bottom:4px;">
-            ✎ 自主更新（天職・班程・十組・生活圈）
+            ✎ 自主更新（天職・班程・副修・十組・生活圈）
           </div>
           <div style="font-size:0.78rem;color:var(--muted);margin-bottom:6px;">
             修辦狀態有異動時可直接修改，系統將自動記錄自主更新日期。
@@ -482,7 +459,7 @@
             <option value="點傳師">點傳師</option>
           </select>
 
-          <label class="field-label">主修班程（每年升班可在此調整）</label>
+          <label class="field-label" id="lblEditClass">主修班程／帶班（每年升班或異動可在此調整）</label>
           <select id="mClass">
             <option value="幼幼班">幼幼班</option>
             <option value="國小班">國小班</option>
@@ -495,7 +472,17 @@
             <option value="其他">其他</option>
           </select>
 
-          <label class="field-label">功能組／十組歷練（可點選下方標籤快速加入）</label>
+          <label class="field-label" id="lblEditMinor">進階副修／進階進修（可自由填寫真實班名）</label>
+          <input type="text" id="mMinorInput" placeholder="例如：宗教學院、中級部三年級" />
+          <div class="chip-wrap">
+            <button type="button" class="chip-btn" onclick="appendMinor('宗教學院')">+宗教學院</button>
+            <button type="button" class="chip-btn" onclick="appendMinor('高級部')">+高級部</button>
+            <button type="button" class="chip-btn" onclick="appendMinor('中級部')">+中級部</button>
+            <button type="button" class="chip-btn" onclick="appendMinor('講員班')">+講員班</button>
+            <button type="button" class="chip-btn" onclick="appendMinor('法施學系')">+法施學系</button>
+          </div>
+
+          <label class="field-label">十組歷練（功能組）（可點選下方標籤快速加入）</label>
           <input type="text" id="mGroupsInput" placeholder="例如：服務組、接待組" />
           <div class="chip-wrap">
             <button type="button" class="chip-btn" onclick="appendGroup('接待組')">+接待組</button>
@@ -521,9 +508,22 @@
           <div id="selfSaveMsg"></div>
         </div>
 
+        <!-- 下一階段學習目標／本年度帶班重點（可編輯） -->
         <div class="target-box">
-          <div class="target-title">🎯 下一階段學習目標</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+            <div class="target-title" id="lblTarget">🎯 下一階段學習目標</div>
+            <button class="btn-mini" type="button" onclick="toggleTargetEdit()">✏️ 編輯</button>
+          </div>
           <div style="font-size:0.86rem;font-weight:700;" id="mTarget">根據班程與十組歷練引導中...</div>
+
+          <div id="targetEditPanel" class="edit-panel hidden">
+            <textarea id="targetInput" placeholder="輸入學習目標或帶班重點（清空則恢復系統預設）"></textarea>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-primary" type="button" id="btnSaveTarget" style="flex:1;padding:7px;" onclick="saveNextTarget()">儲存目標</button>
+              <button class="btn-outline" type="button" style="padding:7px 12px;" onclick="toggleTargetEdit(false)">取消</button>
+            </div>
+            <div id="targetSaveMsg"></div>
+          </div>
         </div>
 
         <!-- 🏕️ 我的冒險小隊（地緣母細胞小組） -->
@@ -545,7 +545,6 @@
           <div class="mentor-text" id="mMentorText">感恩你在道場的學習與發心，願你在自己的步調中自在成長、法喜充滿。</div>
           <div class="mentor-meta" id="mMentorMeta"></div>
 
-          <!-- 點傳師編輯表單（收合） -->
           <div id="mentorEditPanel" class="edit-panel hidden">
             <label class="field-label" style="margin-top:0;">鼓勵點傳師／所屬區別</label>
             <input type="text" id="mentorDistrictInput" placeholder="例如：C2.松山區 張點傳師" />
@@ -690,8 +689,33 @@
     let currentMember = null;
     let isNewMember = false;
 
+    function isLeaderRole(duty, curClass) {
+      const dty = (duty || '').trim();
+      const cls = (curClass || '').trim();
+      return dty === '點傳師' || cls.includes('幹部') || cls.includes('師資');
+    }
+
+    function applyRoleLabels(duty, curClass) {
+      const isMaster = (duty || '').trim() === '點傳師';
+      const isLead = isLeaderRole(duty, curClass);
+
+      document.getElementById('boxDuty').classList.toggle('vip', isMaster);
+      document.getElementById('lblClass').textContent = isLead ? '🧭 帶班／主責班程' : '🎓 主修班程';
+      document.getElementById('lblMinor').textContent = isLead ? '📚 進階進修' : '📚 進階副修';
+      document.getElementById('lblGroups').textContent = '🛠️ 十組歷練（功能組）';
+      document.getElementById('lblTarget').textContent = isMaster ? '🌟 本年度帶班／道務重點' : '🎯 下一階段學習目標';
+    }
+
     function calculateNextTarget(curClass, minor, duty) {
       const cls = (curClass || '').trim();
+      const dty = (duty || '').trim();
+
+      if (dty === '點傳師') {
+        return "🌟 成全帶動班員修辦精進、推動十組會務與道務開展。";
+      }
+      if (cls.includes('師資') || cls.includes('幹部') || dty.includes('壇主') || dty.includes('講師')) {
+        return "🌟 持續深化進修班程、成全帶動班員與後學、承擔十組與道務歷練。";
+      }
       if (cls.includes('幼幼') || cls.includes('國小')) {
         return "🌱 進修學青班、參與基礎班程學習，實習初階十組（服務/接待/炊事組）。";
       }
@@ -709,9 +733,6 @@
       }
       if (cls.includes('2-3') || cls.includes('三年級')) {
         return "👑 學院圓滿畢業！進修高級部/講員班、發心領受辦事人員/壇主天職、主責十組會務。";
-      }
-      if ((duty || '').includes('壇主') || cls.includes('壇主') || cls.includes('幹部')) {
-        return "🌟 深化高級部法施學系/講員班、帶動後學、十組核心策劃、行功修辦圓滿。";
       }
       return "💫 依序進修班程、發心投入十組行功實務、邁向天職歷練。";
     }
@@ -797,6 +818,17 @@
       }
     }
 
+    function toggleTargetEdit(forceShow) {
+      const panel = document.getElementById('targetEditPanel');
+      const shouldShow = typeof forceShow === 'boolean' ? forceShow : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !shouldShow);
+      document.getElementById('targetSaveMsg').innerHTML = '';
+      if (shouldShow && currentMember) {
+        document.getElementById('targetInput').value = document.getElementById('mTarget').textContent.trim();
+        panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
     function toggleMentorEdit(forceShow) {
       const panel = document.getElementById('mentorEditPanel');
       const shouldShow = typeof forceShow === 'boolean' ? forceShow : panel.classList.contains('hidden');
@@ -813,6 +845,13 @@
       const input = document.getElementById('mGroupsInput');
       const items = input.value.split(/[、,，\s]+/).map(s => s.trim()).filter(Boolean);
       if (!items.includes(grpName)) items.push(grpName);
+      input.value = items.join('、');
+    }
+
+    function appendMinor(minorName) {
+      const input = document.getElementById('mMinorInput');
+      const items = input.value.split(/[、,，\s]+/).map(s => s.trim()).filter(Boolean);
+      if (!items.includes(minorName)) items.push(minorName);
       input.value = items.join('、');
     }
 
@@ -843,11 +882,17 @@
 
           document.getElementById('mDuty').textContent = m.duty || '一般道親';
           document.getElementById('mClassDisp').textContent = m.currentClass || '未填班程';
-          document.getElementById('mMinor').textContent = m.minorClass || '尚無副修班程';
+          document.getElementById('mMinor').textContent = m.minorClass || '尚無進階進修';
+          document.getElementById('mMinorInput').value = m.minorClass || '';
           document.getElementById('mGroups').textContent = m.tenGroups || '尚未參與十組實務';
           document.getElementById('mGroupsInput').value = m.tenGroups || '';
 
-          document.getElementById('mTarget').textContent = calculateNextTarget(m.currentClass, m.minorClass, m.duty);
+          // 動態套用點傳師／帶班人員或一般學員標籤
+          applyRoleLabels(m.duty, m.currentClass);
+
+          // 自訂學習目標優先，空白才使用系統建議
+          const autoTarget = calculateNextTarget(m.currentClass, m.minorClass, m.duty);
+          document.getElementById('mTarget').textContent = (m.nextTarget || '').trim() || autoTarget;
 
           // 渲染「我的冒險小隊」
           const lifeZone = (m.lifeZone || '').trim();
@@ -911,6 +956,7 @@
           }
 
           toggleSelfEdit(false);
+          toggleTargetEdit(false);
           toggleMentorEdit(false);
           document.getElementById('memberBox').classList.remove('hidden');
           document.getElementById('newMemberBox').classList.add('hidden');
@@ -939,6 +985,7 @@
 
       const newDuty = document.getElementById('mDutySelect').value;
       const newClass = document.getElementById('mClass').value;
+      const newMinor = document.getElementById('mMinorInput').value.trim();
       const newGroups = document.getElementById('mGroupsInput').value.trim();
       const newLifeZone = document.getElementById('mLifeZoneInput').value.trim();
       const newPhone = document.getElementById('mPhone').value.trim();
@@ -953,6 +1000,7 @@
             name: currentMember.name,
             duty: newDuty,
             currentClass: newClass,
+            minorClass: newMinor,
             tenGroups: newGroups,
             lifeZone: newLifeZone,
             phoneLast3: newPhone,
@@ -964,21 +1012,63 @@
 
         currentMember.duty = newDuty;
         currentMember.currentClass = newClass;
+        currentMember.minorClass = newMinor;
         currentMember.tenGroups = newGroups;
         currentMember.lifeZone = newLifeZone;
         currentMember.phoneLast3 = newPhone;
 
         document.getElementById('mDuty').textContent = newDuty;
         document.getElementById('mClassDisp').textContent = newClass;
+        document.getElementById('mMinor').textContent = newMinor || '尚無進階進修';
         document.getElementById('mGroups').textContent = newGroups || '尚未參與十組實務';
-        document.getElementById('mTarget').textContent = calculateNextTarget(newClass, currentMember.minorClass, newDuty);
+        applyRoleLabels(newDuty, newClass);
 
-        msg.innerHTML = '<div class="status-msg status-ok">✅ 已更新你的天職、班程、十組與生活圈資料！</div>';
+        const autoTarget = calculateNextTarget(newClass, newMinor, newDuty);
+        if (!(currentMember.nextTarget || '').trim()) {
+          document.getElementById('mTarget').textContent = autoTarget;
+        }
+
+        msg.innerHTML = '<div class="status-msg status-ok">✅ 已更新你的天職、班程、進階副修、十組與生活圈！</div>';
       } catch (e) {
         msg.innerHTML = '<div class="status-msg status-err">更新失敗，請稍後再試。</div>';
       } finally {
         btn.disabled = false;
         btn.textContent = '儲存我的更新';
+      }
+    }
+
+    async function saveNextTarget() {
+      if (!currentMember || isNewMember) return;
+      const btn = document.getElementById('btnSaveTarget');
+      const msg = document.getElementById('targetSaveMsg');
+      const nextTarget = document.getElementById('targetInput').value.trim();
+
+      btn.disabled = true;
+      btn.textContent = '儲存中...';
+      msg.innerHTML = '';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'updateNextTarget',
+            id: currentMember.id,
+            nextTarget
+          })
+        });
+        const json = await res.json();
+        if (json.status === 'err') throw new Error(json.message || 'error');
+
+        currentMember.nextTarget = nextTarget;
+        const autoTarget = calculateNextTarget(currentMember.currentClass, currentMember.minorClass, currentMember.duty);
+        document.getElementById('mTarget').textContent = nextTarget || autoTarget;
+        msg.innerHTML = '<div class="status-msg status-ok">✅ 已儲存！</div>';
+      } catch (e) {
+        msg.innerHTML = '<div class="status-msg status-err">儲存失敗，請確認後端已部署最新版本。</div>';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '儲存目標';
       }
     }
 
@@ -1049,6 +1139,7 @@
           name: currentMember.name,
           duty: document.getElementById('mDutySelect').value,
           currentClass: document.getElementById('mClass').value,
+          minorClass: document.getElementById('mMinorInput').value.trim(),
           tenGroups: document.getElementById('mGroupsInput').value.trim(),
           lifeZone: document.getElementById('mLifeZoneInput').value.trim(),
           phoneLast3: document.getElementById('mPhone').value.trim(),
