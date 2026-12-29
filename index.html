@@ -14,8 +14,8 @@
     :root {
       --bg-sky: #f5ebd6;       /* 暖米羊皮紙底 */
       --bg-grass: #e9dec4;     /* 淡茶褐點綴 */
-      --wood-dark: #4a2e1b;    /* 深木邊框（保留） */
-      --wood-mid: #7c4d2b;     /* 中木框（保留） */
+      --wood-dark: #4a2e1b;    /* 深木邊框 */
+      --wood-mid: #7c4d2b;     /* 中木框 */
       --card: #fffdf7;         /* 溫暖奶油白卡片 */
       --card-inner: #fdf0d5;   /* 內層任務框 */
       --primary: #3b7a57;      /* 溫潤道院翠綠 */
@@ -158,7 +158,7 @@
       gap: 4px;
     }
 
-    /* 我的冒險小隊（地緣母細胞小組）卡片 */
+    /* 我的冒險小隊（自主組隊）卡片 */
     .cell-box {
       background: #f0fdf4;
       border: 2px solid var(--primary);
@@ -437,7 +437,7 @@
           </div>
         </div>
 
-        <!-- 自主更新表單（位於四宮格正下方，點右上角按鈕立刻展開並捲動對齊） -->
+        <!-- 自主更新表單 -->
         <div id="selfEditPanel" class="edit-panel hidden">
           <div style="font-weight:900;font-size:0.9rem;color:var(--primary-dark);margin-bottom:4px;">
             ✎ 自主更新（天職・班程・副修・十組・生活圈）
@@ -526,14 +526,45 @@
           </div>
         </div>
 
-        <!-- 🏕️ 我的冒險小隊（地緣母細胞小組） -->
+        <!-- 🏕️ 我的冒險小隊（自主組隊／取隊名／拉人入隊） -->
         <div class="cell-box" id="cellBox">
           <div class="cell-header">
             <div class="cell-title">🏕️ 我的冒險小隊：<span id="mCellName">待組隊</span></div>
-            <span class="cell-badge seed" id="mCellBadge">🌱 萌芽中</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="cell-badge seed" id="mCellBadge">🌱 萌芽中</span>
+              <button class="btn-mini" type="button" onclick="toggleCellEdit()">🤝 組隊/改名</button>
+            </div>
           </div>
-          <div class="cell-members" id="mCellMembers">尚未加入地緣小隊</div>
-          <div class="cell-tip" id="mCellTip">填寫生活圈後，系統將協助連結住附近的修辦夥伴！</div>
+          <div class="cell-members" id="mCellMembers">尚未加入冒險小隊</div>
+          <div class="cell-tip" id="mCellTip">點右上角「🤝 組隊/改名」，自己取隊名（如：向日葵小隊）並拉隊友入隊吧！</div>
+
+          <!-- 自主組隊編輯面板 -->
+          <div id="cellEditPanel" class="edit-panel hidden">
+            <div style="font-weight:900;font-size:0.88rem;color:var(--primary-dark);margin-bottom:4px;">
+              🤝 自己揪團成立／加入冒險小隊
+            </div>
+
+            <label class="field-label" style="margin-top:4px;">方法一：加入現有小隊（選單自動帶入隊名）</label>
+            <select id="cellGroupSelect" onchange="onSelectExistingCell()">
+              <option value="">-- 載入現有小隊中... --</option>
+            </select>
+
+            <label class="field-label">方法二：自己取隊名（例：向日葵小隊）</label>
+            <input type="text" id="cellNameInput" placeholder="輸入你想取的隊名（如：向日葵小隊）" />
+
+            <label class="field-label">地緣生活圈（選填，例：板橋府中）</label>
+            <input type="text" id="cellZoneInput" placeholder="例：板橋府中、三重菜寮" />
+
+            <label class="field-label">順便拉隊友入隊（選填，多人請用逗號或頓號隔開）</label>
+            <input type="text" id="cellInviteInput" placeholder="例：王小明、陳小華" />
+
+            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn-primary" type="button" id="btnSaveCell" style="flex:1;padding:8px;" onclick="saveCellTeam('save')">確認組隊 / 儲存</button>
+              <button class="btn-outline" type="button" style="padding:8px 10px;color:#b83b32;" onclick="saveCellTeam('leave')">退出小隊</button>
+              <button class="btn-outline" type="button" style="padding:8px 10px;" onclick="toggleCellEdit(false)">收起</button>
+            </div>
+            <div id="cellSaveMsg"></div>
+          </div>
         </div>
 
         <!-- 點傳師慈悲叮嚀／鼓勵區 -->
@@ -737,6 +768,42 @@
       return "💫 依序進修班程、發心投入十組行功實務、邁向天職歷練。";
     }
 
+    function renderCellCard(lifeZone, cellId, teammates) {
+      const count = teammates.length;
+      document.getElementById('mCellName').textContent = cellId
+        ? `${lifeZone ? lifeZone + '・' : ''}${cellId}`
+        : (lifeZone ? `${lifeZone}（待組隊）` : '待組隊');
+
+      const badgeEl = document.getElementById('mCellBadge');
+      const tipEl = document.getElementById('mCellTip');
+
+      if (!cellId || count === 0) {
+        badgeEl.className = 'cell-badge seed';
+        badgeEl.textContent = '🌱 萌芽中';
+        document.getElementById('mCellMembers').textContent = '尚未加入冒險小隊';
+        tipEl.textContent = '點右上角「🤝 組隊/改名」，自己取隊名（如：向日葵小隊）並拉隊友入隊吧！';
+      } else {
+        document.getElementById('mCellMembers').textContent = `隊友（${count} 人）：${teammates.join('、')}`;
+        if (count <= 2) {
+          badgeEl.className = 'cell-badge seed';
+          badgeEl.textContent = '🌱 萌芽中';
+          tipEl.textContent = '正在尋找住附近的有緣夥伴加入小隊！';
+        } else if (count <= 5) {
+          badgeEl.className = 'cell-badge';
+          badgeEl.textContent = `🌿 黃金小隊 (${count}/5)`;
+          tipEl.textContent = '人數剛剛好，最適合彼此陪伴、一起修辦！';
+        } else if (count <= 7) {
+          badgeEl.className = 'cell-badge split';
+          badgeEl.textContent = `✨ 準備分裂 (${count}人)`;
+          tipEl.textContent = '小隊能量滿滿！可以準備拆分成兩組囉～';
+        } else {
+          badgeEl.className = 'cell-badge split';
+          badgeEl.textContent = `🌳 建議分裂新細胞 (${count}人)`;
+          tipEl.textContent = '可複製為 A 組與 B 組，誕生新的冒險小隊！';
+        }
+      }
+    }
+
     async function loadActivities() {
       const board = document.getElementById('missionBoard');
       try {
@@ -813,9 +880,7 @@
       const shouldShow = typeof forceShow === 'boolean' ? forceShow : panel.classList.contains('hidden');
       panel.classList.toggle('hidden', !shouldShow);
       document.getElementById('selfSaveMsg').innerHTML = '';
-      if (shouldShow) {
-        panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
+      if (shouldShow) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
     function toggleTargetEdit(forceShow) {
@@ -827,6 +892,40 @@
         document.getElementById('targetInput').value = document.getElementById('mTarget').textContent.trim();
         panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
+    }
+
+    async function toggleCellEdit(forceShow) {
+      const panel = document.getElementById('cellEditPanel');
+      const shouldShow = typeof forceShow === 'boolean' ? forceShow : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !shouldShow);
+      document.getElementById('cellSaveMsg').innerHTML = '';
+
+      if (shouldShow && currentMember) {
+        document.getElementById('cellNameInput').value = currentMember.cellGroupId || '';
+        document.getElementById('cellZoneInput').value = currentMember.lifeZone || '';
+        document.getElementById('cellInviteInput').value = '';
+        panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        const sel = document.getElementById('cellGroupSelect');
+        sel.innerHTML = '<option value="">-- 載入現有小隊中... --</option>';
+        try {
+          const res = await fetch(`${API_URL}?action=getCellGroups`);
+          const json = await res.json();
+          sel.innerHTML = '<option value="">（選擇現有小隊，或在下方自訂新隊名）</option>';
+          if (json.status === 'ok' && Array.isArray(json.data)) {
+            json.data.forEach(g => {
+              sel.add(new Option(`${g.name}（目前 ${g.count} 人）`, g.name));
+            });
+          }
+        } catch (e) {
+          sel.innerHTML = '<option value="">（暫時無法載入清單，可直接在下方輸入隊名）</option>';
+        }
+      }
+    }
+
+    function onSelectExistingCell() {
+      const val = document.getElementById('cellGroupSelect').value;
+      if (val) document.getElementById('cellNameInput').value = val;
     }
 
     function toggleMentorEdit(forceShow) {
@@ -887,66 +986,27 @@
           document.getElementById('mGroups').textContent = m.tenGroups || '尚未參與十組實務';
           document.getElementById('mGroupsInput').value = m.tenGroups || '';
 
-          // 動態套用點傳師／帶班人員或一般學員標籤
           applyRoleLabels(m.duty, m.currentClass);
 
-          // 自訂學習目標優先，空白才使用系統建議
           const autoTarget = calculateNextTarget(m.currentClass, m.minorClass, m.duty);
           document.getElementById('mTarget').textContent = (m.nextTarget || '').trim() || autoTarget;
 
-          // 渲染「我的冒險小隊」
           const lifeZone = (m.lifeZone || '').trim();
           const cellId = (m.cellGroupId || '').trim();
           const teammates = Array.isArray(m.cellMembers) ? m.cellMembers : [];
-          const count = teammates.length;
-
           document.getElementById('mLifeZoneInput').value = lifeZone;
-          document.getElementById('mCellName').textContent = cellId
-            ? `${lifeZone ? lifeZone + '・' : ''}${cellId}`
-            : (lifeZone ? `${lifeZone}（待配對）` : '待組隊');
+          renderCellCard(lifeZone, cellId, teammates);
 
-          const badgeEl = document.getElementById('mCellBadge');
-          const tipEl = document.getElementById('mCellTip');
-
-          if (!cellId || count === 0) {
-            badgeEl.className = 'cell-badge seed';
-            badgeEl.textContent = '🌱 萌芽中';
-            document.getElementById('mCellMembers').textContent = '尚未分配母細胞小組編號';
-            tipEl.textContent = '可在上方「我要更新資料」填寫地緣生活圈，方便點傳師配對住附近的夥伴！';
-          } else {
-            document.getElementById('mCellMembers').textContent = `隊友（${count} 人）：${teammates.join('、')}`;
-            if (count <= 2) {
-              badgeEl.className = 'cell-badge seed';
-              badgeEl.textContent = '🌱 萌芽中';
-              tipEl.textContent = '正在尋找住附近的有緣夥伴加入小隊！';
-            } else if (count <= 5) {
-              badgeEl.className = 'cell-badge';
-              badgeEl.textContent = `🌿 黃金小隊 (${count}/5)`;
-              tipEl.textContent = '人數剛剛好，最適合彼此陪伴、一起修辦！';
-            } else if (count <= 7) {
-              badgeEl.className = 'cell-badge split';
-              badgeEl.textContent = `✨ 準備分裂 (${count}人)`;
-              tipEl.textContent = '小隊能量滿滿！可以準備拆分成兩組囉～';
-            } else {
-              badgeEl.className = 'cell-badge split';
-              badgeEl.textContent = `🌳 建議分裂新細胞 (${count}人)`;
-              tipEl.textContent = '可複製為 A 組與 B 組，誕生新的冒險小隊！';
-            }
-          }
-
-          // 點傳師鼓勵訊息顯示
           document.getElementById('mMentorText').textContent = m.mentorNote || DEFAULT_MENTOR_MSG;
           const metaParts = [];
           if (m.mentorDistrict) metaParts.push(m.mentorDistrict);
           if (m.mentorUpdated) metaParts.push(`更新：${m.mentorUpdated}`);
           document.getElementById('mMentorMeta').textContent = metaParts.length > 0 ? `— ${metaParts.join(' ｜ ')}` : '';
 
-          // 同步天職下拉選單
           const dutySel = document.getElementById('mDutySelect');
           if ([...dutySel.options].some(o => o.value === m.duty)) dutySel.value = m.duty;
           else dutySel.value = '一般道親';
 
-          // 同步班程下拉選單
           const sel = document.getElementById('mClass');
           if ([...sel.options].some(o => o.value === m.currentClass)) {
             sel.value = m.currentClass;
@@ -957,6 +1017,7 @@
 
           toggleSelfEdit(false);
           toggleTargetEdit(false);
+          toggleCellEdit(false);
           toggleMentorEdit(false);
           document.getElementById('memberBox').classList.remove('hidden');
           document.getElementById('newMemberBox').classList.add('hidden');
@@ -1022,6 +1083,7 @@
         document.getElementById('mMinor').textContent = newMinor || '尚無進階進修';
         document.getElementById('mGroups').textContent = newGroups || '尚未參與十組實務';
         applyRoleLabels(newDuty, newClass);
+        renderCellCard(newLifeZone, currentMember.cellGroupId || '', currentMember.cellMembers || []);
 
         const autoTarget = calculateNextTarget(newClass, newMinor, newDuty);
         if (!(currentMember.nextTarget || '').trim()) {
@@ -1069,6 +1131,65 @@
       } finally {
         btn.disabled = false;
         btn.textContent = '儲存目標';
+      }
+    }
+
+    async function saveCellTeam(mode) {
+      if (!currentMember || isNewMember) return;
+      const btn = document.getElementById('btnSaveCell');
+      const msg = document.getElementById('cellSaveMsg');
+      const groupName = document.getElementById('cellNameInput').value.trim();
+      const lifeZone = document.getElementById('cellZoneInput').value.trim();
+      const inviteRaw = document.getElementById('cellInviteInput').value.trim();
+      const inviteNames = inviteRaw ? inviteRaw.split(/[、,，\s]+/).map(s => s.trim()).filter(Boolean) : [];
+
+      if (mode === 'save' && !groupName) {
+        msg.innerHTML = '<div class="status-msg status-err">請先輸入隊名（例如：向日葵小隊），或從上方選擇現有小隊。</div>';
+        return;
+      }
+
+      btn.disabled = true;
+      msg.innerHTML = '<div style="font-size:0.82rem;color:var(--muted);margin-top:6px;">同步組隊資料中...</div>';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'updateCellTeam',
+            mode,
+            id: currentMember.id,
+            groupName,
+            lifeZone,
+            inviteNames
+          })
+        });
+        const json = await res.json();
+        if (json.status === 'err') throw new Error(json.message || 'error');
+
+        currentMember.cellGroupId = json.groupName || '';
+        currentMember.cellMembers = json.members || [];
+        if (mode === 'save' && lifeZone) {
+          currentMember.lifeZone = lifeZone;
+          document.getElementById('mLifeZoneInput').value = lifeZone;
+        }
+
+        renderCellCard(currentMember.lifeZone || '', currentMember.cellGroupId, currentMember.cellMembers);
+
+        if (mode === 'leave') {
+          msg.innerHTML = '<div class="status-msg status-ok">已退出小隊，隨時可重新加入或創隊！</div>';
+        } else {
+          const notes = [`✅ 已更新小隊：<strong>${json.groupName}</strong>`];
+          if (json.invitedOk && json.invitedOk.length) notes.push(`🎉 成功拉入：${json.invitedOk.join('、')}`);
+          if (json.invitedNotFound && json.invitedNotFound.length) notes.push(`⚠️ 查無姓名：${json.invitedNotFound.join('、')}`);
+          if (json.invitedBusy && json.invitedBusy.length) notes.push(`🔒 已有其他小隊未移動：${json.invitedBusy.join('、')}`);
+          msg.innerHTML = `<div class="status-msg status-ok">${notes.join('<br>')}</div>`;
+          document.getElementById('cellInviteInput').value = '';
+        }
+      } catch (e) {
+        msg.innerHTML = '<div class="status-msg status-err">組隊失敗，請確認後端 Code.gs 已部署最新版本。</div>';
+      } finally {
+        btn.disabled = false;
       }
     }
 
