@@ -155,6 +155,43 @@
       margin-bottom: 4px;
     }
 
+    /* 我的冒險小隊（地緣母細胞小組）卡片 */
+    .cell-box {
+      background: #f0fdf4;
+      border: 2px solid var(--primary);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cell-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+    .cell-title {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--primary-dark);
+    }
+    .cell-badge {
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 2px solid var(--wood-dark);
+      background: #dcfce7;
+      color: #166534;
+      white-space: nowrap;
+    }
+    .cell-badge.split { background: #fef3c7; color: #92400e; }
+    .cell-badge.seed  { background: #e0f2fe; color: #075985; }
+    .cell-members { font-size: 0.84rem; color: var(--text); font-weight: 700; margin-top: 4px; }
+    .cell-tip     { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
     /* 點傳師慈悲叮嚀／鼓勵區（溫和無壓力） */
     .mentor-box {
       background: #fff8ee;
@@ -365,41 +402,6 @@
     .checkin-box p { margin: 0 0 10px; font-size: 0.86rem; font-weight: 700; color: #0c4a6e; }
 
     .footer-note { text-align: center; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-top: 12px; }
- /* 我的冒險小隊（地緣母細胞小組）卡片 */
-.cell-box {
-  background: #f0fdf4;
-  border: 2px solid var(--primary);
-  border-radius: 6px;
-  padding: 10px 12px;
-  margin-top: 10px;
-  box-shadow: var(--shadow-sm);
-}
-.cell-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 4px;
-}
-.cell-title {
-  font-weight: 900;
-  font-size: 0.88rem;
-  color: var(--primary-dark);
-}
-.cell-badge {
-  font-size: 0.72rem;
-  font-weight: 900;
-  padding: 2px 7px;
-  border-radius: 999px;
-  border: 2px solid var(--wood-dark);
-  background: #dcfce7;
-  color: #166534;
-  white-space: nowrap;
-}
-.cell-badge.split { background: #fef3c7; color: #92400e; }
-.cell-badge.seed  { background: #e0f2fe; color: #075985; }
-.cell-members { font-size: 0.84rem; color: var(--text); font-weight: 700; margin-top: 4px; }
-.cell-tip     { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -458,42 +460,10 @@
           </div>
         </div>
 
-        <div class="target-box">
-          <div class="target-title">🎯 下一階段學習目標</div>
-          <div style="font-size:0.86rem;font-weight:700;" id="mTarget">根據班程與十組歷練引導中...</div>
-        </div>
-
-        <!-- 點傳師慈悲叮嚀／鼓勵區 -->
-        <div class="mentor-box">
-          <div class="mentor-header">
-            <div class="mentor-title">💌 點傳師慈悲叮嚀／鼓勵</div>
-            <button class="btn-mini" type="button" onclick="toggleMentorEdit()">✏️ 點傳師編輯</button>
-          </div>
-          <div class="mentor-text" id="mMentorText">感恩你在道場的學習與發心，願你在自己的步調中自在成長、法喜充滿。</div>
-          <div class="mentor-meta" id="mMentorMeta"></div>
-
-          <!-- 點傳師編輯表單（收合） -->
-          <div id="mentorEditPanel" class="edit-panel hidden">
-            <label class="field-label" style="margin-top:0;">鼓勵點傳師／所屬區別</label>
-            <input type="text" id="mentorDistrictInput" placeholder="例如：C2.松山區 張點傳師" />
-            <label class="field-label">鼓勵話語（可保留基本版，再補上想說的話）</label>
-            <textarea id="mentorNoteInput" placeholder="寫下給這位青年的鼓勵或期許..."></textarea>
-            <div style="margin-top:8px;display:flex;gap:8px;">
-              <button class="btn-primary" type="button" id="btnSaveMentor" style="flex:1;padding:7px;" onclick="saveMentorNote()">儲存鼓勵</button>
-              <button class="btn-outline" type="button" style="padding:7px 12px;" onclick="toggleMentorEdit(false)">取消</button>
-            </div>
-            <div id="mentorSaveMsg"></div>
-          </div>
-        </div>
-
-        <div style="font-size:0.82rem;color:var(--muted);margin-top:10px;border-top:1px dashed #d9cbb2;padding-top:6px;">
-          歷年修辦足跡：<span id="mFootprint"></span> (累計: <span id="mHours">0</span> 小時)
-        </div>
-
-        <!-- 自主更新表單（收合，點右上角「我要更新資料」展開） -->
+        <!-- 自主更新表單（已移至四宮格正下方，點右上角按鈕立刻展開並捲動對齊） -->
         <div id="selfEditPanel" class="edit-panel hidden">
           <div style="font-weight:900;font-size:0.9rem;color:var(--primary-dark);margin-bottom:4px;">
-            ✎ 自主更新（天職・班程・十組）
+            ✎ 自主更新（天職・班程・十組・生活圈）
           </div>
           <div style="font-size:0.78rem;color:var(--muted);margin-bottom:6px;">
             修辦狀態有異動時可直接修改，系統將自動記錄自主更新日期。
@@ -538,6 +508,9 @@
             <button type="button" class="chip-btn" onclick="appendGroup('讀經班')">+讀經班</button>
           </div>
 
+          <label class="field-label">地緣生活圈（例如：板橋府中、三重菜寮）</label>
+          <input type="text" id="mLifeZoneInput" placeholder="選填，方便配對住附近的冒險小隊" />
+
           <label class="field-label">手機末 3 碼（選填，作為日後簡易驗證用）</label>
           <input type="text" id="mPhone" maxlength="3" placeholder="例如：123" />
 
@@ -546,6 +519,48 @@
             <button class="btn-outline" type="button" style="padding:8px 12px;" onclick="toggleSelfEdit(false)">收起</button>
           </div>
           <div id="selfSaveMsg"></div>
+        </div>
+
+        <div class="target-box">
+          <div class="target-title">🎯 下一階段學習目標</div>
+          <div style="font-size:0.86rem;font-weight:700;" id="mTarget">根據班程與十組歷練引導中...</div>
+        </div>
+
+        <!-- 🏕️ 我的冒險小隊（地緣母細胞小組） -->
+        <div class="cell-box" id="cellBox">
+          <div class="cell-header">
+            <div class="cell-title">🏕️ 我的冒險小隊：<span id="mCellName">待組隊</span></div>
+            <span class="cell-badge seed" id="mCellBadge">🌱 萌芽中</span>
+          </div>
+          <div class="cell-members" id="mCellMembers">尚未加入地緣小隊</div>
+          <div class="cell-tip" id="mCellTip">填寫生活圈後，系統將協助連結住附近的修辦夥伴！</div>
+        </div>
+
+        <!-- 點傳師慈悲叮嚀／鼓勵區 -->
+        <div class="mentor-box">
+          <div class="mentor-header">
+            <div class="mentor-title">💌 點傳師慈悲叮嚀／鼓勵</div>
+            <button class="btn-mini" type="button" onclick="toggleMentorEdit()">✏️ 點傳師編輯</button>
+          </div>
+          <div class="mentor-text" id="mMentorText">感恩你在道場的學習與發心，願你在自己的步調中自在成長、法喜充滿。</div>
+          <div class="mentor-meta" id="mMentorMeta"></div>
+
+          <!-- 點傳師編輯表單（收合） -->
+          <div id="mentorEditPanel" class="edit-panel hidden">
+            <label class="field-label" style="margin-top:0;">鼓勵點傳師／所屬區別</label>
+            <input type="text" id="mentorDistrictInput" placeholder="例如：C2.松山區 張點傳師" />
+            <label class="field-label">鼓勵話語（可保留基本版，再補上想說的話）</label>
+            <textarea id="mentorNoteInput" placeholder="寫下給這位青年的鼓勵或期許..."></textarea>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-primary" type="button" id="btnSaveMentor" style="flex:1;padding:7px;" onclick="saveMentorNote()">儲存鼓勵</button>
+              <button class="btn-outline" type="button" style="padding:7px 12px;" onclick="toggleMentorEdit(false)">取消</button>
+            </div>
+            <div id="mentorSaveMsg"></div>
+          </div>
+        </div>
+
+        <div style="font-size:0.82rem;color:var(--muted);margin-top:10px;border-top:1px dashed #d9cbb2;padding-top:6px;">
+          歷年修辦足跡：<span id="mFootprint"></span> (累計: <span id="mHours">0</span> 小時)
         </div>
       </div>
 
@@ -774,17 +789,23 @@
 
     function toggleSelfEdit(forceShow) {
       const panel = document.getElementById('selfEditPanel');
-      panel.classList.toggle('hidden', typeof forceShow === 'boolean' ? !forceShow : undefined);
+      const shouldShow = typeof forceShow === 'boolean' ? forceShow : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !shouldShow);
       document.getElementById('selfSaveMsg').innerHTML = '';
+      if (shouldShow) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
     }
 
     function toggleMentorEdit(forceShow) {
       const panel = document.getElementById('mentorEditPanel');
-      panel.classList.toggle('hidden', typeof forceShow === 'boolean' ? !forceShow : undefined);
+      const shouldShow = typeof forceShow === 'boolean' ? forceShow : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !shouldShow);
       document.getElementById('mentorSaveMsg').innerHTML = '';
-      if (!panel.classList.contains('hidden') && currentMember) {
+      if (shouldShow && currentMember) {
         document.getElementById('mentorDistrictInput').value = currentMember.mentorDistrict || currentMember.area || '';
         document.getElementById('mentorNoteInput').value = currentMember.mentorNote || DEFAULT_MENTOR_MSG;
+        panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     }
 
@@ -827,6 +848,46 @@
           document.getElementById('mGroupsInput').value = m.tenGroups || '';
 
           document.getElementById('mTarget').textContent = calculateNextTarget(m.currentClass, m.minorClass, m.duty);
+
+          // 渲染「我的冒險小隊」
+          const lifeZone = (m.lifeZone || '').trim();
+          const cellId = (m.cellGroupId || '').trim();
+          const teammates = Array.isArray(m.cellMembers) ? m.cellMembers : [];
+          const count = teammates.length;
+
+          document.getElementById('mLifeZoneInput').value = lifeZone;
+          document.getElementById('mCellName').textContent = cellId
+            ? `${lifeZone ? lifeZone + '・' : ''}${cellId}`
+            : (lifeZone ? `${lifeZone}（待配對）` : '待組隊');
+
+          const badgeEl = document.getElementById('mCellBadge');
+          const tipEl = document.getElementById('mCellTip');
+
+          if (!cellId || count === 0) {
+            badgeEl.className = 'cell-badge seed';
+            badgeEl.textContent = '🌱 萌芽中';
+            document.getElementById('mCellMembers').textContent = '尚未分配母細胞小組編號';
+            tipEl.textContent = '可在上方「我要更新資料」填寫地緣生活圈，方便點傳師配對住附近的夥伴！';
+          } else {
+            document.getElementById('mCellMembers').textContent = `隊友（${count} 人）：${teammates.join('、')}`;
+            if (count <= 2) {
+              badgeEl.className = 'cell-badge seed';
+              badgeEl.textContent = '🌱 萌芽中';
+              tipEl.textContent = '正在尋找住附近的有緣夥伴加入小隊！';
+            } else if (count <= 5) {
+              badgeEl.className = 'cell-badge';
+              badgeEl.textContent = `🌿 黃金小隊 (${count}/5)`;
+              tipEl.textContent = '人數剛剛好，最適合彼此陪伴、一起修辦！';
+            } else if (count <= 7) {
+              badgeEl.className = 'cell-badge split';
+              badgeEl.textContent = `✨ 準備分裂 (${count}人)`;
+              tipEl.textContent = '小隊能量滿滿！可以準備拆分成兩組囉～';
+            } else {
+              badgeEl.className = 'cell-badge split';
+              badgeEl.textContent = `🌳 建議分裂新細胞 (${count}人)`;
+              tipEl.textContent = '可複製為 A 組與 B 組，誕生新的冒險小隊！';
+            }
+          }
 
           // 點傳師鼓勵訊息顯示
           document.getElementById('mMentorText').textContent = m.mentorNote || DEFAULT_MENTOR_MSG;
@@ -879,6 +940,7 @@
       const newDuty = document.getElementById('mDutySelect').value;
       const newClass = document.getElementById('mClass').value;
       const newGroups = document.getElementById('mGroupsInput').value.trim();
+      const newLifeZone = document.getElementById('mLifeZoneInput').value.trim();
       const newPhone = document.getElementById('mPhone').value.trim();
 
       try {
@@ -892,6 +954,7 @@
             duty: newDuty,
             currentClass: newClass,
             tenGroups: newGroups,
+            lifeZone: newLifeZone,
             phoneLast3: newPhone,
             selfUpdated: true
           })
@@ -902,6 +965,7 @@
         currentMember.duty = newDuty;
         currentMember.currentClass = newClass;
         currentMember.tenGroups = newGroups;
+        currentMember.lifeZone = newLifeZone;
         currentMember.phoneLast3 = newPhone;
 
         document.getElementById('mDuty').textContent = newDuty;
@@ -909,7 +973,7 @@
         document.getElementById('mGroups').textContent = newGroups || '尚未參與十組實務';
         document.getElementById('mTarget').textContent = calculateNextTarget(newClass, currentMember.minorClass, newDuty);
 
-        msg.innerHTML = '<div class="status-msg status-ok">✅ 已更新你的天職、班程與十組資料！</div>';
+        msg.innerHTML = '<div class="status-msg status-ok">✅ 已更新你的天職、班程、十組與生活圈資料！</div>';
       } catch (e) {
         msg.innerHTML = '<div class="status-msg status-err">更新失敗，請稍後再試。</div>';
       } finally {
@@ -986,6 +1050,7 @@
           duty: document.getElementById('mDutySelect').value,
           currentClass: document.getElementById('mClass').value,
           tenGroups: document.getElementById('mGroupsInput').value.trim(),
+          lifeZone: document.getElementById('mLifeZoneInput').value.trim(),
           phoneLast3: document.getElementById('mPhone').value.trim(),
           selfUpdated: true
         };
