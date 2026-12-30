@@ -3,1565 +3,214 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>先天道院 60 週年｜青年報恩了愿三年計畫</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
-  <style>
-    /* =========================================
-       先天道院 60 週年｜青年《修辦道程圖》像素 RPG 正式版
-    ========================================= */
-    :root {
-      --bg-sky: #f5ebd6;
-      --bg-grass: #e9dec4;
-      --wood-dark: #4a2e1b;
-      --wood-mid: #7c4d2b;
-      --card: #fffdf7;
-      --card-inner: #fdf0d5;
-      --primary: #3b7a57;
-      --primary-dark: #28563c;
-      --seal: #b83b32;
-      --seal-dark: #8c2821;
-      --gold: #e8a848;
-      --gold-dark: #b87314;
-      --gold-light: #fef3c7;
-      --text: #3b2314;
-      --muted: #6e4f3a;
-      --shadow: 4px 4px 0px #4a2e1b;
-      --shadow-sm: 2px 2px 0px #4a2e1b;
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      background-color: #f3ead8;
-      background-image:
-        linear-gradient(rgba(124, 77, 43, 0.08) 2px, transparent 2px),
-        linear-gradient(90deg, rgba(124, 77, 43, 0.08) 2px, transparent 2px);
-      background-size: 24px 24px;
-      color: var(--text);
-      line-height: 1.55;
-      padding-bottom: 84px;
-    }
-
-    .pixel-font {
-      font-family: "DotGothic16", "Noto Sans TC", sans-serif;
-      letter-spacing: 1.5px;
-    }
-
-    header {
-      background: linear-gradient(180deg, #ead8b7 0%, #f5ebd6 100%);
-      border-bottom: 5px solid var(--wood-dark);
-      padding: 14px 12px 18px;
-      text-align: center;
-      box-shadow: 0 4px 0 rgba(74, 46, 27, 0.14);
-    }
-    .banner-wrap {
-      max-width: 560px;
-      margin: 0 auto;
-      border: 4px solid var(--wood-dark);
-      background: var(--wood-mid);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      border-radius: 6px;
-    }
-    .banner-img { width: 100%; display: block; image-rendering: auto; }
-    .banner-fallback {
-      padding: 18px 14px;
-      background: linear-gradient(135deg, #2b6cb0 0%, #3b7a57 100%);
-      color: #fff8e7;
-    }
-    .banner-fallback h1 { margin: 0; font-size: 1.25rem; text-shadow: 3px 3px 0 #4a2e1b; }
-    .banner-fallback p { margin: 8px 0 0; font-size: 0.84rem; color: #fef3c7; font-weight: 700; text-shadow: 1px 1px 0 #4a2e1b; }
-
-    .container { max-width: 580px; margin: 18px auto; padding: 0 14px; }
-
-    .card {
-      background: var(--card);
-      border: 4px solid var(--wood-dark);
-      border-radius: 8px;
-      padding: 16px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
-      position: relative;
-    }
-    .card h2 {
-      margin: 0 0 12px;
-      font-size: 1.1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      color: var(--wood-dark);
-      border-bottom: 3px dashed #c8a986;
-      padding-bottom: 8px;
-      flex-wrap: wrap;
-    }
-    .board-subtitle {
-      font-size: 0.74rem;
-      color: #fff;
-      background: var(--primary);
-      padding: 2px 8px;
-      border: 2px solid var(--wood-dark);
-      border-radius: 4px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    /* ===== 🌟 三年進程 & 三多儀表板 ===== */
-    .chapter-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-    .chapter-pill {
-      text-align: center;
-      padding: 6px 4px;
-      border: 2px solid var(--wood-dark);
-      border-radius: 6px;
-      font-size: 0.76rem;
-      font-weight: 900;
-      background: #e9dec4;
-      color: var(--muted);
-    }
-    .chapter-pill.active {
-      background: var(--gold);
-      color: var(--wood-dark);
-      box-shadow: var(--shadow-sm);
-    }
-    .sando-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .sando-card {
-      background: #fffdf5;
-      border: 2.5px solid var(--wood-dark);
-      border-radius: 6px;
-      padding: 8px 6px;
-      text-align: center;
-      box-shadow: var(--shadow-sm);
-    }
-    .sando-icon { font-size: 1.3rem; line-height: 1.2; }
-    .sando-title { font-size: 0.8rem; font-weight: 900; color: var(--wood-dark); margin: 2px 0; }
-    .sando-sub { font-size: 0.68rem; color: var(--muted); font-weight: 700; }
-    .sando-bar {
-      width: 100%;
-      height: 8px;
-      background: #e9dec4;
-      border: 1.5px solid var(--wood-dark);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-top: 6px;
-    }
-    .sando-fill { height: 100%; background: var(--primary); width: 12%; }
-    .sando-fill.gold { background: var(--gold-dark); width: 18%; }
-    .sando-fill.seal { background: var(--seal); width: 15%; }
-
-    /* ===== 個人仙籍卡（RPG 裝扮預覽） ===== */
-    .rpg-avatar-card {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px;
-      border: 3px solid var(--wood-dark);
-      border-radius: 8px;
-      margin-bottom: 10px;
-      background: linear-gradient(135deg, #fff8e7 0%, #fde68a 100%);
-      box-shadow: var(--shadow-sm);
-      transition: background 0.25s;
-    }
-    .rpg-avatar-card.bg-bamboo { background: linear-gradient(135deg, #ecfdf5 0%, #a7f3d0 100%); }
-    .rpg-avatar-card.bg-lotus  { background: linear-gradient(135deg, #fdf2f8 0%, #fbcfe8 100%); }
-    .rpg-avatar-card.bg-night  { background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); }
-
-    .avatar-stage {
-      width: 68px;
-      height: 68px;
-      border: 3px solid var(--wood-dark);
-      border-radius: 8px;
-      background: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.1rem;
-      position: relative;
-      flex-shrink: 0;
-      box-shadow: var(--shadow-sm);
-    }
-    .avatar-weapon-badge {
-      position: absolute;
-      right: -8px;
-      bottom: -8px;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 2px solid var(--wood-dark);
-      background: #fffbeb;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
-      box-shadow: 1px 1px 0 var(--wood-dark);
-    }
-    .avatar-info-main { flex: 1; min-width: 0; }
-    .avatar-nickname { font-size: 1.02rem; font-weight: 900; color: var(--wood-dark); }
-    .avatar-role-pill {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 900;
-      padding: 1px 7px;
-      border-radius: 99px;
-      border: 2px solid var(--wood-dark);
-      background: #fff;
-      color: var(--wood-dark);
-      margin-top: 2px;
-    }
-
-    /* 四宮格道程定位卡片 */
-    .quad-container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .quad-box {
-      background: #fffdf5;
-      border: 2px solid var(--wood-dark);
-      border-radius: 6px;
-      padding: 10px;
-      box-shadow: var(--shadow-sm);
-    }
-    .quad-box.vip { background: #fffbeb; border-color: var(--gold-dark); }
-    .quad-title {
-      font-weight: 900;
-      font-size: 0.84rem;
-      color: #7c2d12;
-      border-bottom: 1px dashed #d97706;
-      padding-bottom: 4px;
-      margin-bottom: 6px;
-    }
-    .quad-val { font-size: 0.88rem; font-weight: 700; color: var(--text); }
-
-    .target-box {
-      background: #fef3c7;
-      border: 2px solid var(--gold-dark);
-      border-radius: 6px;
-      padding: 10px 12px;
-      margin-top: 10px;
-      box-shadow: var(--shadow-sm);
-    }
-    .target-title { font-weight: 900; font-size: 0.88rem; color: #b45309; }
-
-    .cell-box {
-      background: #f0fdf4;
-      border: 2px solid var(--primary);
-      border-radius: 6px;
-      padding: 10px 12px;
-      margin-top: 10px;
-      box-shadow: var(--shadow-sm);
-    }
-    .cell-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: wrap; }
-    .cell-title { font-weight: 900; font-size: 0.88rem; color: var(--primary-dark); }
-    .cell-badge {
-      font-size: 0.72rem; font-weight: 900; padding: 2px 7px; border-radius: 999px;
-      border: 2px solid var(--wood-dark); background: #dcfce7; color: #166534; white-space: nowrap;
-    }
-    .cell-badge.split { background: #fef3c7; color: #92400e; }
-    .cell-badge.seed  { background: #e0f2fe; color: #075985; }
-    .cell-members { font-size: 0.84rem; color: var(--text); font-weight: 700; margin-top: 4px; }
-    .cell-tip     { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
-
-    .mentor-box {
-      background: #fff8ee;
-      border: 2px dashed #b87314;
-      border-radius: 6px;
-      padding: 10px 12px;
-      margin-top: 10px;
-    }
-    .mentor-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
-    .mentor-title { font-weight: 900; font-size: 0.86rem; color: #7c4d2b; }
-    .mentor-text { font-size: 0.86rem; color: var(--text); white-space: pre-wrap; line-height: 1.5; }
-    .mentor-meta { font-size: 0.76rem; color: var(--muted); margin-top: 6px; text-align: right; }
-
-    .edit-panel {
-      background: #fff;
-      border: 2px solid var(--wood-dark);
-      border-radius: 6px;
-      padding: 10px 12px;
-      margin-top: 10px;
-    }
-    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .chip-btn {
-      font-size: 0.76rem; padding: 3px 8px; border: 2px solid var(--wood-dark);
-      border-radius: 999px; background: #fff; color: var(--wood-dark);
-      box-shadow: none; font-weight: 700; cursor: pointer;
-    }
-    .chip-btn:hover { background: var(--gold-light); }
-
-    /* ===== 任務卡片 ===== */
-    .mission-card {
-      background: #fffdf7;
-      border: 3px solid var(--wood-dark);
-      border-left: 8px solid var(--gold-dark);
-      border-radius: 6px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow-sm);
-    }
-    .mission-card.highlight { border-left-color: var(--seal); background: #fff5f5; }
-    .mission-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
-    .mission-title { font-weight: 900; font-size: 1rem; color: var(--text); }
-    .seal-tag {
-      font-size: 0.74rem; font-weight: 900; color: #fff; border: 2px solid var(--wood-dark);
-      background: var(--seal); padding: 2px 8px; border-radius: 4px; white-space: nowrap;
-      box-shadow: 2px 2px 0 var(--wood-dark);
-    }
-    .seal-tag.open { background: var(--primary); }
-    .seal-tag.gold { background: var(--gold-dark); }
-    .mission-meta { font-size: 0.86rem; color: var(--muted); margin-bottom: 4px; }
-    .mission-meta strong { color: var(--text); }
-    .mission-reward {
-      font-size: 0.82rem; font-weight: 700; color: #92400e; background: var(--gold-light);
-      border: 2px solid var(--gold-dark); display: inline-block; padding: 3px 10px;
-      border-radius: 4px; margin-top: 6px;
-    }
-    .mission-actions { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
-
-    /* ===== 仙佛祈福籤筒 & 裝備庫 ===== */
-    .gacha-stage {
-      background: var(--card-inner);
-      border: 3px dashed var(--gold-dark);
-      border-radius: 8px;
-      padding: 14px;
-      text-align: center;
-      margin-bottom: 12px;
-    }
-    .gacha-result-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .gacha-item {
-      background: #fff;
-      border: 2.5px solid var(--wood-dark);
-      border-radius: 6px;
-      padding: 8px 6px;
-      text-align: center;
-      box-shadow: var(--shadow-sm);
-    }
-    .gacha-item.ssr { background: #fffbeb; border-color: #b45309; }
-    .gacha-item.sr  { background: #eff6ff; border-color: #1d4ed8; }
-    .rarity-tag {
-      display: inline-block;
-      font-size: 0.66rem;
-      font-weight: 900;
-      padding: 1px 6px;
-      border-radius: 4px;
-      border: 1.5px solid var(--wood-dark);
-      margin-bottom: 4px;
-    }
-    .rarity-tag.ssr { background: var(--gold); color: var(--wood-dark); }
-    .rarity-tag.sr  { background: #93c5fd; color: #1e3a8a; }
-    .rarity-tag.r   { background: #e5e7eb; color: #374151; }
-
-    .equip-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .equip-slot {
-      background: #fff;
-      border: 2px solid var(--wood-dark);
-      border-radius: 6px;
-      padding: 8px 4px;
-      text-align: center;
-      font-size: 0.78rem;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-    }
-    .equip-slot.active {
-      background: var(--gold-light);
-      border-color: var(--gold-dark);
-    }
-
-    /* ===== 善意祝福留言牆 ===== */
-    .blessing-item {
-      background: #fffdf5;
-      border: 2.5px solid var(--wood-dark);
-      border-left: 6px solid var(--primary);
-      border-radius: 6px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      box-shadow: var(--shadow-sm);
-    }
-    .blessing-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      font-weight: 900;
-      color: var(--primary-dark);
-      margin-bottom: 4px;
-    }
-    .blessing-text { font-size: 0.88rem; color: var(--text); font-weight: 500; }
-
-    /* ===== 浮動故障回報 / 許願箱按鈕 & Modal ===== */
-    .fab-bug {
-      position: fixed;
-      right: 14px;
-      bottom: 16px;
-      z-index: 99;
-      background: var(--wood-dark);
-      color: #fff8e7;
-      border: 3px solid var(--gold);
-      border-radius: 99px;
-      padding: 9px 14px;
-      font-size: 0.82rem;
-      font-weight: 900;
-      box-shadow: 3px 3px 0 rgba(0,0,0,0.3);
-      cursor: pointer;
-    }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(59, 35, 20, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 120;
-      padding: 14px;
-    }
-    .modal-box {
-      width: 100%;
-      max-width: 420px;
-      background: var(--card);
-      border: 4px solid var(--wood-dark);
-      border-radius: 10px;
-      padding: 16px;
-      box-shadow: 6px 6px 0 var(--wood-dark);
-    }
-
-    /* ===== 輸入框與按鈕 ===== */
-    .row { display: flex; gap: 8px; }
-    input[type="text"], select, textarea {
-      width: 100%; padding: 9px 11px; border: 3px solid var(--wood-dark); border-radius: 6px;
-      font-size: 0.92rem; background: #fff; color: var(--text); font-family: inherit; font-weight: 700;
-    }
-    textarea { resize: vertical; min-height: 76px; font-weight: 500; line-height: 1.45; }
-    input:focus, select:focus, textarea:focus { outline: none; background: #fffbeb; border-color: var(--primary); }
-    button, .btn-link {
-      display: inline-block; text-align: center; text-decoration: none; border: 3px solid var(--wood-dark);
-      border-radius: 6px; padding: 9px 14px; font-size: 0.92rem; font-weight: 900; cursor: pointer;
-      box-shadow: var(--shadow-sm); transition: transform 0.08s, box-shadow 0.08s; font-family: inherit;
-    }
-    button:active, .btn-link:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--wood-dark); }
-    button:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-seal { background: var(--seal); color: #fff; }
-    .btn-gold { background: var(--gold); color: var(--wood-dark); }
-    .btn-outline { background: #fff; color: var(--wood-dark); padding: 7px 12px; font-size: 0.85rem; }
-    .btn-outline:hover { background: var(--gold-light); }
-    .btn-mini { padding: 2px 8px; font-size: 0.75rem; border-width: 2px; box-shadow: 1px 1px 0 var(--wood-dark); background: #fff; color: var(--wood-dark); }
-    .btn-checkin { background: var(--primary); color: #fff; width: 100%; padding: 12px 16px; font-size: 0.98rem; }
-
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.78rem; font-weight: 900; background: var(--primary); color: #fff; margin-right: 6px; border: 2px solid var(--wood-dark); }
-    .info-box { background: var(--card-inner); border: 3px solid var(--wood-dark); border-radius: 6px; padding: 12px; font-size: 0.9rem; margin-top: 12px; }
-    .info-box > div { margin-bottom: 4px; }
-
-    .group-option { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 3px solid var(--wood-dark); border-radius: 6px; margin-bottom: 8px; cursor: pointer; background: #fff; }
-    .group-option:hover { background: var(--gold-light); }
-    .group-option input { margin-top: 4px; transform: scale(1.2); }
-    .group-option strong { display: block; font-size: 0.96rem; color: var(--wood-dark); }
-    .group-option span { font-size: 0.8rem; color: var(--muted); }
-
-    .hidden { display: none !important; }
-    .status-msg { margin-top: 10px; padding: 10px 12px; border-radius: 6px; font-size: 0.86rem; font-weight: 700; border: 2px solid var(--wood-dark); }
-    .status-ok { background: #d1fae5; color: #065f46; }
-    .status-err { background: #fee2e2; color: #991b1b; }
-    label.field-label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--muted); margin: 10px 0 4px; }
-
-    .checkin-box { background: #e0f2fe; border: 3px dashed #0369a1; border-radius: 8px; padding: 14px; text-align: center; }
-    .checkin-box p { margin: 0 0 10px; font-size: 0.86rem; font-weight: 700; color: #0c4a6e; }
-
-    /* ===== 💰 天幣風雲榜樣式 ===== */
-    .coin-updated-time { margin: -6px 0 10px; font-size: 0.78rem; color: var(--muted); font-weight: 700; }
-    .coin-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
-    .coin-tab-btn {
-      flex: 1; min-width: 100px; background: var(--card-inner); border: 2.5px solid var(--wood-dark);
-      color: var(--wood-dark); border-radius: 6px; padding: 7px 6px; font-size: 0.8rem; font-weight: 900;
-      cursor: pointer; box-shadow: var(--shadow-sm);
-    }
-    .coin-tab-btn.active { background: var(--gold-dark); color: #fff; }
-    .coin-tab-panel { display: none; }
-    .coin-tab-panel.active { display: block; }
-    .coin-loading { text-align: center; padding: 16px; color: var(--muted); font-size: 0.86rem; font-weight: 700; }
-    .coin-rank-item { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 2.5px solid var(--wood-dark); border-radius: 6px; padding: 9px 12px; margin-bottom: 9px; gap: 8px; box-shadow: var(--shadow-sm); }
-    .coin-rank-item.top-1 { background: #fff8e1; border-color: var(--gold-dark); }
-    .coin-rank-item.top-2 { background: #f8fafc; border-color: #64748b; }
-    .coin-rank-item.top-3 { background: #fff3eb; border-color: #9a3412; }
-    .coin-rank-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .coin-rank-medal { font-size: 1.2rem; font-weight: 900; min-width: 28px; text-align: center; color: var(--wood-mid); }
-    .coin-name-main { font-weight: 900; font-size: 0.96rem; color: var(--text); }
-    .coin-sub-info { font-size: 0.78rem; color: var(--muted); font-weight: 700; margin-top: 2px; }
-    .coin-badge { display: inline-block; background: var(--gold-light); border: 1.5px solid var(--gold-dark); color: #92400e; font-size: 0.7rem; font-weight: 900; padding: 1px 6px; border-radius: 99px; margin-left: 5px; }
-    .coin-amount { font-weight: 900; font-size: 1rem; color: #b45309; white-space: nowrap; }
-    .coin-amount small { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
-    .coin-person-wrap { margin-bottom: 9px; }
-    .coin-person-wrap .coin-rank-item { margin-bottom: 0; cursor: pointer; }
-    .coin-person-details { display: none; background: #fcf6e8; border: 2px dashed #c8a986; border-top: none; border-radius: 0 0 6px 6px; padding: 8px 12px; font-size: 0.8rem; color: var(--wood-dark); font-weight: 700; }
-    .coin-person-details.open { display: block; }
-    .coin-person-details ul { margin: 4px 0 0; padding-left: 18px; }
-    .coin-search-wrap { margin-bottom: 10px; }
-
-    /* 故事性任務卷軸（取代硬邦邦代碼卡片） */
-    .story-scroll-card {
-      background: #fffdf5;
-      border: 2.5px solid var(--wood-dark);
-      border-left: 6px solid var(--gold-dark);
-      border-radius: 6px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      box-shadow: var(--shadow-sm);
-    }
-    .story-scroll-card.daily { border-left-color: var(--primary); background: #f0fdf4; }
-    .story-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 900; font-size: 0.9rem; color: var(--wood-dark); }
-    .story-reward { font-size: 0.78rem; font-weight: 900; color: #b45309; background: var(--gold-light); border: 1.5px solid var(--gold-dark); padding: 1px 7px; border-radius: 99px; white-space: nowrap; }
-    .story-desc { font-size: 0.8rem; color: var(--muted); margin-top: 4px; font-weight: 700; }
-
-    .footer-note { text-align: center; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-top: 12px; }
-  </style>
+  <title>青年《修辦道程圖》｜2027 大廳首頁</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <div class="banner-wrap">
-      <img src="banner.jpg" alt="先天道院 60 週年｜青年報恩了愿三年計畫" class="banner-img"
-           onerror="this.style.display='none'; document.getElementById('bannerFallback').style.display='block';" />
-      <div id="bannerFallback" class="banner-fallback" style="display:none;">
-        <h1 class="pixel-font">先天道院 60 週年｜青年報恩了愿三年計畫</h1>
-        <p>★ 2027（116年）啟航・尋回法器・共創三多 ★</p>
-      </div>
-    </div>
-  </header>
-
   <div class="container">
-    <!-- 〇、三年進程 × 三多殊勝儀表板 -->
-    <div class="card">
-      <h2>
-        <span class="pixel-font">🗺️ 報恩了愿三年進程</span>
-        <span class="board-subtitle">116年 元年啟航</span>
-      </h2>
-      <div class="chapter-tabs">
-        <div class="chapter-pill active">116年 (2027)<br>啟航・尋回法器</div>
-        <div class="chapter-pill">🔒 117年 (2028)<br>深耕・萬象更新</div>
-        <div class="chapter-pill">🔒 118年 (2029)<br>圓滿・共創三多</div>
-      </div>
-      <div class="sando-grid">
-        <div class="sando-card">
-          <div class="sando-icon">🛶</div>
-          <div class="sando-title">渡人多</div>
-          <div class="sando-sub">首年目標 100 眾</div>
-          <div class="sando-bar"><div class="sando-fill"></div></div>
-        </div>
-        <div class="sando-card">
-          <div class="sando-icon">🌧️</div>
-          <div class="sando-title">法會多</div>
-          <div class="sando-sub">法雨均霑・護持</div>
-          <div class="sando-bar"><div class="sando-fill gold"></div></div>
-        </div>
-        <div class="sando-card">
-          <div class="sando-icon">📖</div>
-          <div class="sando-title">參班多</div>
-          <div class="sando-sub">學院入班・精進</div>
-          <div class="sando-bar"><div class="sando-fill seal"></div></div>
-        </div>
-      </div>
-    </div>
+    <!-- 頂部標題區 -->
+    <header class="site-header">
+      <h1 class="main-title">🏮 2027 青年渡眾目標 100 眾</h1>
+      <div class="subtitle-ribbon">✨ 全體共創・點亮心燈主線任務 ✨</div>
+    </header>
 
-    <!-- 一、修士玉簡：個人修辦道程查詢 -->
-    <div class="card" id="passportCard">
-      <h2 class="pixel-font">① 查驗我的仙籍卡</h2>
-      <p style="margin:0 0 10px;font-size:0.85rem;color:var(--muted);">
-        輸入本名即可調閱天職、班程、十組現階段成果、裝備法器與學習目標：
-      </p>
-      <div class="row">
-        <input type="text" id="searchName" placeholder="請輸入修士本名（例如：王小明）" />
-        <button class="btn-primary" id="btnSearch" onclick="handleSearch()" style="white-space:nowrap;">查驗仙籍</button>
-      </div>
-      <div id="searchMsg"></div>
-      <div style="margin-top:12px;">
-        <a href="mentor.html" class="btn-link" style="width:100%;background:var(--gold);color:var(--wood-dark);padding:10px 14px;font-size:0.9rem;">
-          🧭 查看完整版《修辦道程圖》（修辦總覽與成長時間軸）→
+    <!-- 快捷跳轉入口區（保留您指定的兩個重要系統） -->
+    <section class="pixel-card">
+      <div class="card-title">🚀 常用系統快捷入口</div>
+      <div class="grid-2">
+        <a href="checkin2027.html" class="btn-pixel btn-gold">
+          🧭 個人《修辦道程》軌跡查詢
+        </a>
+        <a href="https://catlucy2001-star.github.io/volunteer-checkin-2027/" target="_blank" rel="noopener" class="btn-pixel btn-green">
+          📋 志工時數與簽到系統
         </a>
       </div>
+    </section>
 
-      <!-- 舊人資料：RPG 仙籍卡 + 四宮格修辦道程圖 -->
-      <div id="memberBox" class="info-box hidden">
-        <div id="rpgAvatarCard" class="rpg-avatar-card">
-          <div class="avatar-stage" id="avatarStage">
-            <span id="avatarEmoji">🧑</span>
-            <span class="avatar-weapon-badge" id="avatarWeaponBadge" title="目前穿戴法器">🎤</span>
-          </div>
-          <div class="avatar-info-main">
-            <div><span class="badge" id="mId"></span><span class="avatar-nickname" id="mDisplayNick"></span></div>
-            <div style="font-size:0.8rem;color:var(--muted);font-weight:700;">
-              本名：<span id="mName"></span>（<span id="mArea"></span>）
-            </div>
-            <span class="avatar-role-pill" id="mRoleLabel">乾｜乾道修士</span>
-          </div>
-          <button class="btn-mini" type="button" onclick="toggleSelfEdit()">✎ 裝扮/更新</button>
+    <!-- 圖 2：主線進度看板 -->
+    <section class="pixel-card">
+      <div class="card-title">
+        <span>🔥 目前進度：<span id="missionCount">42</span> / 100 眾 (<span id="missionPct">42</span>%)</span>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="missionBar" style="width: 42%;"></div>
         </div>
-
-        <div class="quad-container">
-          <div class="quad-box" id="boxDuty">
-            <div class="quad-title" id="lblDuty">🌟 天職現況</div>
-            <div class="quad-val" id="mDuty">載入中...</div>
-          </div>
-          <div class="quad-box">
-            <div class="quad-title" id="lblClass">🎓 主修班程</div>
-            <div class="quad-val" id="mClassDisp">載入中...</div>
-          </div>
-          <div class="quad-box">
-            <div class="quad-title" id="lblMinor">📚 進階副修</div>
-            <div class="quad-val" id="mMinor">載入中...</div>
-          </div>
-          <div class="quad-box">
-            <div class="quad-title" id="lblGroups">🛠️ 十組歷練（功能組）</div>
-            <div class="quad-val" id="mGroups">載入中...</div>
-          </div>
-        </div>
-
-        <!-- 自主更新表單（含遊戲暱稱、稱呼類別、背景與法器） -->
-        <div id="selfEditPanel" class="edit-panel hidden">
-          <div style="font-weight:900;font-size:0.9rem;color:var(--primary-dark);margin-bottom:4px;">
-            ✎ 仙籍裝扮與資料更新
-          </div>
-
-          <label class="field-label">遊戲暱稱（選填，2～8 字，例如：白陽孩兒、香草咖啡）</label>
-          <input type="text" id="mNicknameInput" maxlength="8" placeholder="取個可愛又有正能量的修辦小名吧！" />
-
-          <label class="field-label">角色稱呼分級</label>
-          <select id="mRoleSelect" onchange="previewAvatar()">
-            <option value="乾｜乾道修士">乾｜乾道修士（16歲以上）</option>
-            <option value="童｜小仙童">童｜小仙童（15歲以下）</option>
-            <option value="坤｜坤道修士">坤｜坤道修士（14歲以上）</option>
-            <option value="女｜小仙女">女｜小仙女（13歲以下）</option>
-          </select>
-
-          <label class="field-label">仙籍卡主頁背景</label>
-          <select id="mBgSelect" onchange="previewAvatar()">
-            <option value="">☀️ 晨曦金黃（預設）</option>
-            <option value="bg-bamboo">🎋 翠竹清風</option>
-            <option value="bg-lotus">🪷 慈悲粉蓮</option>
-            <option value="bg-night">🌙 星空月明</option>
-          </select>
-
-          <label class="field-label">穿戴本命法器</label>
-          <div class="equip-grid" id="equipSelector">
-            <div class="equip-slot active" onclick="selectWeapon('🎤','麥克風',this)">🎤<br>麥克風</div>
-            <div class="equip-slot" onclick="selectWeapon('🍳','鍋鏟',this)">🍳<br>鍋鏟</div>
-            <div class="equip-slot" onclick="selectWeapon('📏','規矩之尺',this)">📏<br>規矩之尺</div>
-            <div class="equip-slot" onclick="selectWeapon('🍼','愛心奶瓶',this)">🍼<br>愛心奶瓶</div>
-            <div class="equip-slot" onclick="selectWeapon('📷','時光相機',this)">📷<br>時光相機</div>
-            <div class="equip-slot" onclick="selectWeapon('📋','功德點名板',this)">📋<br>功德點名板</div>
-          </div>
-
-          <label class="field-label">天職現況</label>
-          <select id="mDutySelect">
-            <option value="一般道親">一般道親</option>
-            <option value="清口道親">清口道親</option>
-            <option value="辦事人員">辦事人員</option>
-            <option value="副壇主">副壇主</option>
-            <option value="壇主">壇主</option>
-            <option value="講員">講員</option>
-            <option value="講師">講師</option>
-            <option value="助理">助理</option>
-            <option value="點傳師">點傳師</option>
-          </select>
-
-          <label class="field-label" id="lblEditClass">主修班程／帶班</label>
-          <select id="mClass">
-            <option value="幼幼班">幼幼班</option>
-            <option value="國小班">國小班</option>
-            <option value="學青班">學青班</option>
-            <option value="社青班">社青班</option>
-            <option value="忠恕學院二班一年級(2-1)">忠恕學院二班一年級(2-1)</option>
-            <option value="忠恕學院二班二年級(2-2)">忠恕學院二班二年級(2-2)</option>
-            <option value="忠恕學院二班三年級(2-3)">忠恕學院二班三年級(2-3)</option>
-            <option value="陪同">陪同</option>
-            <option value="其他">其他</option>
-          </select>
-
-          <label class="field-label" id="lblEditMinor">進階副修／進階進修</label>
-          <input type="text" id="mMinorInput" placeholder="例如：宗教學院、中級部三年級" />
-          <div class="chip-wrap">
-            <button type="button" class="chip-btn" onclick="appendMinor('宗教學院')">+宗教學院</button>
-            <button type="button" class="chip-btn" onclick="appendMinor('高級部')">+高級部</button>
-            <button type="button" class="chip-btn" onclick="appendMinor('中級部')">+中級部</button>
-            <button type="button" class="chip-btn" onclick="appendMinor('講員班')">+講員班</button>
-            <button type="button" class="chip-btn" onclick="appendMinor('法施學系')">+法施學系</button>
-          </div>
-
-          <label class="field-label">十組歷練（功能組）</label>
-          <input type="text" id="mGroupsInput" placeholder="例如：服務組、接待組" />
-          <div class="chip-wrap">
-            <button type="button" class="chip-btn" onclick="appendGroup('接待組')">+接待組</button>
-            <button type="button" class="chip-btn" onclick="appendGroup('服務組')">+服務組</button>
-            <button type="button" class="chip-btn" onclick="appendGroup('炊事組')">+炊事組</button>
-            <button type="button" class="chip-btn" onclick="appendGroup('活動組')">+活動組</button>
-            <button type="button" class="chip-btn" onclick="appendGroup('文書組')">+文書組</button>
-            <button type="button" class="chip-btn" onclick="appendGroup('總務組')">+總務組</button>
-            <button type="button" class="chip-btn" onclick="appendGroup('影音組')">+影音組</button>
-            <button type="button" class="chip-btn" onclick="appendGroup('讀經班')">+讀經班</button>
-          </div>
-
-          <label class="field-label">地緣生活圈（例如：板橋府中、三重菜寮）</label>
-          <input type="text" id="mLifeZoneInput" placeholder="選填，方便配對住附近的冒險小隊" />
-
-          <label class="field-label">手機末 3 碼（選填）</label>
-          <input type="text" id="mPhone" maxlength="3" placeholder="例如：123" />
-
-          <div style="margin-top:10px;display:flex;gap:8px;">
-            <button class="btn-primary" type="button" id="btnSaveSelf" style="flex:1;padding:8px;" onclick="saveSelfUpdate()">儲存我的更新</button>
-            <button class="btn-outline" type="button" style="padding:8px 12px;" onclick="toggleSelfEdit(false)">收起</button>
-          </div>
-          <div id="selfSaveMsg"></div>
-        </div>
-
-        <!-- 下一階段學習目標 -->
-        <div class="target-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
-            <div class="target-title" id="lblTarget">🎯 下一階段學習目標</div>
-            <button class="btn-mini" type="button" onclick="toggleTargetEdit()">✏️ 編輯</button>
-          </div>
-          <div style="font-size:0.86rem;font-weight:700;" id="mTarget">根據班程與十組歷練引導中...</div>
-
-          <div id="targetEditPanel" class="edit-panel hidden">
-            <textarea id="targetInput" placeholder="輸入學習目標或帶班重點（清空則恢復系統預設）"></textarea>
-            <div style="margin-top:8px;display:flex;gap:8px;">
-              <button class="btn-primary" type="button" id="btnSaveTarget" style="flex:1;padding:7px;" onclick="saveNextTarget()">儲存目標</button>
-              <button class="btn-outline" type="button" style="padding:7px 12px;" onclick="toggleTargetEdit(false)">取消</button>
-            </div>
-            <div id="targetSaveMsg"></div>
-          </div>
-        </div>
-
-        <!-- 🏕️ 我的冒險小隊 -->
-        <div class="cell-box" id="cellBox">
-          <div class="cell-header">
-            <div class="cell-title">🏕️ 我的冒險小隊：<span id="mCellName">待組隊</span></div>
-            <div style="display:flex;align-items:center;gap:6px;">
-              <span class="cell-badge seed" id="mCellBadge">🌱 萌芽中</span>
-              <button class="btn-mini" type="button" onclick="toggleCellEdit()">🤝 組隊/改名</button>
-            </div>
-          </div>
-          <div class="cell-members" id="mCellMembers">尚未加入冒險小隊</div>
-          <div class="cell-tip" id="mCellTip">點右上角「🤝 組隊/改名」，自己取隊名並拉隊友入隊吧！</div>
-
-          <div id="cellEditPanel" class="edit-panel hidden">
-            <label class="field-label" style="margin-top:4px;">方法一：加入現有小隊</label>
-            <select id="cellGroupSelect" onchange="onSelectExistingCell()">
-              <option value="">-- 載入現有小隊中... --</option>
-            </select>
-            <label class="field-label">方法二：自己取隊名（例：向日葵小隊）</label>
-            <input type="text" id="cellNameInput" placeholder="輸入你想取的隊名" />
-            <label class="field-label">地緣生活圈（選填）</label>
-            <input type="text" id="cellZoneInput" placeholder="例：板橋府中" />
-            <label class="field-label">順便拉隊友入隊（選填，多人請用逗號隔開）</label>
-            <input type="text" id="cellInviteInput" placeholder="例：王小明、陳小華" />
-            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn-primary" type="button" id="btnSaveCell" style="flex:1;padding:8px;" onclick="saveCellTeam('save')">確認組隊 / 儲存</button>
-              <button class="btn-outline" type="button" style="padding:8px 10px;color:#b83b32;" onclick="saveCellTeam('leave')">退出小隊</button>
-              <button class="btn-outline" type="button" style="padding:8px 10px;" onclick="toggleCellEdit(false)">收起</button>
-            </div>
-            <div id="cellSaveMsg"></div>
-          </div>
-        </div>
-
-        <!-- 點傳師慈悲叮嚀 -->
-        <div class="mentor-box">
-          <div class="mentor-header">
-            <div class="mentor-title">💌 點傳師慈悲叮嚀／鼓勵</div>
-            <button class="btn-mini" type="button" onclick="toggleMentorEdit()">✏️ 點傳師編輯</button>
-          </div>
-          <div class="mentor-text" id="mMentorText">感恩你在道場的學習與發心，願你在自己的步調中自在成長、法喜充滿。</div>
-          <div class="mentor-meta" id="mMentorMeta"></div>
-          <div id="mentorEditPanel" class="edit-panel hidden">
-            <label class="field-label" style="margin-top:0;">鼓勵點傳師／所屬區別</label>
-            <input type="text" id="mentorDistrictInput" placeholder="例如：C2.松山區 張點傳師" />
-            <label class="field-label">鼓勵話語</label>
-            <textarea id="mentorNoteInput" placeholder="寫下給這位青年的鼓勵或期許..."></textarea>
-            <div style="margin-top:8px;display:flex;gap:8px;">
-              <button class="btn-primary" type="button" id="btnSaveMentor" style="flex:1;padding:7px;" onclick="saveMentorNote()">儲存鼓勵</button>
-              <button class="btn-outline" type="button" style="padding:7px 12px;" onclick="toggleMentorEdit(false)">取消</button>
-            </div>
-            <div id="mentorSaveMsg"></div>
-          </div>
-        </div>
-
-        <div style="font-size:0.82rem;color:var(--muted);margin-top:10px;border-top:1px dashed #d9cbb2;padding-top:6px;">
-          歷年修辦足跡：<span id="mFootprint"></span> (累計: <span id="mHours">0</span> 小時)
+        <div class="progress-milestones">
+          <span class="reached">25 眾・初萌星火</span>
+          <span>50 眾・燈火通明</span>
+          <span>75 眾・星火燎原</span>
+          <span>100 眾・百眾大圓滿</span>
         </div>
       </div>
 
-      <!-- 新人建檔表單 -->
-      <div id="newMemberBox" class="info-box hidden">
-        <div style="font-weight:900;color:var(--seal);margin-bottom:6px;">✨ 初入山門！請填寫修士入門立檔：</div>
-        <label class="field-label">所屬區域</label>
-        <select id="newArea">
-          <option value="C0.雙溪">C0.雙溪</option>
-          <option value="C1.萬華">C1.萬華</option>
-          <option value="C2.松山">C2.松山</option>
-          <option value="C3.士林">C3.士林</option>
-          <option value="C4.新店">C4.新店</option>
-          <option value="C5.三重">C5.三重</option>
-          <option value="C6.板橋">C6.板橋</option>
-          <option value="C7.樹林">C7.樹林</option>
-          <option value="C8.林口">C8.林口</option>
-          <option value="C9.中南區">C9.中南區</option>
-          <option value="其他">其他</option>
-        </select>
-        <label class="field-label">角色稱呼分級</label>
-        <select id="newRole">
-          <option value="乾｜乾道修士">乾｜乾道修士（16歲以上）</option>
-          <option value="童｜小仙童">童｜小仙童（15歲以下）</option>
-          <option value="坤｜坤道修士">坤｜坤道修士（14歲以上）</option>
-          <option value="女｜小仙女">女｜小仙女（13歲以下）</option>
-        </select>
-        <label class="field-label">天職現況</label>
-        <select id="newDuty">
-          <option value="一般道親">一般道親</option>
-          <option value="清口道親">清口道親</option>
-          <option value="辦事人員">辦事人員</option>
-          <option value="副壇主">副壇主</option>
-          <option value="壇主">壇主</option>
-          <option value="講員">講員</option>
-          <option value="講師">講師</option>
-          <option value="助理">助理</option>
-          <option value="點傳師">點傳師</option>
-        </select>
-        <label class="field-label">主修班程</label>
-        <select id="newClass">
-          <option value="學青班">學青班</option>
-          <option value="社青班">社青班</option>
-          <option value="國小班">國小班</option>
-          <option value="幼幼班">幼幼班</option>
-          <option value="忠恕學院二班一年級(2-1)">忠恕學院二班一年級(2-1)</option>
-          <option value="忠恕學院二班二年級(2-2)">忠恕學院二班二年級(2-2)</option>
-          <option value="忠恕學院二班三年級(2-3)">忠恕學院二班三年級(2-3)</option>
-          <option value="陪同">陪同</option>
-          <option value="其他">其他</option>
-        </select>
-        <label class="field-label">手機末 3 碼（選填）</label>
-        <input type="text" id="newPhone" maxlength="3" placeholder="例如：123" />
+      <div class="grid-3" style="margin-top: 14px;">
+        <div class="stat-box">
+          <div class="stat-label">🪔 引路圓滿（求道）</div>
+          <div class="stat-value" id="statGuided">42 眾</div>
+          <div class="stat-sub">(+2,000 天幣)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">🌱 撒種同行（活動）</div>
+          <div class="stat-value" id="statSeeded">128 人次</div>
+          <div class="stat-sub">(+500 天幣)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">🤝 護持陪跑（班程）</div>
+          <div class="stat-value" id="statAccompany">86 人次</div>
+          <div class="stat-sub">(+1,000 天幣)</div>
+        </div>
       </div>
+    </section>
 
-      <div id="updateOnlyBtnWrap" class="hidden" style="margin-top:12px;">
-        <button class="btn-outline" style="width:100%;padding:10px;" onclick="toggleActionSection()">展開「新春團拜表演」接取組別 ▼</button>
-      </div>
+    <!-- 冒險小隊精華榜 + 三階段任務說明 -->
+    <div class="grid-2">
+      <section class="pixel-card">
+        <div class="card-title">🛡️ 冒險小隊・點燈排行榜</div>
+        <div id="topSquadList">
+          <div class="empty-hint">載入小隊排行中...</div>
+        </div>
+        <div style="margin-top: 12px; text-align: right;">
+          <a href="ranking.html" class="btn-pixel btn-cream" style="font-size: 0.82rem; padding: 6px 12px;">
+            查看完整天幣排行 →
+          </a>
+        </div>
+      </section>
+
+      <section class="pixel-card">
+        <div class="card-title">📜 渡眾三階段天幣任務說明</div>
+        <ul style="list-style: none; font-size: 0.84rem; color: var(--text-main); line-height: 1.9;">
+          <li>🌱 <b>階段 1：撒種同行</b> (+500 天幣 / 小隊 +200)</li>
+          <li>✨ <b>階段 2：引路圓滿</b> (+2,000 天幣 / 小隊 +1,000)</li>
+          <li>🤝 <b>階段 3：護持陪跑</b> (+1,000 天幣 / 小隊 +500)</li>
+          <li>🎁 <b>首次點燈彩蛋</b> (+1,000 天幣 / 2027 年限 1 次)</li>
+        </ul>
+        <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="card.html" class="btn-pixel btn-green" style="font-size: 0.82rem; padding: 7px 12px;">
+            個人資料與換裝 →
+          </a>
+          <a href="wall.html" class="btn-pixel btn-gold" style="font-size: 0.82rem; padding: 7px 12px;">
+            寫祝福 / 回報 →
+          </a>
+        </div>
+      </section>
     </div>
 
-    <!-- 二、公告欄：當前修辦任務公布欄 -->
-    <div class="card">
-      <h2>
-        <span class="pixel-font">📜 當前修辦任務（公布欄）</span>
-        <span class="board-subtitle">即時同步後台</span>
-      </h2>
-      <div id="missionBoard">
-        <div style="font-size:0.86rem;color:var(--muted);">任務榜單讀取中...</div>
+    <!-- 目前開放任務榜（保留在首頁） -->
+    <section class="pixel-card">
+      <div class="card-title">🎯 目前開放任務榜</div>
+      <div id="activityList">
+        <div class="empty-hint">載入最新任務中...</div>
       </div>
-    </div>
-
-    <!-- 三、💰 天幣風雲榜（含故事性冒險卷軸） -->
-    <div class="card" id="heaven-coin-section">
-      <h2>
-        <span class="pixel-font">💰 天幣風雲榜</span>
-        <button type="button" class="btn-mini" onclick="loadHeavenCoinBoard()">🔄 同步金庫</button>
-      </h2>
-      <p class="coin-updated-time" id="coinUpdatedAt">資料載入中...</p>
-
-      <div class="coin-tabs">
-        <button type="button" class="coin-tab-btn active" onclick="switchCoinTab('squad', this)">🏦 小隊金庫榜</button>
-        <button type="button" class="coin-tab-btn" onclick="switchCoinTab('individual', this)">💳 個人存摺榜</button>
-        <button type="button" class="coin-tab-btn" onclick="switchCoinTab('rules', this)">📜 冒險任務卷軸</button>
-      </div>
-
-      <div id="coinLoading" class="coin-loading">正在結算天幣存摺與小隊金庫...</div>
-      <div id="coinTab-squad" class="coin-tab-panel active"></div>
-      <div id="coinTab-individual" class="coin-tab-panel">
-        <div class="coin-search-wrap">
-          <input type="text" id="coinMemberSearch" placeholder="輸入姓名、暱稱或小隊快速篩選..." oninput="renderIndividualList()" />
-        </div>
-        <div id="coinIndividualList"></div>
-      </div>
-      <!-- 故事性任務卷軸（無任何工程代碼） -->
-      <div id="coinTab-rules" class="coin-tab-panel">
-        <div class="story-scroll-card">
-          <div class="story-head"><span>🛶 渡人多｜引路啟航</span><span class="story-reward">+2,000 天幣</span></div>
-          <div class="story-desc">牽起有緣人的手，陪他求得無上大道（小隊再 +1,000；年度首次引路再加碼 +1,000 破蛋紅包！）</div>
-        </div>
-        <div class="story-scroll-card">
-          <div class="story-head"><span>🌱 法會多｜播種結緣</span><span class="story-reward">+500 天幣</span></div>
-          <div class="story-desc">邀請新朋友來參加活動或體驗課，輕鬆種下一顆善的種子（小隊金庫 +200）。</div>
-        </div>
-        <div class="story-scroll-card">
-          <div class="story-head"><span>🌧️ 法會多｜溫暖護航</span><span class="story-reward">+1,000 天幣</span></div>
-          <div class="story-desc">求道後不孤單，陪新道親一起走進法會聽道理、法喜充滿（小隊金庫 +500）。</div>
-        </div>
-        <div class="story-scroll-card">
-          <div class="story-head"><span>📖 參班多｜自我精進</span><span class="story-reward">+1,500 天幣</span></div>
-          <div class="story-desc">報名忠恕學院或各班程進修，替自己的靈性裝備升級（小隊金庫 +500）。</div>
-        </div>
-        <div class="story-scroll-card">
-          <div class="story-head"><span>🤝 參班多｜同行共學</span><span class="story-reward">+2,000 天幣</span></div>
-          <div class="story-desc">成全夥伴一起入班讀書，修行路上不孤單（小隊金庫 +1,000）。</div>
-        </div>
-        <div class="story-scroll-card daily">
-          <div class="story-head"><span>🪔 日常修行｜初一十五佛前獻供</span><span class="story-reward">+500 天幣</span></div>
-          <div class="story-desc">逢農曆初一、十五就近到鄰近道親家佛堂參與獻供，清淨身心。</div>
-        </div>
-        <div class="story-scroll-card daily">
-          <div class="story-head"><span>🍊 日常修行｜虔心敬獻供果</span><span class="story-reward">+500 天幣</span></div>
-          <div class="story-desc">發心買新鮮水果帶去佛堂拜拜結緣，大家吃得也法喜。</div>
-        </div>
-        <div class="story-scroll-card daily">
-          <div class="story-head"><span>🏮 日常修行｜四季大典盛會護持</span><span class="story-reward">+1,000 天幣</span></div>
-          <div class="story-desc">親臨參與春、夏、秋、冬四季大典獻供與護持，承接天地恩典。</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 四、🎲 仙佛祈福籤筒（500 天幣抽獎試玩） -->
-    <div class="card">
-      <h2>
-        <span class="pixel-font">🎲 仙佛祈福籤筒</span>
-        <span class="board-subtitle" style="background:var(--gold-dark);">純線上趣味收集</span>
-      </h2>
-      <div class="gacha-stage">
-        <div style="font-size:0.86rem;font-weight:900;color:var(--wood-dark);margin-bottom:8px;">
-          可用天幣試抽：<span id="demoCoins" style="color:#b45309;">3,000</span> 天幣（集滿六大本命法器解鎖 👑 法器大師稱號）
-        </div>
-        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-          <button type="button" class="btn-gold" onclick="drawGacha(1)">抽 1 次（500 天幣）</button>
-          <button type="button" class="btn-seal" onclick="drawGacha(5)">五連抽（2,500 天幣）</button>
-        </div>
-        <div id="gachaResult" class="gacha-result-grid"></div>
-      </div>
-    </div>
-
-    <!-- 五、📜 善意祝福留言牆 -->
-    <div class="card">
-      <h2>
-        <span class="pixel-font">📜 善意祝福留言牆</span>
-        <span class="board-subtitle">溫暖同行</span>
-      </h2>
-      <p style="margin:0 0 10px;font-size:0.84rem;color:var(--muted);">
-        歡迎留下善意的祝福、法喜心得，或為小隊夥伴加油打氣！每一句好話，都是一道溫暖的光 ✨
-      </p>
-      <div style="display:grid;gap:8px;margin-bottom:12px;">
-        <div class="row">
-          <input type="text" id="blessName" placeholder="顯示名稱（例：白陽孩兒 / 小仙童）" />
-          <input type="text" id="blessTarget" placeholder="祝福對象（選填，例：全體青年）" />
-        </div>
-        <textarea id="blessText" maxlength="80" placeholder="寫下善意祝福或法喜心得（限 80 字內）..."></textarea>
-        <button type="button" class="btn-primary" id="btnSendBless" onclick="sendBlessing()">✨ 張貼祝福木牌</button>
-        <div id="blessMsg"></div>
-      </div>
-      <div id="blessingList">
-        <div class="blessing-item">
-          <div class="blessing-head"><span>香草咖啡（坤道修士） → 全體青年</span><span>剛剛</span></div>
-          <div class="blessing-text">願大家在 116 年都能尋回自己的本命法器，一起開心報恩了愿！</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 六、新春團拜表演任務接取（收合區） -->
-    <div id="actionSection" class="card hidden">
-      <h2>
-        <span class="pixel-font">② 接取新春團拜表演任務</span>
-        <button class="btn-outline" style="padding:2px 8px;font-size:0.78rem;" onclick="toggleActionSection(false)">收起</button>
-      </h2>
-      <div style="font-size:0.86rem;font-weight:700;color:var(--muted);margin-bottom:8px;">
-        ⚔️ 選擇欲加入的修行組別（可複選，僅更新修士檔案可略過）
-      </div>
-      <label class="group-option"><input type="checkbox" name="perfGroup" value="手語" /><div><strong>🙌 手語</strong><span>招集人：王裕熹助理、簡瑜廷、李惠萍及各區種子</span></div></label>
-      <label class="group-option"><input type="checkbox" name="perfGroup" value="八卦拳" /><div><strong>🥋 八卦拳</strong><span>招集人：唐定豐、賴孝欣</span></div></label>
-      <label class="group-option"><input type="checkbox" name="perfGroup" value="鼓隊" /><div><strong>🥁 鼓隊</strong><span>招集人：熊瑋婷</span></div></label>
-      <label class="group-option"><input type="checkbox" name="perfGroup" value="戲劇" /><div><strong>🎭 戲劇</strong><span>招集人：呂紹同</span></div></label>
-      <label class="field-label">備註（例如服裝尺寸、樂器需求）</label>
-      <input type="text" id="actNote" placeholder="選填" />
-      <div style="margin-top:14px;">
-        <button class="btn-seal" style="width:100%;padding:12px;" id="btnSubmit" onclick="handleSubmit()">立下任務狀 / 更新修士檔案</button>
-      </div>
-      <div id="submitMsg"></div>
-    </div>
-
-    <!-- 七、志工功德・時數打卡（統一入口） -->
-    <div class="card">
-      <h2 class="pixel-font">⏱ 志工功德・時數打卡（統一入口）</h2>
-      <div class="checkin-box">
-        <p>正式志工服務時數已統一整合至專用系統，請直接點擊下方按鈕進行簽到／簽退打卡。</p>
-        <a id="checkinLinkBtn" href="https://catlucy2001-star.github.io/volunteer-checkin-2027/" target="_blank" class="btn-link btn-checkin">
-          前往志工時數打卡系統 →
-        </a>
-      </div>
-    </div>
-
-    <div class="footer-note">
-      ★ 先天道院 60 週年｜青年報恩了愿三年計畫・尋回法器・共創三多 ★
-    </div>
+    </section>
   </div>
 
-  <!-- 🛠️ 浮動按鈕：私密問題回報 / 開發者許願箱 -->
-  <button type="button" class="fab-bug" onclick="toggleBugModal(true)">🛠️ 問題回報 / 許願箱</button>
-  <div id="bugModal" class="modal-backdrop hidden" onclick="if(event.target===this) toggleBugModal(false);">
-    <div class="modal-box">
-      <h3 class="pixel-font" style="margin:0 0 8px;color:var(--wood-dark);">🛠️ 回報給後學（私密信箱）</h3>
-      <p style="margin:0 0 10px;font-size:0.8rem;color:var(--muted);">發現故障、天幣疑問或想許願新裝備，都可以偷偷告訴開發者喔！</p>
-      <label class="field-label" style="margin-top:0;">姓名（選填）</label>
-      <input type="text" id="bugName" placeholder="留空也可以匿名回報" />
-      <label class="field-label">類型</label>
-      <select id="bugType">
-        <option value="功能故障">功能故障 / 顯示異常</option>
-        <option value="天幣疑問">天幣計算疑問</option>
-        <option value="介面建議">介面與體驗建議</option>
-        <option value="想許願新裝備">想許願新裝備 / 新角色</option>
-      </select>
-      <label class="field-label">內容描述</label>
-      <textarea id="bugContent" placeholder="請簡單描述遇到的狀況或建議..."></textarea>
-      <div style="display:flex;gap:8px;margin-top:10px;">
-        <button type="button" class="btn-primary" style="flex:1;" id="btnSendBug" onclick="sendBugReport()">送出給開發者</button>
-        <button type="button" class="btn-outline" onclick="toggleBugModal(false)">取消</button>
-      </div>
-      <div id="bugMsg"></div>
-    </div>
-  </div>
+  <!-- 底部固定 4 頁導覽列 -->
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item active">
+      <span class="nav-icon">🏠</span>
+      首頁
+    </a>
+    <a href="card.html" class="nav-item">
+      <span class="nav-icon">🎴</span>
+      仙籍卡
+    </a>
+    <a href="ranking.html" class="nav-item">
+      <span class="nav-icon">🏆</span>
+      排行榜
+    </a>
+    <a href="wall.html" class="nav-item">
+      <span class="nav-icon">📜</span>
+      留言牆
+    </a>
+  </nav>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbzRGqnHn0JW-h2MzsmgULY6cT1lS_7DzGVNtRkb-6p_Giys2sKoSEax9tl71qzg0vS_/exec";
-    const VOLUNTEER_CHECKIN_URL = "https://catlucy2001-star.github.io/volunteer-checkin-2027/";
-    const DEFAULT_MENTOR_MSG = "感恩你在道場的學習與發心，願你在自己的步調中自在成長、法喜充滿。";
+    // 請將下方網址換成您實際部署的 Google Apps Script Web App 網址
+    const API_URL = 'YOUR_APPS_SCRIPT_WEB_APP_URL';
 
-    const ICON_MAP = {
-      drum: "🥁", camp: "⛺", bagua: "☯️", crown: "👑", scroll: "📜",
-      chest: "🎁", exp: "🪙", elixir: "🏺", stamp: "🔖", map: "🗺️", default: "📜"
-    };
-    const ROLE_EMOJI_MAP = {
-      "乾｜乾道修士": "🧑",
-      "童｜小仙童": "🧒",
-      "坤｜坤道修士": "👩",
-      "女｜小仙女": "👧"
-    };
+    // 載入首頁資料
+    document.addEventListener('DOMContentLoaded', () => {
+      loadActivities();
+      loadTopSquads();
+    });
 
-    const GACHA_POOL = [
-      { name: "彌勒祖師", icon: "😄", rarity: "ssr", label: "SSR 仙佛", note: "笑迎有緣，廣納福德" },
-      { name: "南海古佛", icon: "🪷", rarity: "ssr", label: "SSR 仙佛", note: "慈悲渡眾，甘露遍灑" },
-      { name: "濟公老師", icon: "🪭", rarity: "ssr", label: "SSR 仙佛", note: "遊戲人間，指點迷津" },
-      { name: "月慧菩薩", icon: "🌙", rarity: "ssr", label: "SSR 仙佛", note: "溫柔護航，法雨潤澤" },
-      { name: "關聖帝君", icon: "⚔️", rarity: "ssr", label: "SSR 仙佛", note: "正氣護持，威震四海" },
-      { name: "灶君", icon: "🍲", rarity: "sr", label: "SR 仙佛", note: "守護道場，增福延壽" },
-      { name: "麥克風", icon: "🎤", rarity: "sr", label: "SR 法器", note: "法音宣流" },
-      { name: "鍋鏟", icon: "🍳", rarity: "sr", label: "SR 法器", note: "食輪轉法" },
-      { name: "規矩之尺", icon: "📏", rarity: "sr", label: "SR 法器", note: "方圓正念" },
-      { name: "愛心奶瓶", icon: "🍼", rarity: "sr", label: "SR 法器", note: "慈悲滋養" },
-      { name: "時光相機", icon: "📷", rarity: "sr", label: "SR 法器", note: "定格法喜" },
-      { name: "功德點名板", icon: "📋", rarity: "sr", label: "SR 法器", note: "秩序守護" },
-      { name: "清香一束", icon: "🪔", rarity: "r", label: "R 日常", note: "折算 +150 天幣" },
-      { name: "平安茶杯", icon: "🍵", rarity: "r", label: "R 日常", note: "折算 +150 天幣" },
-      { name: "道院小筆記", icon: "📓", rarity: "r", label: "R 日常", note: "折算 +150 天幣" }
-    ];
-
-    let currentMember = null;
-    let isNewMember = false;
-    let coinBoardData = null;
-    let selectedWeapon = { icon: "🎤", name: "麥克風" };
-    let demoCoins = 3000;
-
-    function previewAvatar() {
-      const role = document.getElementById('mRoleSelect').value;
-      const bg = document.getElementById('mBgSelect').value;
-      const card = document.getElementById('rpgAvatarCard');
-      card.className = 'rpg-avatar-card ' + bg;
-      document.getElementById('avatarEmoji').textContent = ROLE_EMOJI_MAP[role] || "🧑";
-      document.getElementById('mRoleLabel').textContent = role;
-    }
-
-    function selectWeapon(icon, name, el) {
-      selectedWeapon = { icon, name };
-      document.getElementById('avatarWeaponBadge').textContent = icon;
-      document.querySelectorAll('.equip-slot').forEach(s => s.classList.remove('active'));
-      if (el) el.classList.add('active');
-    }
-
-    function drawGacha(times) {
-      const cost = times * 500;
-      if (demoCoins < cost) {
-        alert(`試玩天幣不足囉（需要 ${cost} 天幣）！重新整理即可再試玩～`);
-        return;
-      }
-      demoCoins -= cost;
-      const box = document.getElementById('gachaResult');
-      box.innerHTML = '';
-      for (let i = 0; i < times; i++) {
-        const rand = Math.random();
-        let pool;
-        if (rand < 0.12) pool = GACHA_POOL.filter(x => x.rarity === 'ssr');
-        else if (rand < 0.45) pool = GACHA_POOL.filter(x => x.rarity === 'sr');
-        else pool = GACHA_POOL.filter(x => x.rarity === 'r');
-        const pick = pool[Math.floor(Math.random() * pool.length)];
-        if (pick.rarity === 'r') demoCoins += 150;
-        const div = document.createElement('div');
-        div.className = `gacha-item ${pick.rarity}`;
-        div.innerHTML = `
-          <div class="rarity-tag ${pick.rarity}">${pick.label}</div>
-          <div style="font-size:1.7rem;">${pick.icon}</div>
-          <div style="font-weight:900;font-size:0.84rem;">${pick.name}</div>
-          <div style="font-size:0.7rem;color:var(--muted);">${pick.note}</div>
-        `;
-        box.appendChild(div);
-      }
-      document.getElementById('demoCoins').textContent = demoCoins.toLocaleString();
-    }
-
-    function toggleBugModal(show) {
-      document.getElementById('bugModal').classList.toggle('hidden', !show);
-      if (show && currentMember) {
-        document.getElementById('bugName').value = document.getElementById('bugName').value || currentMember.name || '';
-      }
-      document.getElementById('bugMsg').innerHTML = '';
-    }
-
-    async function sendBugReport() {
-      const btn = document.getElementById('btnSendBug');
-      const msg = document.getElementById('bugMsg');
-      const content = document.getElementById('bugContent').value.trim();
-      if (!content) {
-        msg.innerHTML = '<div class="status-msg status-err">請先填寫內容描述喔！</div>';
-        return;
-      }
-      btn.disabled = true;
-      btn.textContent = '傳送中...';
-      try {
-        await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'submitBugReport',
-            name: document.getElementById('bugName').value.trim(),
-            type: document.getElementById('bugType').value,
-            content
-          })
-        });
-        msg.innerHTML = '<div class="status-msg status-ok">✅ 已收到你的回報！感恩一起讓系統變得更好 🙏</div>';
-        document.getElementById('bugContent').value = '';
-      } catch (e) {
-        msg.innerHTML = '<div class="status-msg status-err">暫時無法送出（後端部署 submitBugReport 後即可自動寫入《系統回報紀錄》分頁）。</div>';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '送出給開發者';
-      }
-    }
-
-    async function sendBlessing() {
-      const btn = document.getElementById('btnSendBless');
-      const msg = document.getElementById('blessMsg');
-      const name = document.getElementById('blessName').value.trim() || (currentMember ? currentMember.name : '熱心修士');
-      const target = document.getElementById('blessTarget').value.trim() || '全體青年';
-      const text = document.getElementById('blessText').value.trim();
-      if (!text) {
-        msg.innerHTML = '<div class="status-msg status-err">請先寫下一句善意的祝福吧！</div>';
-        return;
-      }
-      btn.disabled = true;
-      btn.textContent = '張貼中...';
-      const item = document.createElement('div');
-      item.className = 'blessing-item';
-      item.innerHTML = `<div class="blessing-head"><span>${name} → ${target}</span><span>剛剛</span></div><div class="blessing-text">${text}</div>`;
-      document.getElementById('blessingList').prepend(item);
-      document.getElementById('blessText').value = '';
-      try {
-        await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'submitBlessing', displayName: name, target, text })
-        });
-      } catch (e) {}
-      msg.innerHTML = '<div class="status-msg status-ok">✨ 祝福木牌已掛上！</div>';
-      btn.disabled = false;
-      btn.textContent = '✨ 張貼祝福木牌';
-    }
-
-    function isLeaderRole(duty, curClass) {
-      const dty = (duty || '').trim();
-      const cls = (curClass || '').trim();
-      return dty === '點傳師' || cls.includes('幹部') || cls.includes('師資');
-    }
-
-    function applyRoleLabels(duty, curClass) {
-      const isMaster = (duty || '').trim() === '點傳師';
-      const isLead = isLeaderRole(duty, curClass);
-      document.getElementById('boxDuty').classList.toggle('vip', isMaster);
-      document.getElementById('lblClass').textContent = isLead ? '🧭 帶班／主責班程' : '🎓 主修班程';
-      document.getElementById('lblMinor').textContent = isLead ? '📚 進階進修' : '📚 進階副修';
-      document.getElementById('lblGroups').textContent = '🛠️ 十組歷練（功能組）';
-      document.getElementById('lblTarget').textContent = isMaster ? '🌟 本年度帶班／道務重點' : '🎯 下一階段學習目標';
-    }
-
-    function calculateNextTarget(curClass, minor, duty) {
-      const cls = (curClass || '').trim();
-      const dty = (duty || '').trim();
-      if (dty === '點傳師') return "🌟 成全帶動班員修辦精進、推動十組會務與道務開展。";
-      if (cls.includes('師資') || cls.includes('幹部') || dty.includes('壇主') || dty.includes('講師')) return "🌟 持續深化進修班程、成全帶動班員與後學、承擔十組與道務歷練。";
-      if (cls.includes('幼幼') || cls.includes('國小')) return "🌱 進修學青班、參與基礎班程學習，實習初階十組（服務/接待/炊事組）。";
-      if (cls.includes('學青')) return "🚀 邁向社青班、進修忠恕學院二班一年級(2-1)、參與十組實務歷練。";
-      if (cls.includes('社青')) return "✨ 報考忠恕學院二班、進修中級部一年級、參與十組核心會務。";
-      if (cls.includes('2-1') || cls.includes('一年級')) return "📖 升讀學院二班二年級(2-2)、進修中級部、立愿清口、投入十組實務承擔。";
-      if (cls.includes('2-2') || cls.includes('二年級')) return "🎯 升讀學院二班三年級(2-3)、進修中級部高年級、歷練講員班、承擔天職。";
-      if (cls.includes('2-3') || cls.includes('三年級')) return "👑 學院圓滿畢業！進修高級部/講員班、發心領受天職、主責十組會務。";
-      return "💫 依序進修班程、發心投入十組行功實務、邁向天職歷練。";
-    }
-
-    function renderCellCard(lifeZone, cellId, teammates) {
-      const count = teammates.length;
-      document.getElementById('mCellName').textContent = cellId ? `${lifeZone ? lifeZone + '・' : ''}${cellId}` : (lifeZone ? `${lifeZone}（待組隊）` : '待組隊');
-      const badgeEl = document.getElementById('mCellBadge');
-      const tipEl = document.getElementById('mCellTip');
-      if (!cellId || count === 0) {
-        badgeEl.className = 'cell-badge seed'; badgeEl.textContent = '🌱 萌芽中';
-        document.getElementById('mCellMembers').textContent = '尚未加入冒險小隊';
-        tipEl.textContent = '點右上角「🤝 組隊/改名」，自己取隊名並拉隊友入隊吧！';
-      } else {
-        document.getElementById('mCellMembers').textContent = `隊友（${count} 人）：${teammates.join('、')}`;
-        if (count <= 2) { badgeEl.className = 'cell-badge seed'; badgeEl.textContent = '🌱 萌芽中'; tipEl.textContent = '正在尋找住附近的有緣夥伴加入小隊！'; }
-        else if (count <= 5) { badgeEl.className = 'cell-badge'; badgeEl.textContent = `🌿 黃金小隊 (${count}/5)`; tipEl.textContent = '人數剛剛好，最適合彼此陪伴、一起修辦！'; }
-        else if (count <= 7) { badgeEl.className = 'cell-badge split'; badgeEl.textContent = `✨ 準備分裂 (${count}人)`; tipEl.textContent = '小隊能量滿滿！可以準備拆分成兩組囉～'; }
-        else { badgeEl.className = 'cell-badge split'; badgeEl.textContent = `🌳 建議分裂新細胞 (${count}人)`; tipEl.textContent = '可複製為 A 組與 B 組，誕生新的冒險小隊！'; }
-      }
-    }
-
+    // 1. 取得開放中的任務榜
     async function loadActivities() {
-      const board = document.getElementById('missionBoard');
+      const container = document.getElementById('activityList');
+      if (!API_URL || API_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL') {
+        container.innerHTML = '<div class="empty-hint">請先在程式碼中填入您的 API_URL 以自動載入活動任務。</div>';
+        return;
+      }
+
       try {
         const res = await fetch(`${API_URL}?action=getActivities`);
         const json = await res.json();
-        if (json.status !== 'ok') throw new Error('API error');
-        board.innerHTML = '';
-        let count = 0;
-        json.data.forEach(act => {
-          if (act.url && act.url.includes('volunteer-checkin-2027')) return;
-          count++;
-          const iconEmoji = ICON_MAP[(act.icon || 'default').trim()] || '📜';
-          const isExternal = act.type === '外部連結' && act.url && act.url.startsWith('http');
-          const isSignup = act.type === '報名';
-          let tagText = (act.tag || '').trim() || '可接取';
-          let tagClass = 'open';
-          if (tagText.includes('限定') || tagText.includes('清口') || tagText.includes('考驗')) tagClass = '';
-          else if (tagText.includes('幹部') || tagText.includes('傳送門') || tagText.includes('歷練') || isExternal) tagClass = 'gold';
-          const div = document.createElement('div');
-          div.className = 'mission-card' + (tagClass === '' ? ' highlight' : '');
-          div.innerHTML = `
-            <div class="mission-top"><div class="mission-title">${iconEmoji} ${act.name}</div><span class="seal-tag ${tagClass}">${tagText}</span></div>
-            <div class="mission-meta"><strong>日期地點：</strong>${act.date || '待公告'}｜${act.location || '待公告'}</div>
-            <div class="mission-meta"><strong>接取境界：</strong>${act.condition || '全員可接'}</div>
-            ${act.note ? `<div class="mission-meta"><strong>任務說明：</strong>${act.note}</div>` : ''}
-            <div class="mission-reward">✨ 修行獎勵：${act.reward || '道氣值 +10'}</div>
-            <div class="mission-actions">
-              ${isSignup ? `<button class="btn-outline" onclick="jumpToSignup()">立即接取任務 →</button>` : ''}
-              ${isExternal ? `<a href="${act.url}" target="_blank" class="btn-outline">前往任務 →</a>` : ''}
-            </div>`;
-          board.appendChild(div);
-        });
-        if (count === 0) board.innerHTML = '<div style="font-size:0.86rem;color:var(--muted);">目前後台尚未開啟任何任務。</div>';
-      } catch (e) {
-        board.innerHTML = '<div style="font-size:0.86rem;color:var(--seal);">任務榜單載入失敗，請確認網路或稍後重新整理。</div>';
+        if (json.status !== 'ok' || !json.data || json.data.length === 0) {
+          container.innerHTML = '<div class="empty-hint">目前尚無開放中的任務，敬請期待！</div>';
+          return;
+        }
+
+        container.innerHTML = json.data.map(act => {
+          const btnHtml = act.url
+            ? `<a href="${act.url}" target="_blank" rel="noopener" class="btn-pixel btn-gold" style="font-size:0.82rem;padding:7px 14px;">前往報名/查看</a>`
+            : `<a href="card.html" class="btn-pixel btn-cream" style="font-size:0.82rem;padding:7px 14px;">查看資格</a>`;
+
+          return `
+            <div class="quest-item">
+              <div class="quest-info">
+                <div>
+                  <span class="badge">${act.type || '活動'}</span>
+                  ${act.tag ? `<span class="badge badge-orange">${act.tag}</span>` : ''}
+                  <span class="badge badge-green">${act.reward || '道氣值 +10'}</span>
+                </div>
+                <h4>${act.name}</h4>
+                <div class="quest-meta">
+                  📅 ${act.date || '時間待定'} ｜ 📍 ${act.location || '地點見說明'}
+                  ${act.hours ? ` ｜ ⏱️ ${act.hours} 小時` : ''}
+                </div>
+                ${act.note ? `<div class="quest-meta" style="margin-top:2px;">💡 ${act.note}</div>` : ''}
+              </div>
+              <div class="quest-action">${btnHtml}</div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        container.innerHTML = '<div class="empty-hint">任務載入失敗，請稍後再試。</div>';
       }
     }
 
-    function switchCoinTab(tabName, btnEl) {
-      document.querySelectorAll('.coin-tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.coin-tab-panel').forEach(p => p.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      const target = document.getElementById(`coinTab-${tabName}`);
-      if (target) target.classList.add('active');
-    }
+    // 2. 取得小隊金庫排行榜前 4 名
+    async function loadTopSquads() {
+      const container = document.getElementById('topSquadList');
+      if (!API_URL || API_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL') {
+        container.innerHTML = '<div class="empty-hint">填入 API_URL 後自動同步最新小隊排行。</div>';
+        return;
+      }
 
-    function getRankBadge(rank) {
-      if (rank === 1) return '🥇';
-      if (rank === 2) return '🥈';
-      if (rank === 3) return '🥉';
-      return rank;
-    }
-
-    async function loadHeavenCoinBoard() {
-      const loadingEl = document.getElementById('coinLoading');
-      const updatedEl = document.getElementById('coinUpdatedAt');
-      loadingEl.style.display = 'block';
       try {
         const res = await fetch(`${API_URL}?action=coinRankings`);
-        const data = await res.json();
-        if (data.status !== 'ok') throw new Error(data.message || '讀取失敗');
-        coinBoardData = data;
-        updatedEl.textContent = `最後結算時間：${data.updatedAt}`;
-        loadingEl.style.display = 'none';
-        renderSquadList();
-        renderIndividualList();
-      } catch (err) {
-        loadingEl.textContent = `讀取天幣排行榜失敗：${err.message}`;
-      }
-    }
-
-    function renderSquadList() {
-      const container = document.getElementById('coinTab-squad');
-      if (!coinBoardData || !coinBoardData.squads.length) {
-        container.innerHTML = '<div class="coin-loading">目前尚無小隊資料，快去組隊吧！</div>';
-        return;
-      }
-      container.innerHTML = coinBoardData.squads.map(s => {
-        const topClass = s.rank <= 3 ? `top-${s.rank}` : '';
-        const badgesHtml = (s.badges || []).map(b => `<span class="coin-badge">🌻 ${b}</span>`).join('');
-        return `
-          <div class="coin-rank-item ${topClass}">
-            <div class="coin-rank-left">
-              <div class="coin-rank-medal">${getRankBadge(s.rank)}</div>
-              <div>
-                <div class="coin-name-main">${s.squadName}${badgesHtml}</div>
-                <div class="coin-sub-info">隊員 ${s.memberCount} 人｜報名率 ${s.rate}%</div>
-              </div>
-            </div>
-            <div class="coin-amount">$${s.totalCoins.toLocaleString()} <small>天幣</small></div>
-          </div>`;
-      }).join('');
-    }
-
-    function renderIndividualList() {
-      const container = document.getElementById('coinIndividualList');
-      if (!coinBoardData || !coinBoardData.individuals.length) {
-        container.innerHTML = '<div class="coin-loading">目前尚無個人存摺資料</div>';
-        return;
-      }
-      const keyword = (document.getElementById('coinMemberSearch').value || '').trim().toLowerCase();
-      const filtered = coinBoardData.individuals.filter(m => !keyword || m.name.toLowerCase().includes(keyword) || m.squad.toLowerCase().includes(keyword));
-      container.innerHTML = filtered.slice(0, 50).map((m, idx) => {
-        const topClass = m.rank <= 3 ? `top-${m.rank}` : '';
-        const detailsList = (m.details && m.details.length) ? `<ul>${m.details.map(d => `<li>${d}</li>`).join('')}</ul>` : '<div>目前尚未累積天幣，快去參與任務吧！</div>';
-        return `
-          <div class="coin-person-wrap">
-            <div class="coin-rank-item ${topClass}" onclick="document.getElementById('p-detail-${idx}').classList.toggle('open')">
-              <div class="coin-rank-left">
-                <div class="coin-rank-medal">${getRankBadge(m.rank)}</div>
-                <div>
-                  <div class="coin-name-main">${m.name}</div>
-                  <div class="coin-sub-info">所屬小隊：${m.squad}｜點擊看存摺明細 ▾</div>
-                </div>
-              </div>
-              <div class="coin-amount">$${m.coins.toLocaleString()} <small>天幣</small></div>
-            </div>
-            <div id="p-detail-${idx}" class="coin-person-details"><strong>📒 天幣入帳明細：</strong>${detailsList}</div>
-          </div>`;
-      }).join('');
-    }
-
-    function jumpToSignup() {
-      document.getElementById('actionSection').classList.remove('hidden');
-      if (!currentMember) { document.getElementById('passportCard').scrollIntoView({ behavior: 'smooth' }); document.getElementById('searchName').focus(); }
-      else { document.getElementById('actionSection').scrollIntoView({ behavior: 'smooth' }); }
-    }
-    function toggleActionSection(forceShow) { document.getElementById('actionSection').classList.toggle('hidden', typeof forceShow === 'boolean' ? !forceShow : undefined); }
-    function toggleSelfEdit(forceShow) {
-      const panel = document.getElementById('selfEditPanel');
-      const shouldShow = typeof forceShow === 'boolean' ? forceShow : panel.classList.contains('hidden');
-      panel.classList.toggle('hidden', !shouldShow);
-      document.getElementById('selfSaveMsg').innerHTML = '';
-    }
-    function toggleTargetEdit(forceShow) {
-      const panel = document.getElementById('targetEditPanel');
-      const shouldShow = typeof forceShow === 'boolean' ? forceShow : panel.classList.contains('hidden');
-      panel.classList.toggle('hidden', !shouldShow);
-      if (shouldShow && currentMember) document.getElementById('targetInput').value = document.getElementById('mTarget').textContent.trim();
-    }
-    async function toggleCellEdit(forceShow) {
-      const panel = document.getElementById('cellEditPanel');
-      const shouldShow = typeof forceShow === 'boolean' ? forceShow : panel.classList.contains('hidden');
-      panel.classList.toggle('hidden', !shouldShow);
-      if (shouldShow && currentMember) {
-        document.getElementById('cellNameInput').value = currentMember.cellGroupId || '';
-        document.getElementById('cellZoneInput').value = currentMember.lifeZone || '';
-        const sel = document.getElementById('cellGroupSelect');
-        try {
-          const res = await fetch(`${API_URL}?action=getCellGroups`);
-          const json = await res.json();
-          sel.innerHTML = '<option value="">（選擇現有小隊，或在下方自訂新隊名）</option>';
-          if (json.status === 'ok' && Array.isArray(json.data)) json.data.forEach(g => sel.add(new Option(`${g.name}（目前 ${g.count} 人）`, g.name)));
-        } catch (e) {}
-      }
-    }
-    function onSelectExistingCell() { const val = document.getElementById('cellGroupSelect').value; if (val) document.getElementById('cellNameInput').value = val; }
-    function toggleMentorEdit(forceShow) {
-      const panel = document.getElementById('mentorEditPanel');
-      const shouldShow = typeof forceShow === 'boolean' ? forceShow : panel.classList.contains('hidden');
-      panel.classList.toggle('hidden', !shouldShow);
-      if (shouldShow && currentMember) {
-        document.getElementById('mentorDistrictInput').value = currentMember.mentorDistrict || currentMember.area || '';
-        document.getElementById('mentorNoteInput').value = currentMember.mentorNote || DEFAULT_MENTOR_MSG;
-      }
-    }
-    function appendGroup(grpName) { const input = document.getElementById('mGroupsInput'); const items = input.value.split(/[、,，\s]+/).map(s => s.trim()).filter(Boolean); if (!items.includes(grpName)) items.push(grpName); input.value = items.join('、'); }
-    function appendMinor(minorName) { const input = document.getElementById('mMinorInput'); const items = input.value.split(/[、,，\s]+/).map(s => s.trim()).filter(Boolean); if (!items.includes(minorName)) items.push(minorName); input.value = items.join('、'); }
-
-    async function handleSearch() {
-      const name = document.getElementById('searchName').value.trim();
-      const msg = document.getElementById('searchMsg');
-      if (!name) { msg.innerHTML = '<div class="status-msg status-err">請先輸入修士本名</div>'; return; }
-      msg.innerHTML = '<div style="font-size:0.86rem;color:var(--muted);margin-top:8px;">查驗仙籍中...</div>';
-      try {
-        const res = await fetch(`${API_URL}?action=searchMember&name=${encodeURIComponent(name)}`);
         const json = await res.json();
-        if (json.found && json.data.length > 0) {
-          const m = json.data[0];
-          currentMember = m; isNewMember = false;
-          document.getElementById('mId').textContent = m.id;
-          document.getElementById('mName').textContent = m.name;
-          document.getElementById('mDisplayNick').textContent = m.nickname || m.name;
-          document.getElementById('mNicknameInput').value = m.nickname || '';
-          document.getElementById('mArea').textContent = m.area || '未填區別';
-          document.getElementById('mFootprint').textContent = m.fullFootprint || m.footprint2026 || '尚無紀錄';
-          document.getElementById('mHours').textContent = m.hours2027 || 0;
-          document.getElementById('mPhone').value = m.phoneLast3 || '';
-          document.getElementById('mDuty').textContent = m.duty || '一般道親';
-          document.getElementById('mClassDisp').textContent = m.currentClass || '未填班程';
-          document.getElementById('mMinor').textContent = m.minorClass || '尚無進階進修';
-          document.getElementById('mMinorInput').value = m.minorClass || '';
-          document.getElementById('mGroups').textContent = m.tenGroups || '尚未參與十組實務';
-          document.getElementById('mGroupsInput').value = m.tenGroups || '';
-          document.getElementById('mRoleSelect').value = m.roleLabel || '乾｜乾道修士';
-          document.getElementById('mBgSelect').value = m.bgTheme || '';
-          previewAvatar();
-          applyRoleLabels(m.duty, m.currentClass);
-          document.getElementById('mTarget').textContent = (m.nextTarget || '').trim() || calculateNextTarget(m.currentClass, m.minorClass, m.duty);
-          renderCellCard((m.lifeZone || '').trim(), (m.cellGroupId || '').trim(), Array.isArray(m.cellMembers) ? m.cellMembers : []);
-          document.getElementById('mMentorText').textContent = m.mentorNote || DEFAULT_MENTOR_MSG;
-          document.getElementById('mMentorMeta').textContent = (m.mentorDistrict || m.mentorUpdated) ? `— ${[m.mentorDistrict, m.mentorUpdated].filter(Boolean).join(' ｜ ')}` : '';
-          document.getElementById('memberBox').classList.remove('hidden');
-          document.getElementById('newMemberBox').classList.add('hidden');
-          msg.innerHTML = '<div class="status-msg status-ok">✨ 已尋得修士檔案！可點右上角裝扮頭像與更新資料。</div>';
-        } else {
-          currentMember = { name }; isNewMember = true;
-          document.getElementById('memberBox').classList.add('hidden');
-          document.getElementById('newMemberBox').classList.remove('hidden');
-          msg.innerHTML = '';
+        if (json.status !== 'ok' || !json.squads || json.squads.length === 0) {
+          container.innerHTML = '<div class="empty-hint">尚無小隊排行資料。</div>';
+          return;
         }
-        document.getElementById('updateOnlyBtnWrap').classList.remove('hidden');
-        document.getElementById('actionSection').classList.remove('hidden');
-      } catch (e) {
-        msg.innerHTML = '<div class="status-msg status-err">連線失敗，請確認網路或稍後再試。</div>';
+
+        const top4 = json.squads.slice(0, 4);
+        container.innerHTML = top4.map(s => {
+          const medal = s.rank === 1 ? '🥇' : s.rank === 2 ? '🥈' : s.rank === 3 ? '🥉' : `${s.rank}.`;
+          return `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1.5px dashed rgba(90,58,34,0.2);font-size:0.9rem;">
+              <span><b>${medal} ${s.squadName}</b> <small style="color:var(--text-muted);">(${s.memberCount}人)</small></span>
+              <span style="font-weight:800;color:#B45309;">🪙 ${s.totalCoins}</span>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        container.innerHTML = '<div class="empty-hint">小隊排行載入失敗。</div>';
       }
     }
-
-    async function saveSelfUpdate() {
-      if (!currentMember || isNewMember) return;
-      const btn = document.getElementById('btnSaveSelf');
-      const msg = document.getElementById('selfSaveMsg');
-      btn.disabled = true; btn.textContent = '儲存中...';
-      const payload = {
-        action: 'registerOrUpdate',
-        id: currentMember.id,
-        name: currentMember.name,
-        nickname: document.getElementById('mNicknameInput').value.trim(),
-        roleLabel: document.getElementById('mRoleSelect').value,
-        bgTheme: document.getElementById('mBgSelect').value,
-        equippedWeapon: selectedWeapon.name,
-        duty: document.getElementById('mDutySelect').value,
-        currentClass: document.getElementById('mClass').value,
-        minorClass: document.getElementById('mMinorInput').value.trim(),
-        tenGroups: document.getElementById('mGroupsInput').value.trim(),
-        lifeZone: document.getElementById('mLifeZoneInput').value.trim(),
-        phoneLast3: document.getElementById('mPhone').value.trim(),
-        selfUpdated: true
-      };
-      try {
-        await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
-        document.getElementById('mDisplayNick').textContent = payload.nickname || currentMember.name;
-        document.getElementById('mDuty').textContent = payload.duty;
-        document.getElementById('mClassDisp').textContent = payload.currentClass;
-        document.getElementById('mMinor').textContent = payload.minorClass || '尚無進階進修';
-        document.getElementById('mGroups').textContent = payload.tenGroups || '尚未參與十組實務';
-        msg.innerHTML = '<div class="status-msg status-ok">✅ 已儲存仙籍裝扮與修辦資料！</div>';
-      } catch (e) {
-        msg.innerHTML = '<div class="status-msg status-err">更新失敗，請稍後再試。</div>';
-      } finally {
-        btn.disabled = false; btn.textContent = '儲存我的更新';
-      }
-    }
-
-    async function saveNextTarget() {
-      if (!currentMember || isNewMember) return;
-      const nextTarget = document.getElementById('targetInput').value.trim();
-      await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'updateNextTarget', id: currentMember.id, nextTarget }) });
-      document.getElementById('mTarget').textContent = nextTarget || calculateNextTarget(currentMember.currentClass, currentMember.minorClass, currentMember.duty);
-      document.getElementById('targetSaveMsg').innerHTML = '<div class="status-msg status-ok">✅ 已儲存！</div>';
-    }
-
-    async function saveCellTeam(mode) {
-      if (!currentMember || isNewMember) return;
-      const groupName = document.getElementById('cellNameInput').value.trim();
-      const lifeZone = document.getElementById('cellZoneInput').value.trim();
-      const inviteNames = (document.getElementById('cellInviteInput').value.trim() || '').split(/[、,，\s]+/).filter(Boolean);
-      const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'updateCellTeam', mode, id: currentMember.id, groupName, lifeZone, inviteNames }) });
-      const json = await res.json();
-      renderCellCard(lifeZone, json.groupName || '', json.members || []);
-      loadHeavenCoinBoard();
-      document.getElementById('cellSaveMsg').innerHTML = `<div class="status-msg status-ok">${mode === 'leave' ? '已退出小隊' : `✅ 已更新小隊：${json.groupName}`}</div>`;
-    }
-
-    async function saveMentorNote() {
-      if (!currentMember || isNewMember) return;
-      const mentorNote = document.getElementById('mentorNoteInput').value.trim();
-      const mentorDistrict = document.getElementById('mentorDistrictInput').value.trim();
-      await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'updateMentorNote', id: currentMember.id, name: currentMember.name, mentorNote, mentorDistrict }) });
-      document.getElementById('mMentorText').textContent = mentorNote || DEFAULT_MENTOR_MSG;
-      document.getElementById('mentorSaveMsg').innerHTML = '<div class="status-msg status-ok">✅ 鼓勵話語已儲存！</div>';
-    }
-
-    async function handleSubmit() {
-      const btn = document.getElementById('btnSubmit');
-      const msg = document.getElementById('submitMsg');
-      btn.disabled = true; btn.textContent = '立狀送出中...';
-      try {
-        const regPayload = isNewMember ? {
-          action: 'registerOrUpdate', name: currentMember.name, area: document.getElementById('newArea').value,
-          roleLabel: document.getElementById('newRole').value, duty: document.getElementById('newDuty').value,
-          currentClass: document.getElementById('newClass').value, phoneLast3: document.getElementById('newPhone').value.trim(), selfUpdated: true
-        } : {
-          action: 'registerOrUpdate', id: currentMember.id, name: currentMember.name,
-          duty: document.getElementById('mDutySelect').value, currentClass: document.getElementById('mClass').value,
-          minorClass: document.getElementById('mMinorInput').value.trim(), tenGroups: document.getElementById('mGroupsInput').value.trim(),
-          lifeZone: document.getElementById('mLifeZoneInput').value.trim(), phoneLast3: document.getElementById('mPhone').value.trim(), selfUpdated: true
-        };
-        const regRes = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(regPayload) });
-        const regJson = await regRes.json();
-        const finalId = regJson.id || (currentMember && currentMember.id);
-        const groups = [...document.querySelectorAll('input[name="perfGroup"]:checked')].map(el => el.value);
-        if (groups.length > 0) {
-          await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({
-            action: 'submitActivity', id: finalId, name: currentMember.name, area: isNewMember ? document.getElementById('newArea').value : currentMember.area,
-            currentClass: isNewMember ? document.getElementById('newClass').value : document.getElementById('mClass').value,
-            activityName: '2027新春團拜表演', groups, doCheckin: false, note: document.getElementById('actNote').value.trim()
-          })});
-        }
-        msg.innerHTML = `<div class="status-msg status-ok">✅ 任務接取完成！修士編號：${finalId}</div>`;
-      } catch (e) {
-        msg.innerHTML = '<div class="status-msg status-err">送出失敗，請稍後重試。</div>';
-      } finally {
-        btn.disabled = false; btn.textContent = '立下任務狀 / 更新修士檔案';
-      }
-    }
-
-    loadActivities();
-    loadHeavenCoinBoard();
   </script>
 </body>
 </html>
