@@ -298,17 +298,17 @@
         </section>
       </div>
 
-      <!-- 冒險小隊／自主組隊區（對接 Code.gs updateCellTeam / getCellGroups） -->
+      <!-- 冒險小隊／自主組隊區（完整對接 Code.gs updateCellTeam / getCellGroups） -->
       <section class="pixel-card">
         <div class="card-title">🛡️ 我的冒險小隊（自主組隊）</div>
-        <div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">
+        <div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:6px;">
           目前所屬小隊：<b id="currentSquadDisplay" style="color:var(--border-dark);">尚未加入</b>
         </div>
         <div id="currentSquadMembers" style="font-size:0.82rem;color:var(--text-main);margin-bottom:12px;"></div>
 
         <div class="grid-2" style="gap: 8px;">
           <div class="form-group">
-            <label class="form-label">小隊名稱（可新建或選擇下方現有小隊）</label>
+            <label class="form-label">小隊名稱（可新建或選擇現有小隊）</label>
             <input type="text" id="inputSquadName" class="pixel-input" placeholder="例如：向日葵小隊" list="existingSquadList" />
             <datalist id="existingSquadList"></datalist>
           </div>
@@ -489,7 +489,9 @@
       selectedWeapon = m.equippedWeapon || '';
 
       document.getElementById('previewHours').textContent = m.hours2027 || 0;
-      document.getElementById('inputSquadName').value = m.squadName || m.squad || m.adventureSquad || '';
+      renderSquadInfo(m.cellGroupId || '', m.cellMembers || []);
+      loadExistingSquads();
+
       document.getElementById('inputPhoneLast3').value = m.phoneLast3 || '';
       document.getElementById('inputCurrentClass').value = m.currentClass || '';
       document.getElementById('inputDuty').value = m.duty || '';
@@ -503,6 +505,34 @@
       const ownedList = rawOwned.length > 0 ? rawOwned : DEFAULT_ITEMS;
       renderEquipGrid(ownedList);
       updateLivePreview();
+    }
+
+    // 渲染目前小隊與隊友名單
+    function renderSquadInfo(groupName, members) {
+      document.getElementById('inputSquadName').value = groupName || '';
+      document.getElementById('currentSquadDisplay').textContent = groupName || '尚未加入';
+      const membersEl = document.getElementById('currentSquadMembers');
+      if (groupName && members && members.length > 0) {
+        membersEl.innerHTML = `隊友名單（${members.length} 人）：<b>${members.join('、')}</b>`;
+      } else {
+        membersEl.innerHTML = '';
+      }
+    }
+
+    // 取得已成立的小隊清單，讓輸入框可以自動下拉選取
+    async function loadExistingSquads() {
+      try {
+        const res = await fetch(`${API_URL}?action=getCellGroups`);
+        const json = await res.json();
+        if (json.status === 'ok' && Array.isArray(json.data)) {
+          const dl = document.getElementById('existingSquadList');
+          dl.innerHTML = json.data
+            .map(g => `<option value="${g.name}">${g.name}（${g.count}人）</option>`)
+            .join('');
+        }
+      } catch (e) {
+        // 靜默失敗不影響手動輸入
+      }
     }
 
     // 渲染裝備庫卡片
@@ -594,20 +624,33 @@
       }
     }
 
-    // 新增：儲存冒險小隊名稱
-    async function saveSquadSettings() {
+    // 儲存／加入小隊、邀請隊友、或退出小隊（對接 Code.gs updateCellTeam）
+    async function saveSquadSettings(mode) {
       if (!currentMember) return;
       const msgEl = document.getElementById('squadSaveMsg');
-      const squadName = document.getElementById('inputSquadName').value.trim();
-      msgEl.textContent = '儲存小隊名稱中...';
+      const groupName = document.getElementById('inputSquadName').value.trim();
+      const lifeZone = document.getElementById('inputLifeZone').value.trim();
+      const inviteRaw = document.getElementById('inputInviteNames').value.trim();
+      const inviteNames = inviteRaw
+        ? inviteRaw.split(/[,，、\s]+/).map(s => s.trim()).filter(Boolean)
+        : [];
+
+      if (mode === 'save' && !groupName) {
+        msgEl.style.color = '#B91C1C';
+        msgEl.textContent = '請先輸入或選擇「小隊名稱」喔！';
+        return;
+      }
+
+      msgEl.style.color = '#5A3A22';
+      msgEl.textContent = mode === 'leave' ? '正在退出小隊...' : '正在更新小隊資料...';
 
       const payload = {
-        action: 'registerOrUpdate',
+        action: 'updateCellTeam',
         id: currentMember.id,
-        squadName: squadName,
-        squad: squadName,
-        adventureSquad: squadName,
-        selfUpdated: true
+        mode: mode,
+        groupName: groupName,
+        lifeZone: lifeZone,
+        inviteNames: mode === 'save' ? inviteNames : []
       };
 
       try {
@@ -616,14 +659,31 @@
           body: JSON.stringify(payload)
         });
         const json = await res.json();
+
         if (json.status === 'ok') {
-          msgEl.textContent = squadName
-            ? `✅ 已成功加入／更新為「${squadName}」！`
-            : '✅ 已清空小隊名稱。';
+          currentMember.cellGroupId = json.groupName || '';
+          currentMember.cellMembers = json.members || [];
+          renderSquadInfo(currentMember.cellGroupId, currentMember.cellMembers);
+          document.getElementById('inputInviteNames').value = '';
+          loadExistingSquads();
+
+          if (mode === 'leave') {
+            msgEl.style.color = '#15803D';
+            msgEl.textContent = '✅ 已退出小隊。';
+          } else {
+            const notes = [`✅ 已更新小隊為「${json.groupName}」`];
+            if (json.invitedOk && json.invitedOk.length) notes.push(`已拉入：${json.invitedOk.join('、')}`);
+            if (json.invitedNotFound && json.invitedNotFound.length) notes.push(`找不到：${json.invitedNotFound.join('、')}`);
+            if (json.invitedBusy && json.invitedBusy.length) notes.push(`已在別隊：${json.invitedBusy.join('、')}`);
+            msgEl.style.color = '#15803D';
+            msgEl.textContent = notes.join(' ｜ ');
+          }
         } else {
+          msgEl.style.color = '#B91C1C';
           msgEl.textContent = '儲存失敗：' + (json.message || '請稍後再試');
         }
       } catch (err) {
+        msgEl.style.color = '#B91C1C';
         msgEl.textContent = '網路異常，請稍後再試。';
       }
     }
