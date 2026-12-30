@@ -599,7 +599,8 @@
       frameBox.className = 'avatar-frame-box ' + (FRAME_CLASS[frameKey] || 'frame-none');
 
       const role = ROLE_META[roleKey] || ROLE_META['乾'];
-      document.getElementById('previewAvatarEmoji').textContent = role.emoji;
+      document.getElementById('previewAvatarEmoji').innerHTML =
+        `<img src="${role.img}" alt="${role.label}" class="avatar-img" onerror="this.parentElement.textContent='${role.emoji}'" />`;
       document.getElementById('previewRoleText').textContent = role.label;
 
       const baseName = currentMember ? currentMember.name : '修士';
