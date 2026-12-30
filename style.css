@@ -1,0 +1,327 @@
+/* ===== 2027 青年修辦道程圖 - 暖米格紋像素風共用樣式 ===== */
+:root {
+  --bg-cream: #FBF6E9;
+  --grid-line: rgba(214, 199, 169, 0.45);
+  --border-brown: #5A3A22;
+  --border-dark: #3D2514;
+  --card-bg: #FFFDF7;
+  --card-sub-bg: #F6EFE0;
+  --gold-main: #E6A93B;
+  --gold-light: #FCE4A6;
+  --gold-dark: #B47412;
+  --green-btn: #3B7A57;
+  --green-btn-dark: #255238;
+  --text-main: #3B2616;
+  --text-muted: #7C624C;
+  --accent-red: #D9534F;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  background-color: var(--bg-cream);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--text-main);
+  line-height: 1.5;
+  padding-bottom: 84px; /* 預留底部導覽列空間 */
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px 14px 24px;
+}
+
+/* 頂部標題區 */
+.site-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.main-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--border-dark);
+  text-shadow: 2px 2px 0 #FCE4A6;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.subtitle-ribbon {
+  display: inline-block;
+  background: var(--gold-light);
+  border: 2.5px solid var(--border-brown);
+  border-radius: 6px;
+  padding: 4px 16px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--border-dark);
+  box-shadow: 0 3px 0 var(--border-brown);
+}
+
+/* 像素風通用卡片 */
+.pixel-card {
+  background: var(--card-bg);
+  border: 3px solid var(--border-brown);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 0 var(--border-brown);
+  position: relative;
+}
+
+.card-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--border-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed rgba(90, 58, 34, 0.25);
+}
+
+/* 像素按鈕 */
+.btn-pixel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 2.5px solid var(--border-dark);
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.btn-pixel:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--border-dark) !important;
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, #F8D47C 0%, #E6A93B 100%);
+  color: var(--border-dark);
+  box-shadow: 0 3px 0 var(--border-dark);
+}
+
+.btn-green {
+  background: linear-gradient(180deg, #4F9A6F 0%, var(--green-btn) 100%);
+  color: #FFFFFF;
+  box-shadow: 0 3px 0 var(--green-btn-dark);
+}
+
+.btn-cream {
+  background: var(--card-sub-bg);
+  color: var(--border-dark);
+  box-shadow: 0 3px 0 var(--border-brown);
+}
+
+/* 標籤膠囊 */
+.badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  border: 1.5px solid var(--border-brown);
+  background: var(--gold-light);
+  color: var(--border-dark);
+}
+
+.badge-green {
+  background: #DCFCE7;
+  color: #166534;
+  border-color: #166534;
+}
+
+.badge-orange {
+  background: #FFEDD5;
+  color: #9A3412;
+  border-color: #9A3412;
+}
+
+/* 兩欄響應式網格 */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .grid-2, .grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .main-title {
+    font-size: 1.22rem;
+  }
+}
+
+/* 渡眾進度條（圖 2 風格） */
+.progress-wrap {
+  margin: 12px 0 8px;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 20px;
+  background: #EDE1C8;
+  border: 2.5px solid var(--border-brown);
+  border-radius: 99px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #F5B841 0%, #E07A2E 100%);
+  border-right: 2px solid var(--border-dark);
+  transition: width 0.6s ease;
+}
+
+.progress-milestones {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+.progress-milestones span.reached {
+  color: #B45309;
+}
+
+/* 統計小方塊 */
+.stat-box {
+  background: var(--card-sub-bg);
+  border: 2px solid var(--border-brown);
+  border-radius: 10px;
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--border-dark);
+  margin: 4px 0 2px;
+}
+
+.stat-sub {
+  font-size: 0.72rem;
+  color: #B45309;
+  font-weight: 700;
+}
+
+/* 任務卡片 */
+.quest-item {
+  background: var(--card-sub-bg);
+  border: 2px solid var(--border-brown);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.quest-item:last-child {
+  margin-bottom: 0;
+}
+
+.quest-info h4 {
+  font-size: 0.96rem;
+  color: var(--border-dark);
+  margin: 4px 0;
+}
+
+.quest-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 520px) {
+  .quest-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .quest-action {
+    width: 100%;
+  }
+  .quest-action .btn-pixel {
+    width: 100%;
+  }
+}
+
+/* 底部固定導覽列（4 頁共用） */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FFF9EC;
+  border-top: 3px solid var(--border-brown);
+  display: flex;
+  justify-content: space-around;
+  padding: 6px 4px env(safe-area-inset-bottom, 6px);
+  z-index: 999;
+  box-shadow: 0 -2px 8px rgba(61, 37, 20, 0.12);
+}
+
+.nav-item {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 2px;
+  border-radius: 8px;
+}
+
+.nav-item .nav-icon {
+  display: block;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+
+.nav-item.active {
+  background: var(--gold-light);
+  color: var(--border-dark);
+  border: 2px solid var(--border-brown);
+}
+
+/* 小提示文字 */
+.empty-hint {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  padding: 18px 8px;
+}
