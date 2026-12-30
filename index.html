@@ -78,13 +78,26 @@
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
+
+    /* 大型活動與日常小任務牆：電腦版左右並排，手機版上下堆疊 */
+    .tasks-two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (min-width: 768px) {
+      .tasks-two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- 大廳主視覺橫幅 banner.jpeg -->
+    <!-- 大廳主視覺橫幅 banner.jpeg（改為依原圖比例完整顯示，不裁切） -->
     <div style="margin-bottom:14px;border:3px solid var(--border-brown);border-radius:14px;overflow:hidden;box-shadow:0 4px 0 var(--border-brown);background:#FFFDF7;">
-      <img src="banner.jpeg" alt="2027 青年修辦道程圖" style="width:100%;height:auto;display:block;object-fit:cover;max-height:240px;" onerror="this.parentElement.style.display='none';" />
+      <img src="banner.jpeg" alt="2027 青年修辦道程圖" style="width:100%;height:auto;display:block;" onerror="this.parentElement.style.display='none';" />
     </div>
 
     <!-- 頂部標題區 -->
@@ -176,32 +189,35 @@
       </section>
     </div>
 
-    <!-- 分區 1：大活動傳送門（外部連結） -->
-    <section class="pixel-card">
-      <div class="card-title">🌟 大型活動・報名傳送門</div>
-      <div id="majorEventList">
-        <div class="empty-hint">載入大型活動中...</div>
-      </div>
-    </section>
+    <!-- 大型活動 + 日常小任務牆（電腦版左右並排，手機版上下堆疊） -->
+    <div class="tasks-two-col">
+      <!-- 分區 1：大活動傳送門（外部連結） -->
+      <section class="pixel-card">
+        <div class="card-title">🌟 大型活動・報名傳送門</div>
+        <div id="majorEventList">
+          <div class="empty-hint">載入大型活動中...</div>
+        </div>
+      </section>
 
-    <!-- 分區 2：日常小任務牆（團練／打卡／報名＋幹部發布） -->
-    <section class="pixel-card">
-      <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span>📌 日常修辦・小任務牆</span>
-        <button type="button" class="btn-pixel btn-gold" style="font-size:0.78rem;padding:5px 12px;" onclick="openPublishModal()">
-          ＋ 發布任務
-        </button>
-      </div>
-      <div class="filter-row" id="dailyFilterRow">
-        <button type="button" class="filter-chip active" data-filter="all" onclick="filterDailyTasks('all', this)">全部</button>
-        <button type="button" class="filter-chip" data-filter="報名" onclick="filterDailyTasks('報名', this)">團練 / 報名</button>
-        <button type="button" class="filter-chip" data-filter="打卡" onclick="filterDailyTasks('打卡', this)">初一十五 / 打卡</button>
-        <button type="button" class="filter-chip" data-filter="演練" onclick="filterDailyTasks('演練', this)">演練</button>
-      </div>
-      <div id="dailyTaskList">
-        <div class="empty-hint">載入日常小任務中...</div>
-      </div>
-    </section>
+      <!-- 分區 2：日常小任務牆（團練／打卡／報名＋幹部發布） -->
+      <section class="pixel-card">
+        <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span>📌 日常修辦・小任務牆</span>
+          <button type="button" class="btn-pixel btn-gold" style="font-size:0.78rem;padding:5px 12px;" onclick="openPublishModal()">
+            ＋ 發布任務
+          </button>
+        </div>
+        <div class="filter-row" id="dailyFilterRow">
+          <button type="button" class="filter-chip active" data-filter="all" onclick="filterDailyTasks('all', this)">全部</button>
+          <button type="button" class="filter-chip" data-filter="報名" onclick="filterDailyTasks('報名', this)">團練 / 報名</button>
+          <button type="button" class="filter-chip" data-filter="打卡" onclick="filterDailyTasks('打卡', this)">初一十五 / 打卡</button>
+          <button type="button" class="filter-chip" data-filter="演練" onclick="filterDailyTasks('演練', this)">演練</button>
+        </div>
+        <div id="dailyTaskList">
+          <div class="empty-hint">載入日常小任務中...</div>
+        </div>
+      </section>
+    </div>
   </div>
 
   <!-- 幹部專用：發布任務彈窗 -->
