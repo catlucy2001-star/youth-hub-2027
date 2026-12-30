@@ -1013,5 +1013,53 @@
       }
     }
   </script>
+  // 送出渡眾回報（寫入「渡眾回報紀錄」分頁）
+    async function submitMissionReportForm() {
+      if (!currentMember) return;
+      const msgEl = document.getElementById('missionSaveMsg');
+      const stage = document.getElementById('missionStage').value;
+      const friendName = document.getElementById('missionFriendName').value.trim();
+      const eventDate = document.getElementById('missionDate').value || new Date().toISOString().slice(0, 10);
+      const note = document.getElementById('missionNote').value.trim();
+
+      if (!friendName) {
+        msgEl.style.color = '#B91C1C';
+        msgEl.textContent = '請填寫「新朋友 / 眾生姓名」喔！';
+        return;
+      }
+
+      msgEl.style.color = '#5A3A22';
+      msgEl.textContent = '回報登記中...';
+
+      const payload = {
+        action: 'submitMissionReport',
+        reporterName: currentMember.name,
+        squad: currentMember.cellGroupId || '未分隊',
+        stage: stage,
+        friendName: friendName,
+        eventDate: eventDate,
+        note: note
+      };
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json.status === 'ok') {
+          msgEl.style.color = '#15803D';
+          msgEl.textContent = '✅ 渡眾回報已登記！已同步累計至首頁進度條。';
+          document.getElementById('missionFriendName').value = '';
+          document.getElementById('missionNote').value = '';
+        } else {
+          msgEl.style.color = '#B91C1C';
+          msgEl.textContent = '送出失敗：' + (json.message || '請稍後再試');
+        }
+      } catch (err) {
+        msgEl.style.color = '#B91C1C';
+        msgEl.textContent = '網路異常，請稍後再試。';
+      }
+    }
 </body>
 </html>
