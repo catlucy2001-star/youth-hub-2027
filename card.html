@@ -298,19 +298,32 @@
         </section>
       </div>
 
-      <!-- 新增：冒險小隊／自主組隊區 -->
+      <!-- 冒險小隊／自主組隊區（對接 Code.gs updateCellTeam / getCellGroups） -->
       <section class="pixel-card">
         <div class="card-title">🛡️ 我的冒險小隊（自主組隊）</div>
         <div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">
-          與夥伴自由組成 5 人冒險小隊，輸入相同的「小隊名稱」即可自動歸為同一隊，一起累積天幣登上首頁排行榜！
+          目前所屬小隊：<b id="currentSquadDisplay" style="color:var(--border-dark);">尚未加入</b>
         </div>
-        <div class="search-bar" style="align-items:flex-end;">
-          <div style="flex:1;min-width:180px;">
-            <label class="form-label">小隊名稱（可自行命名或加入夥伴隊名）</label>
-            <input type="text" id="inputSquadName" class="pixel-input" placeholder="例如：向日葵小隊" />
+        <div id="currentSquadMembers" style="font-size:0.82rem;color:var(--text-main);margin-bottom:12px;"></div>
+
+        <div class="grid-2" style="gap: 8px;">
+          <div class="form-group">
+            <label class="form-label">小隊名稱（可新建或選擇下方現有小隊）</label>
+            <input type="text" id="inputSquadName" class="pixel-input" placeholder="例如：向日葵小隊" list="existingSquadList" />
+            <datalist id="existingSquadList"></datalist>
           </div>
-          <button class="btn-pixel btn-gold" onclick="saveSquadSettings()">
-            🛡️ 儲存小隊名稱
+          <div class="form-group">
+            <label class="form-label">邀請隊友姓名（選填，用逗號分隔）</label>
+            <input type="text" id="inputInviteNames" class="pixel-input" placeholder="例：陳小美, 李大華" />
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+          <button class="btn-pixel btn-gold" style="flex:1;" onclick="saveSquadSettings('save')">
+            🛡️ 儲存／加入小隊
+          </button>
+          <button class="btn-pixel btn-cream" onclick="saveSquadSettings('leave')">
+            退出小隊
           </button>
         </div>
         <div id="squadSaveMsg" style="font-size:0.8rem;margin-top:8px;color:var(--green-btn);font-weight:700;"></div>
