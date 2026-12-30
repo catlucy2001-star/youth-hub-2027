@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>祝福留言牆 & 許願箱｜青年《修辦道程圖》</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .form-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--border-dark);
+      margin-bottom: 4px;
+    }
+    .form-group {
+      margin-bottom: 10px;
+    }
+    .pixel-input, .pixel-select, .pixel-textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 2.5px solid var(--border-brown);
+      border-radius: 10px;
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    .blessing-card {
+      background: #FFFBEB;
+      border: 2px solid #D97706;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 0 rgba(217, 119, 6, 0.25);
+    }
+    .blessing-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #92400E;
+      margin-bottom: 4px;
+    }
+    .blessing-text {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <h1 class="main-title">📜 善意祝福留言牆</h1>
+      <div class="subtitle-ribbon">✨ 彼此打氣・暖心祈願・系統許願箱 ✨</div>
+    </header>
+
+    <!-- 1. 張貼公開祝福 -->
+    <section class="pixel-card">
+      <div class="card-title">🪵 寫下祝福木牌（公開顯示）</div>
+      <div class="grid-2" style="gap: 8px;">
+        <div class="form-group">
+          <label class="form-label">顯示名稱（暱稱或本名）</label>
+          <input type="text" id="blessingName" class="pixel-input" placeholder="例如：熱心修士" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">祝福對象（選填）</label>
+          <input type="text" id="blessingTarget" class="pixel-input" placeholder="預設：全體青年" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">祝福短語</label>
+        <textarea id="blessingText" class="pixel-textarea" rows="2" placeholder="寫一句鼓勵夥伴或祝福冬令營／班程的話吧！"></textarea>
+      </div>
+      <button id="btnSendBlessing" class="btn-pixel btn-gold" style="width: 100%;" onclick="sendBlessing()">
+        ✨ 送出祝福木牌
+      </button>
+    </section>
+
+    <!-- 2. 最新祝福留言牆 -->
+    <section class="pixel-card">
+      <div class="card-title">💬 最新祝福牆（最新 20 則）</div>
+      <div id="blessingWallList">
+        <div class="empty-hint">載入暖心祝福中...</div>
+      </div>
+    </section>
+
+    <!-- 3. 私密問題回報 / 許願箱 -->
+    <section class="pixel-card">
+      <div class="card-title">📮 問題回報／許願箱（私密傳送）</div>
+      <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px;">
+        發現系統小問題、或有想許願的新功能？這裡的內容<b>不會公開</b>，會直接傳給管理員處理。
+      </p>
+      <div class="grid-2" style="gap: 8px;">
+        <div class="form-group">
+          <label class="form-label">您的姓名（選填）</label>
+          <input type="text" id="bugName" class="pixel-input" placeholder="留空則為匿名" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">回報類型</label>
+          <select id="bugType" class="pixel-select">
+            <option value="功能故障">🛠️ 功能故障</option>
+            <option value="資料有誤">📝 資料有誤</option>
+            <option value="功能許願">🌟 功能許願</option>
+            <option value="其他建議">💬 其他建議</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">內容描述</label>
+        <textarea id="bugContent" class="pixel-textarea" rows="3" placeholder="請描述遇到的狀況或想許願的功能..."></textarea>
+      </div>
+      <button id="btnSendBug" class="btn-pixel btn-green" style="width: 100%;" onclick="sendBugReport()">
+        📨 送出私密回報
+      </button>
+      <div id="bugMsg" style="font-size:0.8rem;text-align:center;margin-top:6px;color:var(--green-btn);font-weight:700;"></div>
+    </section>
+  </div>
+
+  <!-- 底部固定 4 頁導覽列 -->
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item">
+      <span class="nav-icon">🏠</span>
+      首頁
+    </a>
+    <a href="card.html" class="nav-item">
+      <span class="nav-icon">🎴</span>
+      仙籍卡
+    </a>
+    <a href="ranking.html" class="nav-item">
+      <span class="nav-icon">🏆</span>
+      排行榜
+    </a>
+    <a href="wall.html" class="nav-item active">
+      <span class="nav-icon">📜</span>
+      留言牆
+    </a>
+  </nav>
+
+  <script>
+    // 請將下方網址換成您實際部署的 Google Apps Script Web App 網址
+    const API_URL = 'YOUR_APPS_SCRIPT_WEB_APP_URL';
+
+    document.addEventListener('DOMContentLoaded', loadBlessings);
+
+    // 1. 載入祝福留言牆
+    async function loadBlessings() {
+      const wall = document.getElementById('blessingWallList');
+      if (!API_URL || API_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL') {
+        wall.innerHTML = '<div class="empty-hint">請先填入您的 API_URL 以載入留言牆。</div>';
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_URL}?action=getBlessings`);
+        const json = await res.json();
+        if (json.status === 'ok') {
+          renderBlessings(json.data || []);
+        } else {
+          wall.innerHTML = '<div class="empty-hint">留言牆載入失敗。</div>';
+        }
+      } catch (err) {
+        wall.innerHTML = '<div class="empty-hint">網路異常，請稍後再試。</div>';
+      }
+    }
+
+    function renderBlessings(list) {
+      const wall = document.getElementById('blessingWallList');
+      if (!list.length) {
+        wall.innerHTML = '<div class="empty-hint">目前還沒有留言，快來寫下第一則暖心祝福吧！✨</div>';
+        return;
+      }
+
+      wall.innerHTML = list.map(item => `
+        <div class="blessing-card">
+          <div class="blessing-head">
+            <span><b>${item.displayName}</b> ➔ <b>${item.target || '全體青年'}</b></span>
+            <span style="font-size:0.72rem;color:#B45309;">${item.time || ''}</span>
+          </div>
+          <div class="blessing-text">${item.text}</div>
+        </div>
+      `).join('');
+    }
+
+    // 2. 送出公開祝福
+    async function sendBlessing() {
+      const nameInput = document.getElementById('blessingName');
+      const targetInput = document.getElementById('blessingTarget');
+      const textInput = document.getElementById('blessingText');
+      const btn = document.getElementById('btnSendBlessing');
+
+      const text = textInput.value.trim();
+      if (!text) {
+        alert('請先輸入祝福短語再送出喔！');
+        return;
+      }
+      if (!API_URL || API_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL') {
+        alert('請先填入您的 API_URL。');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '張貼中...';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'submitBlessing',
+            displayName: nameInput.value.trim() || '熱心修士',
+            target: targetInput.value.trim() || '全體青年',
+            text: text
+          })
+        });
+        const json = await res.json();
+        if (json.status === 'ok') {
+          textInput.value = '';
+          targetInput.value = '';
+          await loadBlessings();
+        } else {
+          alert('送出失敗：' + (json.message || '請稍後再試'));
+        }
+      } catch (err) {
+        alert('網路連線異常，請稍後再試。');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ 送出祝福木牌';
+      }
+    }
+
+    // 3. 送出私密回報／許願
+    async function sendBugReport() {
+      const nameInput = document.getElementById('bugName');
+      const typeInput = document.getElementById('bugType');
+      const contentInput = document.getElementById('bugContent');
+      const btn = document.getElementById('btnSendBug');
+      const msgEl = document.getElementById('bugMsg');
+
+      const content = contentInput.value.trim();
+      if (!content) {
+        alert('請先填寫內容描述再送出喔！');
+        return;
+      }
+      if (!API_URL || API_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL') {
+        alert('請先填入您的 API_URL。');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '傳送中...';
+      msgEl.textContent = '';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'submitBugReport',
+            name: nameInput.value.trim() || '匿名',
+            type: typeInput.value,
+            content: content
+          })
+        });
+        const json = await res.json();
+        if (json.status === 'ok') {
+          contentInput.value = '';
+          msgEl.textContent = '✅ 已收到您的回報／許願，感謝回饋！';
+        } else {
+          msgEl.textContent = '傳送失敗：' + (json.message || '請稍後再試');
+        }
+      } catch (err) {
+        msgEl.textContent = '網路異常，請稍後再試。';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '📨 送出私密回報';
+      }
+    }
+  </script>
+</body>
+</html>
