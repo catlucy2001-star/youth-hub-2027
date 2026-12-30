@@ -519,12 +519,33 @@
             <input type="text" id="inputCurrentClass" class="pixel-input" placeholder="例如：新民班、至善班" />
           </div>
           <div class="form-group">
-            <label class="form-label">天職</label>
-            <input type="text" id="inputDuty" class="pixel-input" placeholder="例如：講師、壇主、辦事人員" />
+            <label class="form-label">天職（可點選或自行輸入）</label>
+            <input type="text" id="inputDuty" class="pixel-input" list="dutyOptions" placeholder="點選或輸入，如：講師、副壇主" />
+            <datalist id="dutyOptions">
+              <option value="辦事人員"></option>
+              <option value="副壇主"></option>
+              <option value="壇主"></option>
+              <option value="講師"></option>
+              <option value="點傳師"></option>
+              <option value="清口道親"></option>
+              <option value="一般道親"></option>
+            </datalist>
           </div>
           <div class="form-group">
-            <label class="form-label">十組</label>
-            <input type="text" id="inputTenGroups" class="pixel-input" placeholder="例如：文書組、炊事組" />
+            <label class="form-label">十組（可點選或用頓號分隔多組）</label>
+            <input type="text" id="inputTenGroups" class="pixel-input" list="tenGroupOptions" placeholder="如：文書組、炊事組" />
+            <datalist id="tenGroupOptions">
+              <option value="文宣組"></option>
+              <option value="總務組"></option>
+              <option value="服務組"></option>
+              <option value="活動組"></option>
+              <option value="班務組"></option>
+              <option value="大事紀組"></option>
+              <option value="道務組"></option>
+              <option value="人資組"></option>
+              <option value="社服組"></option>
+              <option value="讀經班-社教組"></option>
+            </datalist>
           </div>
           <div class="form-group">
             <label class="form-label">進階副修班程</label>
