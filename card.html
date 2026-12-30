@@ -505,6 +505,41 @@
         </div>
         <div id="squadSaveMsg" style="font-size:0.8rem;margin-top:8px;color:var(--green-btn);font-weight:700;"></div>
       </section>
+      <!-- 2.5 渡眾回報登記區（連動 Code.gs submitMissionReport & 首頁 0/100 眾進度條） -->
+      <section class="pixel-card">
+        <div class="card-title">🌱 渡眾回報登記（連動首頁進度條）</div>
+        <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:10px;">
+          紀錄每一次的引路、邀約與陪跑！送出後將自動計入首頁「百眾共好」進度。
+        </div>
+        <div class="grid-2" style="gap: 8px;">
+          <div class="form-group">
+            <label class="form-label">階段類型</label>
+            <select id="missionStage" class="pixel-select">
+              <option value="撒種同行（活動）">🌱 撒種同行（活動邀約）</option>
+              <option value="引路圓滿（求道）">🪔 引路圓滿（求道）</option>
+              <option value="護持陪跑（班程）">🤝 護持陪跑（班程）</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">新朋友 / 眾生姓名</label>
+            <input type="text" id="missionFriendName" class="pixel-input" placeholder="例如：陳小美（可填化名）" />
+          </div>
+        </div>
+        <div class="grid-2" style="gap: 8px;">
+          <div class="form-group">
+            <label class="form-label">日期</label>
+            <input type="date" id="missionDate" class="pixel-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">備註 / 感言（選填）</label>
+            <input type="text" id="missionNote" class="pixel-input" placeholder="例如：參加 1/23 冬令營" />
+          </div>
+        </div>
+        <button class="btn-pixel btn-gold" style="width: 100%;" onclick="submitMissionReportForm()">
+          ✨ 送出渡眾回報
+        </button>
+        <div id="missionSaveMsg" style="font-size:0.8rem;text-align:center;margin-top:6px;color:var(--green-btn);font-weight:700;"></div>
+      </section>
 
       <!-- 3. 個人基本與修辦資料自主更新區 -->
       <section class="pixel-card">
