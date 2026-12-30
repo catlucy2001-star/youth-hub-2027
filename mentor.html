@@ -45,12 +45,32 @@
       letter-spacing: 1.5px;
     }
 
+    /* 置頂橫幅外框 */
+    .top-banner-wrap {
+      max-width: 620px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+    }
+    .top-banner-box {
+      border: 3px solid var(--wood-dark);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 0 var(--wood-dark);
+      background: #FFFDF7;
+    }
+    .top-banner-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
     header {
       background: linear-gradient(180deg, #ead8b7 0%, #f5ebd6 100%);
       border-bottom: 5px solid var(--wood-dark);
       padding: 16px 12px 18px;
       text-align: center;
       box-shadow: 0 4px 0 rgba(74, 46, 27, 0.14);
+      margin-top: 14px;
     }
     header h1 {
       margin: 0;
@@ -351,16 +371,19 @@
   </style>
 </head>
 <body>
+  <!-- 舊版主視覺橫幅（已移至最上方，完整比例顯示不裁切） -->
+  <div class="top-banner-wrap">
+    <div class="top-banner-box">
+      <img src="banner-old.jpeg" alt="修辦道程圖" onerror="this.parentElement.parentElement.style.display='none';" />
+    </div>
+  </div>
+
   <header>
     <h1 class="pixel-font">青年《修辦道程圖》軌跡查詢</h1>
     <p>★ 三線分類｜ 經典背誦 • 禮節進度 • 志工足跡 ★</p>
   </header>
 
   <div class="container">
-    <!-- 舊版主視覺橫幅 -->
-<div style="margin-bottom:14px;border:3px solid var(--border-brown, #5A3A22);border-radius:14px;overflow:hidden;box-shadow:0 4px 0 var(--border-brown, #5A3A22);background:#FFFDF7;">
-  <img src="banner-old.jpeg" alt="修辦道程圖" style="width:100%;height:auto;display:block;object-fit:cover;max-height:240px;" onerror="this.parentElement.style.display='none';" />
-</div>
     <!-- 查詢區（所有人皆可查詢，免密碼） -->
     <div class="card">
       <h2><span class="pixel-font">🔍 查詢個人修辦道程軌跡</span></h2>
@@ -556,7 +579,6 @@
         document.getElementById('mMinor').textContent = `進階副修：${m.minorClass || '尚無紀錄'}`;
         document.getElementById('mGroups').textContent = m.tenGroups || '尚未參與十組';
 
-        // 經典背誦與禮節
         // 經典背誦與禮節
         const classicsEl = document.getElementById('mClassics');
         const classicsVal = (m.classics || '').trim();
