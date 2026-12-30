@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的仙籍卡｜青年《修辦道程圖》</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* 仙籍卡專屬小樣式 */
+    .search-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pixel-input, .pixel-select, .pixel-textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 2.5px solid var(--border-brown);
+      border-radius: 10px;
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    .search-bar .pixel-input {
+      flex: 1;
+      min-width: 180px;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--border-dark);
+      margin-bottom: 4px;
+    }
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    /* 仙籍卡視覺預覽區 */
+    .avatar-stage {
+      border: 3px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 18px 12px;
+      text-align: center;
+      position: relative;
+      transition: all 0.25s ease;
+      margin-bottom: 12px;
+    }
+    .avatar-frame-box {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 10px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+    .frame-none { border: 3px solid #5A3A22; }
+    .frame-lotus { border: 4px solid #EC4899; box-shadow: 0 0 0 3px #FCE7F3, 0 4px 12px rgba(236, 72, 153, 0.35); }
+    .frame-gold { border: 4px solid #D97706; box-shadow: 0 0 0 3px #FEF3C7, 0 4px 12px rgba(217, 119, 6, 0.4); }
+    .frame-cloud { border: 4px solid #3B82F6; box-shadow: 0 0 0 3px #DBEAFE, 0 4px 12px rgba(59, 130, 246, 0.35); }
+
+    .equipped-weapon-pill {
+      position: absolute;
+      right: -10px;
+      bottom: -8px;
+      background: #FFFDF7;
+      border: 2.5px solid var(--border-dark);
+      border-radius: 99px;
+      padding: 2px 8px;
+      font-size: 16px;
+      box-shadow: 0 2px 0 var(--border-dark);
+    }
+    .stage-dark-text { color: #3B2616; }
+    .stage-light-text { color: #FFFDF7; text-shadow: 0 1px 3px rgba(0,0,0,0.45); }
+
+    /* 裝備庫 4 欄卡片 */
+    .equip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    @media (max-width: 520px) {
+      .equip-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .equip-slot {
+      background: var(--card-sub-bg);
+      border: 2px solid var(--border-brown);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.78rem;
+      transition: transform 0.08s ease;
+    }
+    .equip-slot:active { transform: scale(0.97); }
+    .equip-slot.equipped {
+      background: #FEF3C7;
+      border: 2.5px solid #D97706;
+      box-shadow: 0 2px 0 #B45309;
+    }
+    .equip-emoji {
+      font-size: 1.5rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .equip-tag {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #B45309;
+    }
+
+    /* 籤筒預覽區 */
+    .gacha-box {
+      text-align: center;
+      padding: 16px 12px;
+      background: var(--card-sub-bg);
+      border: 2.5px dashed var(--border-brown);
+      border-radius: 12px;
+    }
+    .gacha-icon {
+      font-size: 56px;
+      margin-bottom: 6px;
+    }
+    .pool-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .pool-item {
+      background: #FFF;
+      border: 2px solid var(--border-brown);
+      border-radius: 8px;
+      padding: 8px 4px;
+      font-size: 0.74rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 頂部標題區 -->
+    <header class="site-header">
+      <h1 class="main-title">🎴 我的仙籍卡 & 個人資料</h1>
+      <div class="subtitle-ribbon">✨ 角色換裝・裝備庫・修辦資料自主更新 ✨</div>
+    </header>
+
+    <!-- 1. 查詢姓名登入區 -->
+    <section class="pixel-card">
+      <div class="card-title">🔍 查詢／載入我的仙籍卡</div>
+      <div class="search-bar">
+        <input type="text" id="searchNameInput" class="pixel-input" placeholder="請輸入您的中文全名（例：王小明）" />
+        <button id="btnSearch" class="btn-pixel btn-gold" onclick="doSearchMember()">查詢載入</button>
+      </div>
+      <div id="searchStatus" style="font-size:0.82rem;color:var(--text-muted);margin-top:8px;">
+        輸入姓名即可查看並更新您的仙籍卡、裝備與個人資料。
+      </div>
+    </section>
+
+    <!-- 2. 查到資料後顯示的主內容（預設隱藏） -->
+    <div id="memberContent" style="display: none;">
+      <div class="grid-2">
+        <!-- 左欄：我的仙籍卡 + 裝備庫 -->
+        <section class="pixel-card">
+          <div class="card-title">🪪 我的仙籍卡</div>
+
+          <!-- 視覺預覽舞台 -->
+          <div id="avatarStage" class="avatar-stage stage-dark-text" style="background: linear-gradient(135deg, #F3F4F6, #E5E7EB);">
+            <div id="avatarFrameBox" class="avatar-frame-box frame-none">
+              <span id="previewAvatarEmoji">🧑🏻</span>
+              <span id="previewWeaponPill" class="equipped-weapon-pill" style="display:none;"></span>
+            </div>
+            <div style="font-size: 1.12rem; font-weight: 800;" id="previewDisplayName">王小明</div>
+            <div style="font-size: 0.82rem; margin-top: 2px;">
+              稱號：<b id="previewRoleText">乾｜乾道修士</b>
+            </div>
+            <div style="margin-top: 8px; display: flex; justify-content: center; gap: 10px; font-size: 0.86rem; font-weight: 700;">
+              <span>🪙 天幣：<span id="previewCoins">0</span></span>
+              <span>⏱️ 2027時數：<span id="previewHours">0</span>h</span>
+            </div>
+          </div>
+
+          <!-- RPG 裝扮設定 -->
+          <div class="form-group">
+            <label class="form-label">遊戲暱稱（顯示於排行榜）</label>
+            <input type="text" id="inputNickname" class="pixel-input" placeholder="例如：點燈小能手" oninput="updateLivePreview()" />
+          </div>
+
+          <div class="grid-2" style="gap: 8px;">
+            <div class="form-group">
+              <label class="form-label">稱呼類別</label>
+              <select id="inputRoleLabel" class="pixel-select" onchange="updateLivePreview()">
+                <option value="乾">乾｜乾道修士 👦🏻</option>
+                <option value="童">童｜小仙童 🧒🏻</option>
+                <option value="坤">坤｜坤道修士 👧🏻</option>
+                <option value="女">女｜小仙女 🧚🏻‍♀️</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">頭像框</label>
+              <select id="inputAvatarFrame" class="pixel-select" onchange="updateLivePreview()">
+                <option value="素雅木框">素雅木框</option>
+                <option value="慈悲蓮花框">慈悲蓮花框</option>
+                <option value="金光護法框">金光護法框</option>
+                <option value="祥雲流蘇框">祥雲流蘇框</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">主頁背景</label>
+            <select id="inputBgTheme" class="pixel-select" onchange="updateLivePreview()">
+              <option value="預設素雅">預設素雅</option>
+              <option value="晨曦金光">晨曦金光</option>
+              <option value="星空月明">星空月明</option>
+              <option value="青竹雅韻">青竹雅韻</option>
+              <option value="粉蓮淨土">粉蓮淨土</option>
+            </select>
+          </div>
+
+          <div style="margin-top: 10px;">
+            <div class="form-label">🎒 我的裝備庫（點一下切換穿戴法器）</div>
+            <div id="equipGrid" class="equip-grid"></div>
+          </div>
+
+          <button class="btn-pixel btn-gold" style="width: 100%; margin-top: 14px;" onclick="saveAvatarSettings()">
+            ✨ 儲存我的仙籍卡裝扮
+          </button>
+          <div id="avatarSaveMsg" style="font-size:0.8rem;text-align:center;margin-top:6px;color:var(--green-btn);font-weight:700;"></div>
+        </section>
+
+        <!-- 右欄：仙佛祈福籤筒（抽獎預告區） -->
+        <section class="pixel-card">
+          <div class="card-title">🏮 仙佛祈福籤筒（抽獎）</div>
+          <div class="gacha-box">
+            <div class="gacha-icon">🎋</div>
+            <div style="font-weight: 800; font-size: 1rem; color: var(--border-dark);">祈福一次：500 天幣</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted); margin: 6px 0 12px;">
+              機率公告：SSR 仙佛裝備 10%｜SR 稀有框物 30%｜R 基礎配件 60%
+            </div>
+            <button class="btn-pixel btn-green" style="width: 100%; opacity: 0.75;" onclick="alert('祈福籤筒抽獎後端建置中，敬請期待下一波更新！✨')">
+              🔥 即將開放（花費 500 天幣抽一次）
+            </button>
+            <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 8px;">
+              （保底機制：抽到重複裝備自動轉換為 150 天幣）
+            </div>
+          </div>
+
+          <div style="margin-top: 14px;">
+            <div class="form-label">🎁 獎池珍稀裝備預覽</div>
+            <div class="pool-grid">
+              <div class="pool-item">
+                <span class="badge" style="background:#FEF3C7;color:#B45309;font-size:0.62rem;">SSR</span>
+                <div style="font-size:24px;margin:4px 0;">🪔</div>
+                <b>引路小燈籠</b>
+              </div>
+              <div class="pool-item">
+                <span class="badge" style="background:#FEF3C7;color:#B45309;font-size:0.62rem;">SSR</span>
+                <div style="font-size:24px;margin:4px 0;">🪭</div>
+                <b>濟公蒲扇</b>
+              </div>
+              <div class="pool-item">
+                <span class="badge" style="background:#DBEAFE;color:#1D4ED8;font-size:0.62rem;">SR</span>
+                <div style="font-size:24px;margin:4px 0;">📜</div>
+                <b>智慧竹簡</b>
+              </div>
+              <div class="pool-item">
+                <span class="badge" style="background:#DBEAFE;color:#1D4ED8;font-size:0.62rem;">SR</span>
+                <div style="font-size:24px;margin:4px 0;">🪷</div>
+                <b>金光蓮花座</b>
+              </div>
+              <div class="pool-item">
+                <span class="badge" style="background:#DCFCE7;color:#166534;font-size:0.62rem;">R</span>
+                <div style="font-size:24px;margin:4px 0;">🧿</div>
+                <b>平安福德符</b>
+              </div>
+              <div class="pool-item">
+                <span class="badge" style="background:#DCFCE7;color:#166534;font-size:0.62rem;">R</span>
+                <div style="font-size:24px;margin:4px 0;">☁️</div>
+                <b>祥雲隨身</b>
+              </div>
+            </div>
+          </div>
+          <p style="font-size: 0.72rem; color: var(--text-muted); margin-top: 12px; text-align: center;">
+            ※ 裝備與頭像為純線上趣味收集，無實體物品｜點燈引路，功德福慧雙修
+          </p>
+        </section>
+      </div>
+
+      <!-- 3. 個人基本與修辦資料自主更新區 -->
+      <section class="pixel-card">
+        <div class="card-title">📝 個人修辦資料自主更新</div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">手機後三碼</label>
+            <input type="text" id="inputPhoneLast3" class="pixel-input" maxlength="3" placeholder="例如：123" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">目前班別</label>
+            <input type="text" id="inputCurrentClass" class="pixel-input" placeholder="例如：新民班、至善班" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">天職</label>
+            <input type="text" id="inputDuty" class="pixel-input" placeholder="例如：講師、壇主、辦事人員" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">十組</label>
+            <input type="text" id="inputTenGroups" class="pixel-input" placeholder="例如：文書組、炊事組" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">進階副修班程</label>
+            <input type="text" id="inputMinorClass" class="pixel-input" placeholder="例如：青年讀經師資班" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">地緣生活圈</label>
+            <input type="text" id="inputLifeZone" class="pixel-input" placeholder="例如：板橋區、中永和" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">🎯 下一階段學習目標（AJ 欄）</label>
+          <textarea id="inputNextTarget" class="pixel-textarea" rows="2" placeholder="寫下您 2027 年想挑戰的修辦目標..."></textarea>
+        </div>
+
+        <button class="btn-pixel btn-green" style="width: 100%;" onclick="saveProfileSettings()">
+          💾 儲存個人修辦資料
+        </button>
+        <div id="profileSaveMsg" style="font-size:0.8rem;text-align:center;margin-top:6px;color:var(--green-btn);font-weight:700;"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 底部固定 4 頁導覽列 -->
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item">
+      <span class="nav-icon">🏠</span>
+      首頁
+    </a>
+    <a href="card.html" class="nav-item active">
+      <span class="nav-icon">🎴</span>
+      仙籍卡
+    </a>
+    <a href="ranking.html" class="nav-item">
+      <span class="nav-icon">🏆</span>
+      排行榜
+    </a>
+    <a href="wall.html" class="nav-item">
+      <span class="nav-icon">📜</span>
+      留言牆
+    </a>
+  </nav>
+
+  <script>
+    // 請將下方網址換成您實際部署的 Google Apps Script Web App 網址
+    const API_URL = 'YOUR_APPS_SCRIPT_WEB_APP_URL';
+
+    let currentMember = null;
+    let selectedWeapon = '';
+
+    // 預設新手裝備庫（如果後台 AP 欄還沒有資料，預設開放這 4 件讓大家先體驗換裝）
+    const DEFAULT_ITEMS = [
+      '🪔 引路小燈籠',
+      '📜 智慧竹簡',
+      '🧿 平安福德符',
+      '☁️ 祥雲隨身'
+    ];
+
+    const BG_THEMES = {
+      '預設素雅': { css: 'linear-gradient(135deg, #F3F4F6, #E5E7EB)', dark: true },
+      '晨曦金光': { css: 'linear-gradient(135deg, #FEF3C7, #FDE68A)', dark: true },
+      '星空月明': { css: 'linear-gradient(135deg, #1E1B4B, #312E81)', dark: false },
+      '青竹雅韻': { css: 'linear-gradient(135deg, #DCFCE7, #BBF7D0)', dark: true },
+      '粉蓮淨土': { css: 'linear-gradient(135deg, #FCE7F3, #FBCFE8)', dark: true }
+    };
+
+    const ROLE_META = {
+      '乾': { emoji: '👦🏻', label: '乾｜乾道修士' },
+      '童': { emoji: '🧒🏻', label: '童｜小仙童' },
+      '坤': { emoji: '👧🏻', label: '坤｜坤道修士' },
+      '女': { emoji: '🧚🏻‍♀️', label: '女｜小仙女' }
+    };
+
+    const FRAME_CLASS = {
+      '素雅木框': 'frame-none',
+      '慈悲蓮花框': 'frame-lotus',
+      '金光護法框': 'frame-gold',
+      '祥雲流蘇框': 'frame-cloud'
+    };
+
+    // 1. 查詢姓名並載入資料
+    async function doSearchMember() {
+      const name = document.getElementById('searchNameInput').value.trim();
+      const statusEl = document.getElementById('searchStatus');
+      const contentEl = document.getElementById('memberContent');
+
+      if (!name) {
+        statusEl.textContent = '請先輸入姓名再查詢喔！';
+        return;
+      }
+      if (!API_URL || API_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL') {
+        statusEl.textContent = '請先在程式碼中填入您的 API_URL。';
+        return;
+      }
+
+      statusEl.textContent = '查詢中，請稍候...';
+      try {
+        const res = await fetch(`${API_URL}?action=searchMember&name=${encodeURIComponent(name)}`);
+        const json = await res.json();
+
+        if (json.status !== 'ok' || !json.found || !json.data || json.data.length === 0) {
+          statusEl.textContent = `找不到「${name}」的資料，請確認姓名是否輸入正確。`;
+          contentEl.style.display = 'none';
+          return;
+        }
+
+        currentMember = json.data[0];
+        statusEl.textContent = `已載入「${currentMember.name}」的仙籍卡！`;
+        contentEl.style.display = 'block';
+        fillMemberForm(currentMember);
+        fetchMemberCoins(currentMember.name);
+      } catch (err) {
+        statusEl.textContent = '查詢失敗，請檢查網路連線或稍後再試。';
+      }
+    }
+
+    // 同步取得該成員的天幣餘額
+    async function fetchMemberCoins(name) {
+      try {
+        const res = await fetch(`${API_URL}?action=coinRankings`);
+        const json = await res.json();
+        if (json.status === 'ok' && json.individuals) {
+          const cleanName = name.replace(/☉/g, '');
+          const match = json.individuals.find(m => m.name.replace(/☉/g, '') === cleanName);
+          document.getElementById('previewCoins').textContent = match ? match.coins : 0;
+        }
+      } catch (e) {
+        // 靜默失敗不影響編輯
+      }
+    }
+
+    // 將後端資料填入表單
+    function fillMemberForm(m) {
+      document.getElementById('inputNickname').value = m.nickname || '';
+      document.getElementById('inputRoleLabel').value = m.roleLabel || '乾';
+      document.getElementById('inputAvatarFrame').value = m.avatarFrame || '素雅木框';
+      document.getElementById('inputBgTheme').value = m.bgTheme || '預設素雅';
+      selectedWeapon = m.equippedWeapon || '';
+
+      document.getElementById('previewHours').textContent = m.hours2027 || 0;
+      document.getElementById('inputPhoneLast3').value = m.phoneLast3 || '';
+      document.getElementById('inputCurrentClass').value = m.currentClass || '';
+      document.getElementById('inputDuty').value = m.duty || '';
+      document.getElementById('inputTenGroups').value = m.tenGroups || '';
+      document.getElementById('inputMinorClass').value = m.minorClass || '';
+      document.getElementById('inputLifeZone').value = m.lifeZone || '';
+      document.getElementById('inputNextTarget').value = m.nextTarget || '';
+
+      // 解析已擁有裝備（AP 欄），若空白則給預設新手裝備
+      const rawOwned = (m.ownedItems || '').split(/[、,]/).map(s => s.trim()).filter(Boolean);
+      const ownedList = rawOwned.length > 0 ? rawOwned : DEFAULT_ITEMS;
+      renderEquipGrid(ownedList);
+      updateLivePreview();
+    }
+
+    // 渲染裝備庫卡片
+    function renderEquipGrid(items) {
+      const grid = document.getElementById('equipGrid');
+      grid.innerHTML = items.map(item => {
+        const parts = item.split(' ');
+        const emoji = parts[0];
+        const title = parts.slice(1).join(' ') || item;
+        const isEquipped = (selectedWeapon === item);
+        return `
+          <div class="equip-slot ${isEquipped ? 'equipped' : ''}" onclick="selectWeapon('${item.replace(/'/g, "\\'")}')">
+            <span class="equip-emoji">${emoji}</span>
+            <div style="font-weight:700;">${title}</div>
+            ${isEquipped ? '<span class="equip-tag">[已穿戴]</span>' : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectWeapon(item) {
+      selectedWeapon = (selectedWeapon === item) ? '' : item; // 再點一次可卸下
+      const rawOwned = (currentMember?.ownedItems || '').split(/[、,]/).map(s => s.trim()).filter(Boolean);
+      renderEquipGrid(rawOwned.length > 0 ? rawOwned : DEFAULT_ITEMS);
+      updateLivePreview();
+    }
+
+    // 即時更新仙籍卡預覽
+    function updateLivePreview() {
+      const nickname = document.getElementById('inputNickname').value.trim();
+      const roleKey = document.getElementById('inputRoleLabel').value;
+      const frameKey = document.getElementById('inputAvatarFrame').value;
+      const bgKey = document.getElementById('inputBgTheme').value;
+
+      const stage = document.getElementById('avatarStage');
+      const bg = BG_THEMES[bgKey] || BG_THEMES['預設素雅'];
+      stage.style.background = bg.css;
+      stage.className = 'avatar-stage ' + (bg.dark ? 'stage-dark-text' : 'stage-light-text');
+
+      const frameBox = document.getElementById('avatarFrameBox');
+      frameBox.className = 'avatar-frame-box ' + (FRAME_CLASS[frameKey] || 'frame-none');
+
+      const role = ROLE_META[roleKey] || ROLE_META['乾'];
+      document.getElementById('previewAvatarEmoji').textContent = role.emoji;
+      document.getElementById('previewRoleText').textContent = role.label;
+
+      const baseName = currentMember ? currentMember.name : '修士';
+      document.getElementById('previewDisplayName').textContent = nickname ? `${nickname} (${baseName})` : baseName;
+
+      const pill = document.getElementById('previewWeaponPill');
+      if (selectedWeapon) {
+        pill.style.display = 'inline-block';
+        pill.textContent = selectedWeapon.split(' ')[0];
+      } else {
+        pill.style.display = 'none';
+      }
+    }
+
+    // 2. 儲存 RPG 裝扮（寫入 AK~AP 欄）
+    async function saveAvatarSettings() {
+      if (!currentMember) return;
+      const msgEl = document.getElementById('avatarSaveMsg');
+      msgEl.textContent = '儲存裝扮中...';
+
+      const payload = {
+        action: 'registerOrUpdate',
+        id: currentMember.id,
+        nickname: document.getElementById('inputNickname').value.trim(),
+        roleLabel: document.getElementById('inputRoleLabel').value,
+        avatarFrame: document.getElementById('inputAvatarFrame').value,
+        bgTheme: document.getElementById('inputBgTheme').value,
+        equippedWeapon: selectedWeapon,
+        selfUpdated: true
+      };
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json.status === 'ok') {
+          msgEl.textContent = '✅ 仙籍卡裝扮已儲存！排行榜將同步顯示。';
+        } else {
+          msgEl.textContent = '儲存失敗：' + (json.message || '請稍後再試');
+        }
+      } catch (err) {
+        msgEl.textContent = '網路異常，請稍後再試。';
+      }
+    }
+
+    // 3. 儲存個人修辦資料 & 下一階段學習目標
+    async function saveProfileSettings() {
+      if (!currentMember) return;
+      const msgEl = document.getElementById('profileSaveMsg');
+      msgEl.textContent = '儲存資料中...';
+
+      const profilePayload = {
+        action: 'registerOrUpdate',
+        id: currentMember.id,
+        phoneLast3: document.getElementById('inputPhoneLast3').value.trim(),
+        currentClass: document.getElementById('inputCurrentClass').value.trim(),
+        duty: document.getElementById('inputDuty').value.trim(),
+        tenGroups: document.getElementById('inputTenGroups').value.trim(),
+        minorClass: document.getElementById('inputMinorClass').value.trim(),
+        lifeZone: document.getElementById('inputLifeZone').value.trim(),
+        selfUpdated: true
+      };
+
+      const targetPayload = {
+        action: 'updateNextTarget',
+        id: currentMember.id,
+        nextTarget: document.getElementById('inputNextTarget').value.trim()
+      };
+
+      try {
+        const [r1, r2] = await Promise.all([
+          fetch(API_URL, { method: 'POST', body: JSON.stringify(profilePayload) }).then(r => r.json()),
+          fetch(API_URL, { method: 'POST', body: JSON.stringify(targetPayload) }).then(r => r.json())
+        ]);
+
+        if (r1.status === 'ok' && r2.status === 'ok') {
+          msgEl.textContent = '✅ 個人修辦資料與學習目標已更新！';
+        } else {
+          msgEl.textContent = '部分資料儲存失敗，請稍後再試。';
+        }
+      } catch (err) {
+        msgEl.textContent = '網路異常，請稍後再試。';
+      }
+    }
+  </script>
+</body>
+</html>
