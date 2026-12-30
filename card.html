@@ -338,10 +338,7 @@
       <div id="searchStatus" style="font-size:0.82rem;color:var(--text-muted);margin-top:8px;">
         輸入姓名與手機後三碼即可查看並更新您的仙籍卡（尚未設定過後三碼者，可直接留空登入設定）。
       </div>
-      <div id="searchStatus" style="font-size:0.82rem;color:var(--text-muted);margin-top:8px;">
-        輸入姓名即可查看並更新您的仙籍卡、裝備與個人資料。
-      </div>
-    </section>
+      </section>
 
     <!-- 2. 查到資料後顯示的主內容（預設隱藏） -->
     <div id="memberContent" style="display: none;">
@@ -1012,8 +1009,7 @@
         msgEl.textContent = '網路異常，請稍後再試。';
       }
     }
-  </script>
-  // 送出渡眾回報（寫入「渡眾回報紀錄」分頁）
+   // 送出渡眾回報（寫入「渡眾回報紀錄」分頁）
     async function submitMissionReportForm() {
       if (!currentMember) return;
       const msgEl = document.getElementById('missionSaveMsg');
@@ -1061,5 +1057,6 @@
         msgEl.textContent = '網路異常，請稍後再試。';
       }
     }
+     </script>
 </body>
 </html>
