@@ -37,29 +37,61 @@
       margin-bottom: 12px;
     }
 
-    /* 仙籍卡視覺預覽區 */
+    /* 華麗版仙籍卡視覺預覽舞台 */
     .avatar-stage {
       border: 3px solid var(--border-dark);
-      border-radius: 14px;
-      padding: 18px 12px;
+      border-radius: 16px;
+      padding: 22px 14px 18px;
       text-align: center;
       position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      margin-bottom: 14px;
+      box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.35), 0 4px 0 var(--border-brown);
+    }
+    .avatar-stage::after {
+      content: "✦";
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      font-size: 18px;
+      opacity: 0.55;
+      animation: twinkle 2s ease-in-out infinite alternate;
+    }
+    .avatar-stage::before {
+      content: "✧";
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      font-size: 16px;
+      opacity: 0.5;
+      animation: twinkle 2.4s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes twinkle {
+      from { transform: scale(0.85) rotate(-10deg); opacity: 0.35; }
+      to   { transform: scale(1.2) rotate(12deg); opacity: 0.95; }
+    }
+
+    /* 頭像框外層容器（飾品浮在框外不被裁切） */
+    .avatar-frame-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 12px;
+      border-radius: 22px;
       transition: all 0.25s ease;
-      margin-bottom: 12px;
     }
     .avatar-frame-box {
-      width: 104px;
-      height: 104px;
-      margin: 0 auto 10px;
-      border-radius: 20px;
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
       background: #FFFDF7;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 56px;
-      position: relative;
       overflow: hidden;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      position: relative;
     }
     .avatar-frame-box img.avatar-img {
       width: 100%;
@@ -68,73 +100,131 @@
       image-rendering: pixelated; /* 保持像素風格銳利不模糊 */
       display: block;
     }
+
+    /* 4 種真正有飾品的華麗頭像框 */
     .frame-none {
       border: 4px solid #6B4423;
-      box-shadow: inset 0 0 0 2px #D4A373, 0 4px 0 #4A2E1B;
+      box-shadow: inset 0 0 0 2px #D4A373, 0 5px 0 #4A2E1B;
+    }
+    .frame-none::before {
+      content: "🍃";
+      position: absolute;
+      top: -12px;
+      left: -12px;
+      font-size: 22px;
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+      z-index: 4;
     }
 
     .frame-lotus {
       border: 4px solid #EC4899;
-      box-shadow: 0 0 0 3px #FCE7F3, 0 0 0 6px #F472B6, 0 6px 14px rgba(236, 72, 153, 0.35);
+      box-shadow: 0 0 0 3px #FCE7F3, 0 0 0 6px #F472B6, 0 8px 18px rgba(236, 72, 153, 0.45);
     }
     .frame-lotus::before {
       content: "🪷";
       position: absolute;
-      top: -12px;
-      left: -12px;
-      font-size: 24px;
-      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
-      z-index: 3;
+      top: -14px;
+      left: -14px;
+      font-size: 26px;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.22));
+      z-index: 4;
+    }
+    .frame-lotus::after {
+      content: "🌸";
+      position: absolute;
+      top: -10px;
+      right: -12px;
+      font-size: 18px;
+      z-index: 4;
     }
 
     .frame-gold {
       border: 4px solid #D97706;
-      box-shadow: 0 0 0 3px #FEF3C7, 0 0 0 6px #F59E0B, 0 0 18px rgba(245, 158, 11, 0.7);
-      animation: goldGlow 2.2s ease-in-out infinite alternate;
+      box-shadow: 0 0 0 3px #FEF3C7, 0 0 0 6px #F59E0B, 0 0 22px rgba(245, 158, 11, 0.85);
+      animation: goldGlow 2s ease-in-out infinite alternate;
     }
     .frame-gold::before {
       content: "✨";
       position: absolute;
-      top: -12px;
-      left: -10px;
-      font-size: 22px;
-      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
-      z-index: 3;
+      top: -14px;
+      left: -12px;
+      font-size: 24px;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));
+      z-index: 4;
+    }
+    .frame-gold::after {
+      content: "👑";
+      position: absolute;
+      top: -16px;
+      right: -10px;
+      font-size: 20px;
+      transform: rotate(15deg);
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.22));
+      z-index: 4;
     }
     @keyframes goldGlow {
-      from { box-shadow: 0 0 0 3px #FEF3C7, 0 0 0 6px #F59E0B, 0 0 10px rgba(245, 158, 11, 0.5); }
-      to   { box-shadow: 0 0 0 3px #FEF3C7, 0 0 0 6px #FBBF24, 0 0 22px rgba(245, 158, 11, 0.9); }
+      from { box-shadow: 0 0 0 3px #FEF3C7, 0 0 0 6px #F59E0B, 0 0 12px rgba(245, 158, 11, 0.55); }
+      to   { box-shadow: 0 0 0 3px #FEF3C7, 0 0 0 6px #FBBF24, 0 0 26px rgba(245, 158, 11, 0.95); }
     }
 
     .frame-cloud {
-      border: 4px solid #3B82F6;
-      box-shadow: 0 0 0 3px #DBEAFE, 0 0 0 6px #60A5FA, 0 6px 14px rgba(59, 130, 246, 0.35);
+      border: 4px solid #2563EB;
+      box-shadow: 0 0 0 3px #DBEAFE, 0 0 0 6px #60A5FA, 0 8px 18px rgba(59, 130, 246, 0.45);
     }
     .frame-cloud::before {
       content: "☁️";
       position: absolute;
-      top: -13px;
-      left: -12px;
-      font-size: 24px;
+      top: -14px;
+      left: -14px;
+      font-size: 26px;
       filter: drop-shadow(0 2px 2px rgba(0,0,0,0.18));
-      z-index: 3;
+      z-index: 4;
     }
+    .frame-cloud::after {
+      content: "🎐";
+      position: absolute;
+      top: -12px;
+      right: -14px;
+      font-size: 20px;
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.18));
+      z-index: 4;
+    }
+
     .equipped-weapon-pill {
       position: absolute;
-      right: -10px;
-      bottom: -8px;
+      right: -12px;
+      bottom: -10px;
       background: #FFFDF7;
       border: 2.5px solid var(--border-dark);
       border-radius: 99px;
-      padding: 2px 8px;
-      font-size: 16px;
-      box-shadow: 0 2px 0 var(--border-dark);
-      z-index: 2;
+      padding: 3px 9px;
+      font-size: 18px;
+      box-shadow: 0 3px 0 var(--border-dark);
+      z-index: 5;
     }
     .stage-dark-text { color: #3B2616; }
-    .stage-light-text { color: #FFFDF7; text-shadow: 0 1px 3px rgba(0,0,0,0.45); }
+    .stage-light-text { color: #FFFDF7; text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
 
-    /* 裝備庫 4 欄卡片 */
+    .stat-pill-row {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      background: rgba(255, 253, 247, 0.88);
+      color: #4A2E1B;
+      border: 2px solid #5A3A22;
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      box-shadow: 0 2px 0 rgba(90, 58, 34, 0.35);
+      text-shadow: none;
+    }
+
+    /* 華麗版裝備庫 4 欄卡片（含稀有度配色） */
     .equip-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -147,45 +237,70 @@
       }
     }
     .equip-slot {
-      background: var(--card-sub-bg);
+      background: #FFFDF7;
       border: 2px solid var(--border-brown);
-      border-radius: 10px;
-      padding: 8px 6px;
+      border-radius: 12px;
+      padding: 10px 6px 8px;
       text-align: center;
       cursor: pointer;
       font-size: 0.78rem;
-      transition: transform 0.08s ease;
+      position: relative;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
-    .equip-slot:active { transform: scale(0.97); }
+    .equip-slot:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 0 rgba(90, 58, 34, 0.25);
+    }
+    .equip-slot:active { transform: scale(0.96); }
+    .equip-slot.rarity-ssr { background: linear-gradient(180deg, #FFFBEB, #FEF3C7); border-color: #D97706; }
+    .equip-slot.rarity-sr  { background: linear-gradient(180deg, #EFF6FF, #DBEAFE); border-color: #3B82F6; }
+    .equip-slot.rarity-r   { background: linear-gradient(180deg, #F0FDF4, #DCFCE7); border-color: #22C55E; }
     .equip-slot.equipped {
-      background: #FEF3C7;
-      border: 2.5px solid #D97706;
-      box-shadow: 0 2px 0 #B45309;
+      border: 3px solid #B45309;
+      box-shadow: 0 0 0 2px #FDE68A, 0 3px 0 #92400E;
     }
+    .rarity-badge {
+      position: absolute;
+      top: 4px;
+      left: 5px;
+      font-size: 0.6rem;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .rarity-badge.ssr { background: #F59E0B; color: #FFFFFF; }
+    .rarity-badge.sr  { background: #3B82F6; color: #FFFFFF; }
+    .rarity-badge.r   { background: #22C55E; color: #FFFFFF; }
+
     .equip-emoji {
-      font-size: 1.5rem;
+      font-size: 1.75rem;
       display: block;
-      margin-bottom: 2px;
+      margin: 8px 0 3px;
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.12));
     }
     .equip-tag {
       display: inline-block;
-      margin-top: 3px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #B45309;
+      margin-top: 4px;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: #B45309;
+      color: #FFFDF7;
+      font-size: 0.65rem;
+      font-weight: 800;
     }
 
     /* 籤筒預覽區 */
     .gacha-box {
       text-align: center;
       padding: 16px 12px;
-      background: var(--card-sub-bg);
+      background: linear-gradient(180deg, #FFFBEB, #FDF0D5);
       border: 2.5px dashed var(--border-brown);
       border-radius: 12px;
     }
     .gacha-icon {
       font-size: 56px;
       margin-bottom: 6px;
+      filter: drop-shadow(0 3px 3px rgba(0,0,0,0.12));
     }
     .pool-grid {
       display: grid;
@@ -196,10 +311,11 @@
     .pool-item {
       background: #FFF;
       border: 2px solid var(--border-brown);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 8px 4px;
       font-size: 0.74rem;
       text-align: center;
+      box-shadow: 0 2px 0 rgba(90,58,34,0.15);
     }
   </style>
 </head>
@@ -208,7 +324,7 @@
     <!-- 頂部標題區 -->
     <header class="site-header">
       <h1 class="main-title">🎴 我的仙籍卡 & 個人資料 & 冒險小隊</h1>
-      <div class="subtitle-ribbon">✨ 角色換裝・裝備庫・5人小隊・修辦資料自主更新 ✨</div>
+      <div class="subtitle-ribbon">✨ 角色換裝・華麗法器・5人小隊・修辦資料自主更新 ✨</div>
     </header>
 
     <!-- 1. 查詢姓名登入區 -->
@@ -232,19 +348,19 @@
 
           <!-- 視覺預覽舞台 -->
           <div id="avatarStage" class="avatar-stage stage-dark-text" style="background: linear-gradient(135deg, #FFFDF7, #F3EAD8);">
-            <div style="position: relative; width: 104px; height: 104px; margin: 0 auto 10px;">
-              <div id="avatarFrameBox" class="avatar-frame-box frame-none" style="margin: 0;">
+            <div id="avatarFrameWrap" class="avatar-frame-wrap frame-none">
+              <div id="avatarFrameBox" class="avatar-frame-box">
                 <span id="previewAvatarEmoji">🧑🏻</span>
               </div>
               <span id="previewWeaponPill" class="equipped-weapon-pill" style="display:none;"></span>
             </div>
-            <div style="font-size: 1.12rem; font-weight: 800;" id="previewDisplayName">王小明</div>
-            <div style="font-size: 0.82rem; margin-top: 2px;">
+            <div style="font-size: 1.18rem; font-weight: 900;" id="previewDisplayName">王小明</div>
+            <div style="font-size: 0.84rem; margin-top: 3px;">
               稱號：<b id="previewRoleText">乾｜乾道修士</b>
             </div>
-            <div style="margin-top: 8px; display: flex; justify-content: center; gap: 10px; font-size: 0.86rem; font-weight: 700;">
-              <span>🪙 天幣：<span id="previewCoins">0</span></span>
-              <span>⏱️ 2026時數：<span id="previewHours">0</span>h</span>
+            <div class="stat-pill-row">
+              <span class="stat-pill">🪙 天幣：<span id="previewCoins">0</span></span>
+              <span class="stat-pill">⏱️ 2026時數：<span id="previewHours">0</span>h</span>
             </div>
           </div>
 
@@ -265,12 +381,12 @@
               </select>
             </div>
             <div class="form-group">
-              <label class="form-label">頭像框</label>
+              <label class="form-label">頭像框（含立體徽章特效）</label>
               <select id="inputAvatarFrame" class="pixel-select" onchange="updateLivePreview()">
-                <option value="素雅木框">素雅木框</option>
-                <option value="慈悲蓮花框">慈悲蓮花框</option>
-                <option value="金光護法框">金光護法框</option>
-                <option value="祥雲流蘇框">祥雲流蘇框</option>
+                <option value="素雅木框">🍃 素雅木框</option>
+                <option value="慈悲蓮花框">🪷 慈悲蓮花框</option>
+                <option value="金光護法框">👑 金光護法框（閃耀）</option>
+                <option value="祥雲流蘇框">☁️ 祥雲流蘇框</option>
               </select>
             </div>
           </div>
@@ -286,8 +402,8 @@
             </select>
           </div>
 
-          <div style="margin-top: 10px;">
-            <div class="form-label">🎒 我的裝備庫（點一下切換穿戴法器）</div>
+          <div style="margin-top: 12px;">
+            <div class="form-label">🎒 我的華麗裝備庫（點一下切換穿戴法器）</div>
             <div id="equipGrid" class="equip-grid"></div>
           </div>
 
@@ -306,7 +422,7 @@
             <div style="font-size: 0.78rem; color: var(--text-muted); margin: 6px 0 12px;">
               機率公告：SSR 仙佛裝備 10%｜SR 稀有框物 30%｜R 基礎配件 60%
             </div>
-            <button class="btn-pixel btn-green" style="width: 100%; opacity: 0.75;" onclick="alert('祈福籤筒抽獎後端建置中，敬請期待下一波更新！✨')">
+            <button class="btn-pixel btn-green" style="width: 100%; opacity: 0.85;" onclick="alert('祈福籤筒抽獎後端建置中，敬請期待下一波更新！✨')">
               🔥 即將開放（花費 500 天幣抽一次）
             </button>
             <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 8px;">
@@ -459,18 +575,30 @@
     // 預設新手裝備庫（擴充至 8 件）
     const DEFAULT_ITEMS = [
       '🪔 引路小燈籠',
+      '🪭 濟公蒲扇',
       '📜 智慧竹簡',
+      '🪷 金光蓮花座',
       '🧿 平安福德符',
       '☁️ 祥雲隨身',
-      '🪷 金光蓮花座',
-      '🪭 濟公蒲扇',
       '🍵 甘露奉茶杯',
       '🔔 晨鐘小鈴鐺'
     ];
 
+    // 裝備稀有度對照表（用於顯示 SSR / SR / R 華麗卡片色框）
+    const ITEM_RARITY = {
+      '引路小燈籠': 'ssr',
+      '濟公蒲扇': 'ssr',
+      '智慧竹簡': 'sr',
+      '金光蓮花座': 'sr',
+      '平安福德符': 'r',
+      '祥雲隨身': 'r',
+      '甘露奉茶杯': 'r',
+      '晨鐘小鈴鐺': 'sr'
+    };
+
     const BG_THEMES = {
       '預設素雅': {
-        css: 'radial-gradient(circle at 20% 25%, rgba(255,255,255,0.8) 0 18px, transparent 19px), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.7) 0 24px, transparent 25px), linear-gradient(135deg, #FFFDF7, #F3EAD8)',
+        css: 'radial-gradient(circle at 20% 25%, rgba(255,255,255,0.85) 0 18px, transparent 19px), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.75) 0 24px, transparent 25px), linear-gradient(135deg, #FFFDF7, #F3EAD8)',
         dark: true
       },
       '晨曦金光': {
@@ -612,19 +740,21 @@
       }
     }
 
-    // 渲染裝備庫卡片
+    // 渲染華麗版裝備庫卡片（含稀有度標籤與專屬配色）
     function renderEquipGrid(items) {
       const grid = document.getElementById('equipGrid');
       grid.innerHTML = items.map(item => {
         const parts = item.split(' ');
         const emoji = parts[0];
         const title = parts.slice(1).join(' ') || item;
+        const rarity = ITEM_RARITY[title] || 'r';
         const isEquipped = (selectedWeapon === item);
         return `
-          <div class="equip-slot ${isEquipped ? 'equipped' : ''}" onclick="selectWeapon('${item.replace(/'/g, "\\'")}')">
+          <div class="equip-slot rarity-${rarity} ${isEquipped ? 'equipped' : ''}" onclick="selectWeapon('${item.replace(/'/g, "\\'")}')">
+            <span class="rarity-badge ${rarity}">${rarity.toUpperCase()}</span>
             <span class="equip-emoji">${emoji}</span>
-            <div style="font-weight:700;">${title}</div>
-            ${isEquipped ? '<span class="equip-tag">[已穿戴]</span>' : ''}
+            <div style="font-weight:800;color:#4A2E1B;">${title}</div>
+            ${isEquipped ? '<span class="equip-tag">已穿戴</span>' : ''}
           </div>
         `;
       }).join('');
@@ -637,7 +767,7 @@
       updateLivePreview();
     }
 
-    // 即時更新仙籍卡預覽（已支援像素大頭照）
+    // 即時更新仙籍卡預覽（飾品套在外層容器，不會被裁切）
     function updateLivePreview() {
       const nickname = document.getElementById('inputNickname').value.trim();
       const roleKey = document.getElementById('inputRoleLabel').value;
@@ -649,8 +779,8 @@
       stage.style.background = bg.css;
       stage.className = 'avatar-stage ' + (bg.dark ? 'stage-dark-text' : 'stage-light-text');
 
-      const frameBox = document.getElementById('avatarFrameBox');
-      frameBox.className = 'avatar-frame-box ' + (FRAME_CLASS[frameKey] || 'frame-none');
+      const frameWrap = document.getElementById('avatarFrameWrap');
+      frameWrap.className = 'avatar-frame-wrap ' + (FRAME_CLASS[frameKey] || 'frame-none');
 
       const role = ROLE_META[roleKey] || ROLE_META['乾'];
       document.getElementById('previewAvatarEmoji').innerHTML =
