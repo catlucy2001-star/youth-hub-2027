@@ -83,6 +83,7 @@
       padding: 2px 8px;
       font-size: 16px;
       box-shadow: 0 2px 0 var(--border-dark);
+      z-index: 2;
     }
     .stage-dark-text { color: #3B2616; }
     .stage-light-text { color: #FFFDF7; text-shadow: 0 1px 3px rgba(0,0,0,0.45); }
@@ -184,9 +185,11 @@
           <div class="card-title">🪪 我的仙籍卡</div>
 
           <!-- 視覺預覽舞台 -->
-          <div id="avatarStage" class="avatar-stage stage-dark-text" style="background: linear-gradient(135deg, #F3F4F6, #E5E7EB);">
-            <div id="avatarFrameBox" class="avatar-frame-box frame-none">
-              <span id="previewAvatarEmoji">🧑🏻</span>
+          <div id="avatarStage" class="avatar-stage stage-dark-text" style="background: linear-gradient(135deg, #FFFDF7, #F3EAD8);">
+            <div style="position: relative; width: 104px; height: 104px; margin: 0 auto 10px;">
+              <div id="avatarFrameBox" class="avatar-frame-box frame-none" style="margin: 0;">
+                <span id="previewAvatarEmoji">🧑🏻</span>
+              </div>
               <span id="previewWeaponPill" class="equipped-weapon-pill" style="display:none;"></span>
             </div>
             <div style="font-size: 1.12rem; font-weight: 800;" id="previewDisplayName">王小明</div>
@@ -209,10 +212,10 @@
             <div class="form-group">
               <label class="form-label">稱呼類別</label>
               <select id="inputRoleLabel" class="pixel-select" onchange="updateLivePreview()">
-                <option value="乾">乾｜乾道修士 👦🏻</option>
-                <option value="童">童｜小仙童 🧒🏻</option>
-                <option value="坤">坤｜坤道修士 👧🏻</option>
-                <option value="女">女｜小仙女 🧚🏻‍♀️</option>
+                <option value="乾">乾｜乾道修士</option>
+                <option value="童">童｜小仙童</option>
+                <option value="坤">坤｜坤道修士</option>
+                <option value="女">女｜小仙女</option>
               </select>
             </div>
             <div class="form-group">
@@ -388,7 +391,7 @@
     </a>
     <a href="card.html" class="nav-item active">
       <span class="nav-icon">🎴</span>
-      仙籍卡｜冒險小隊
+      仙籍卡｜組隊
     </a>
     <a href="ranking.html" class="nav-item">
       <span class="nav-icon">🏆</span>
@@ -407,12 +410,16 @@
     let currentMember = null;
     let selectedWeapon = '';
 
-    // 預設新手裝備庫（如果後台 AP 欄還沒有資料，預設開放這 4 件讓大家先體驗換裝）
+    // 預設新手裝備庫（擴充至 8 件）
     const DEFAULT_ITEMS = [
       '🪔 引路小燈籠',
       '📜 智慧竹簡',
       '🧿 平安福德符',
-      '☁️ 祥雲隨身'
+      '☁️ 祥雲隨身',
+      '🪷 金光蓮花座',
+      '🪭 濟公蒲扇',
+      '🍵 甘露奉茶杯',
+      '🔔 晨鐘小鈴鐺'
     ];
 
     const BG_THEMES = {
@@ -438,6 +445,7 @@
       }
     };
 
+    // 乾、童、坤、女 對應的新像素大頭照檔名（找不到圖時自動退回 Emoji）
     const ROLE_META = {
       '乾': { emoji: '👦🏻', img: 'avatar-qian.png', label: '乾｜乾道修士' },
       '童': { emoji: '🧒🏻', img: 'avatar-tong.png', label: '童｜小仙童' },
@@ -583,7 +591,7 @@
       updateLivePreview();
     }
 
-    // 即時更新仙籍卡預覽
+    // 即時更新仙籍卡預覽（已支援像素大頭照）
     function updateLivePreview() {
       const nickname = document.getElementById('inputNickname').value.trim();
       const roleKey = document.getElementById('inputRoleLabel').value;
