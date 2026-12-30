@@ -347,9 +347,7 @@
         const avatarImgHtml = `<img src="${roleMeta.img}" alt="${m.roleLabel || '乾'}" class="rank-avatar-img" onerror="this.parentElement.textContent='${roleMeta.emoji}'" />`;
         const weaponEmoji = m.equippedWeapon ? m.equippedWeapon.split(' ')[0] : '';
         const isDarkBg = (m.bgTheme === '星空月明');
-        const mainTitle = m.nickname
-          ? `${m.nickname} <small style="color:var(--text-muted);font-weight:normal;">(${m.name})</small>`
-          : m.name;
+        const mainTitle = m.nickname ? m.nickname : m.name;
         const roleTag = m.roleLabel
           ? `<span class="badge" style="font-size:0.65rem;padding:1px 6px;margin-left:4px;">${m.roleLabel}</span>`
           : '';
