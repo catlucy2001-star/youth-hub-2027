@@ -8,13 +8,18 @@
 </head>
 <body>
   <div class="container">
+    <!-- 大廳主視覺橫幅 banner.jpg -->
+    <div style="margin-bottom:14px;border:3px solid var(--border-brown);border-radius:14px;overflow:hidden;box-shadow:0 4px 0 var(--border-brown);background:#FFFDF7;">
+      <img src="banner.jpg" alt="2027 青年修辦道程圖" style="width:100%;height:auto;display:block;object-fit:cover;max-height:240px;" onerror="this.parentElement.style.display='none';" />
+    </div>
+
     <!-- 頂部標題區 -->
     <header class="site-header">
       <h1 class="main-title">🏮 2027 青年渡眾目標 100 眾</h1>
       <div class="subtitle-ribbon">✨ 全體共創・點亮心燈主線任務 ✨</div>
     </header>
 
-    <!-- 快捷跳轉入口區（保留您指定的兩個重要系統） -->
+    <!-- 快捷跳轉入口區（已修正連至 mentor.html） -->
     <section class="pixel-card">
       <div class="card-title">🚀 常用系統快捷入口</div>
       <div class="grid-2">
@@ -27,7 +32,7 @@
       </div>
     </section>
 
-    <!-- 圖 2：主線進度看板（已歸零，2027 正式開跑） -->
+    <!-- 圖 2：主線進度看板（已歸零並自動連動試算表） -->
     <section class="pixel-card">
       <div class="card-title">
         <span>🔥 目前進度：<span id="missionCount">0</span> / 100 眾 (<span id="missionPct">0</span>%)</span>
@@ -132,9 +137,38 @@
 
     // 載入首頁資料
     document.addEventListener('DOMContentLoaded', () => {
+      loadMissionStats();
       loadActivities();
       loadTopSquads();
     });
+
+    // 0. 自動抓取「渡眾回報紀錄」統計，更新 0/100 眾進度條
+    async function loadMissionStats() {
+      if (!API_URL || API_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL') return;
+      try {
+        const res = await fetch(`${API_URL}?action=getMissionStats`);
+        const json = await res.json();
+        if (json.status !== 'ok') return;
+
+        const guided = json.guided || 0;
+        const pct = json.totalPct || 0;
+
+        document.getElementById('missionCount').textContent = guided;
+        document.getElementById('missionPct').textContent = pct;
+        document.getElementById('missionBar').style.width = `${pct}%`;
+        document.getElementById('statGuided').textContent = `${guided} 眾`;
+        document.getElementById('statSeeded').textContent = `${json.seeded || 0} 人次`;
+        document.getElementById('statAccompany').textContent = `${json.accompany || 0} 人次`;
+
+        const milestones = document.querySelectorAll('.progress-milestones span');
+        const thresholds = [25, 50, 75, 100];
+        milestones.forEach((el, idx) => {
+          el.classList.toggle('reached', guided >= thresholds[idx]);
+        });
+      } catch (err) {
+        console.error('載入渡眾進度失敗:', err);
+      }
+    }
 
     // 1. 取得開放中的任務榜
     async function loadActivities() {
