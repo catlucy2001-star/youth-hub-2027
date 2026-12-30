@@ -326,10 +326,10 @@
         return;
       }
       const filtered = allIndividuals.filter(m =>
-        (m.name || '').toLowerCase().includes(kw) ||
-        (m.nickname || '').toLowerCase().includes(kw) ||
-        (m.squad || '').toLowerCase().includes(kw)
-      );
+  (m.nickname || '').toLowerCase().includes(kw) ||
+  (m.squad || '').toLowerCase().includes(kw) ||
+  (!m.nickname && (m.name || '').toLowerCase().includes(kw)) // 沒設暱稱的人還是可以用本名搜到
+);
       renderIndividualList(filtered);
     }
 
