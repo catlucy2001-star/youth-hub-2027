@@ -685,8 +685,25 @@
           return;
         }
 
-        currentMember = json.data[0];
-        statusEl.textContent = `已載入「${currentMember.name}」的仙籍卡！`;
+        const foundMember = json.data[0];
+        const savedPhone3 = String(foundMember.phoneLast3 || foundMember.phone3 || '').trim();
+        const inputPhone3 = (document.getElementById('searchPhoneInput')?.value || '').trim();
+
+        // 若試算表已有登記後三碼，必須驗證相符才允許載入
+        if (savedPhone3 && savedPhone3 !== inputPhone3) {
+          statusEl.style.color = '#B91C1C';
+          statusEl.textContent = inputPhone3
+            ? '⚠️ 手機後三碼驗證不符，請確認後再試一次。'
+            : `🔒 「${foundMember.name}」已啟用隱私保護，請在右側輸入手機後三碼再查詢！`;
+          if (contentEl) contentEl.style.display = 'none';
+          return;
+        }
+
+        statusEl.style.color = 'var(--green-btn)';
+        currentMember = foundMember;
+        statusEl.textContent = savedPhone3
+          ? `✅ 驗證成功！已載入「${currentMember.name}」的仙籍卡。`
+          : `已載入「${currentMember.name}」的仙籍卡！（建議在下方補填手機後三碼以保護個人資料）`;
         contentEl.style.display = 'block';
         fillMemberForm(currentMember);
         fetchMemberCoins(currentMember.name);
