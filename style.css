@@ -335,3 +335,114 @@ body {
 .btn-pixel.btn-terracotta:hover {
   background-color: #B55D36;
 }
+/* ===== 禮節 5 階像素成長階梯 ===== */
+.etiquette-stairs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  align-items: end;
+  padding: 16px 10px 8px;
+  background: #F6EFE0;
+  border: 2px solid var(--border-brown);
+  border-radius: 10px;
+}
+
+.stair-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px 4px;
+  border-radius: 8px 8px 4px 4px;
+  border: 2px dashed rgba(90, 58, 34, 0.35);
+  background: #FFFDF7;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+/* 5 階遞增高度 */
+.stair-step[data-level="1"] { min-height: 54px; }
+.stair-step[data-level="2"] { min-height: 76px; }
+.stair-step[data-level="3"] { min-height: 98px; }
+.stair-step[data-level="4"] { min-height: 120px; }
+.stair-step[data-level="5"] { min-height: 142px; }
+
+/* 已完成階梯（亮金實心） */
+.stair-step.done {
+  border-style: solid;
+  border-color: var(--border-dark);
+  background: linear-gradient(180deg, #F8D47C 0%, #E6A93B 100%);
+  color: var(--border-dark);
+  box-shadow: 0 3px 0 var(--border-dark);
+}
+
+.stair-badge {
+  font-size: 0.85rem;
+  margin-bottom: 2px;
+}
+
+/* 手機版改為橫向緊湊直排，避免字擠在一起 */
+@media (max-width: 600px) {
+  .etiquette-stairs {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+  .stair-step[data-level] {
+    min-height: 44px;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 8px 12px;
+  }
+}
+
+/* ===== 經典背誦：書架點亮牆 ===== */
+.bookshelf-wall {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 14px 12px 10px;
+  background: #F6EFE0;
+  border: 2px solid var(--border-brown);
+  border-bottom: 8px solid var(--border-brown); /* 模擬木質書架底板 */
+  border-radius: 10px 10px 4px 4px;
+  margin-bottom: 10px;
+}
+
+.book-spine {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 10px 7px;
+  min-height: 92px;
+  border-radius: 4px 4px 2px 2px;
+  border: 2px dashed rgba(90, 58, 34, 0.35);
+  background: #FFFDF7;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 已點亮（背完）的書脊 */
+.book-spine.lit {
+  border-style: solid;
+  border-color: var(--border-dark);
+  background: linear-gradient(180deg, #D97A50 0%, #C86D44 100%);
+  color: #FFF9F0;
+  box-shadow: 0 3px 0 #4A2714;
+}
+
+.book-spine.lit-gold {
+  border-style: solid;
+  border-color: var(--border-dark);
+  background: linear-gradient(180deg, #F8D47C 0%, #E6A93B 100%);
+  color: var(--border-dark);
+  box-shadow: 0 3px 0 var(--border-dark);
+}
