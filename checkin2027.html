@@ -18,6 +18,8 @@
       --star-bg: #e5e7eb;
       --amber: #b45309;
       --amber-bg: #fef3c7;
+      --official: #6d28d9;
+      --official-bg: #ede9fe;
       --border: #e5e7eb;
       --text: #1f2937;
       --muted: #6b7280;
@@ -101,11 +103,11 @@
     }
     .stats {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 6px;
       text-align: center;
     }
-    @media (max-width: 480px) {
+    @media (max-width: 720px) {
       .stats {
         grid-template-columns: repeat(3, 1fr);
       }
@@ -122,6 +124,7 @@
     .stat-present .stat-num { color: var(--green); }
     .stat-star .stat-num { color: var(--star); }
     .stat-leave .stat-num { color: var(--amber); }
+    .stat-official .stat-num { color: var(--official); }
     .stat-absent .stat-num { color: var(--primary); }
 
     .toolbar {
@@ -161,6 +164,7 @@
     .card.status-實體出席 { border-left-color: var(--green); background: #f0fdf4; }
     .card.status-線上黑星星 { border-left-color: var(--star); background: #f3f4f6; }
     .card.status-請假 { border-left-color: var(--amber); background: #fffbeb; }
+    .card.status-公假 { border-left-color: var(--official); background: #f5f3ff; }
     .card-head {
       display: flex;
       justify-content: space-between;
@@ -183,8 +187,11 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 5px;
     }
+    body.show-online-btn .actions {
+      grid-template-columns: repeat(5, 1fr);
+    }
     @media (max-width: 360px) {
-      .actions {
+      .actions, body.show-online-btn .actions {
         grid-template-columns: repeat(2, 1fr);
       }
     }
@@ -199,10 +206,15 @@
       white-space: nowrap;
       text-align: center;
     }
+    /* 方案 B：平日隱藏「★ 線上」按鈕；颱風天可在 body 加上 show-online-btn 一鍵顯示 */
+    .btn-online { display: none; }
+    body.show-online-btn .btn-online { display: block; }
+
     .act-btn.active-will { background: var(--blue); color: #fff; border-color: var(--blue); }
     .act-btn.active-present { background: var(--green); color: #fff; border-color: var(--green); }
     .act-btn.active-star { background: var(--star); color: #fff; border-color: var(--star); }
     .act-btn.active-leave { background: var(--amber); color: #fff; border-color: var(--amber); }
+    .act-btn.active-official { background: var(--official); color: #fff; border-color: var(--official); }
 
     /* Modal */
     .modal-backdrop {
@@ -451,6 +463,10 @@
         <div class="stat-num" id="cntLeave">0</div>
         <div class="stat-lbl">請假</div>
       </div>
+      <div class="stat-box stat-official">
+        <div class="stat-num" id="cntOfficial">0</div>
+        <div class="stat-lbl">公假</div>
+      </div>
       <div class="stat-box stat-absent">
         <div class="stat-num" id="cntAbsent">0</div>
         <div class="stat-lbl">未到（不含未分班）</div>
@@ -677,13 +693,14 @@
     const fam = document.getElementById('familySelect').value;
     const baseList = state.members.filter(m => matchClassFilter(m.className, cls) && (!fam || m.family === fam));
 
-    let will = 0, present = 0, star = 0, leave = 0, absent = 0;
+    let will = 0, present = 0, star = 0, leave = 0, official = 0, absent = 0;
     baseList.forEach(m => {
       const s = state.records[m.name]?.status;
       if (s === '我會到') will++;
       else if (s === '實體出席') present++;
       else if (s === '線上黑星星') star++;
       else if (s === '請假') leave++;
+      else if (s === '公假') official++;
       else if (!isUnassignedClass(m.className)) absent++;
     });
 
@@ -691,6 +708,7 @@
     document.getElementById('cntPresent').textContent = present;
     document.getElementById('cntStar').textContent = star;
     document.getElementById('cntLeave').textContent = leave;
+    document.getElementById('cntOfficial').textContent = official;
     document.getElementById('cntAbsent').textContent = absent;
 
     const list = getFilteredMembers();
@@ -710,6 +728,7 @@
       let statusColor = '#b91c1c';
       if (st === '我會到') { statusLabel = '🙋 我會到'; statusColor = '#0284c7'; }
       else if (st === '線上黑星星') { statusLabel = '★ 線上出席'; statusColor = '#374151'; }
+      else if (st === '公假') { statusLabel = '公假'; statusColor = '#6d28d9'; }
       else if (st) { statusLabel = st; statusColor = '#374151'; }
 
       return `
@@ -731,10 +750,12 @@
               onclick="toggleStatus('${safeName}','${safeClass}','${safeFam}','我會到')">我會到</button>
             <button class="act-btn ${st === '實體出席' ? 'active-present' : ''}"
               onclick="toggleStatus('${safeName}','${safeClass}','${safeFam}','實體出席')">實體報到</button>
-            <button class="act-btn ${st === '線上黑星星' ? 'active-star' : ''}"
+            <button class="act-btn btn-online ${st === '線上黑星星' ? 'active-star' : ''}"
               onclick="toggleStatus('${safeName}','${safeClass}','${safeFam}','線上黑星星')">★ 線上</button>
             <button class="act-btn ${st === '請假' ? 'active-leave' : ''}"
               onclick="toggleStatus('${safeName}','${safeClass}','${safeFam}','請假')">請假</button>
+            <button class="act-btn ${st === '公假' ? 'active-official' : ''}"
+              onclick="toggleStatus('${safeName}','${safeClass}','${safeFam}','公假')">公假</button>
           </div>
         </div>`;
     }).join('');
