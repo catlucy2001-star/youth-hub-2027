@@ -46,7 +46,7 @@
       border-radius: 16px;
       box-shadow: 0 6px 0 var(--border-brown, #5A3A22);
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 18px;
@@ -78,6 +78,19 @@
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
+    .photo-preview {
+      margin-top: 8px;
+      max-width: 100%;
+      max-height: 200px;
+      border-radius: 10px;
+      border: 2px solid #5A3A22;
+      display: none;
+      object-fit: contain;
+      background: #F6EBD8;
+    }
+    .photo-preview.show {
+      display: block;
+    }
 
     /* 大型活動與日常小任務牆：電腦版左右並排，手機版上下堆疊 */
     .tasks-two-col {
@@ -105,28 +118,28 @@
       <h1 class="main-title">🏮 2027 青年渡眾目標 100 眾</h1>
       <div class="subtitle-ribbon">✨ 全體共創・點亮心燈主線任務 ✨</div>
     </header>
-    
-<p style="text-align: right; margin: 10px 4px 0; font-size: 0.92rem;">
-  <a href="guide.html" style="color: #8c4f2b; font-weight: bold; text-decoration: none;">
-    📖 新手指南｜組隊攻略 →
-  </a>
-</p>
-    
+
+    <p style="text-align: right; margin: 10px 4px 0; font-size: 0.92rem;">
+      <a href="guide.html" style="color: #8c4f2b; font-weight: bold; text-decoration: none;">
+        📖 新手指南｜組隊攻略 →
+      </a>
+    </p>
+
     <!-- 快捷跳轉入口區 -->
-<section class="pixel-card">
-  <div class="card-title">🚀 常用系統快捷入口</div>
-  <div class="grid-3">
-    <a href="mentor.html" class="btn-pixel btn-gold">
-      🧭 個人《修辦道程》軌跡查詢
-    </a>
-    <a href="https://catlucy2001-star.github.io/volunteer-checkin-2027/" target="_blank" rel="noopener" class="btn-pixel btn-green">
-      📋 志工時數與簽到系統
-    </a>
-    <a href="checkin2027.html" target="_blank" rel="noopener" class="btn-pixel btn-terracotta">
-      ✅ 2027 簽到報到系統
-    </a>
-  </div>
-</section>
+    <section class="pixel-card">
+      <div class="card-title">🚀 常用系統快捷入口</div>
+      <div class="grid-3">
+        <a href="mentor.html" class="btn-pixel btn-gold">
+          🧭 個人《修辦道程》軌跡查詢
+        </a>
+        <a href="https://catlucy2001-star.github.io/volunteer-checkin-2027/" target="_blank" rel="noopener" class="btn-pixel btn-green">
+          📋 志工時數與簽到系統
+        </a>
+        <a href="checkin2027.html" target="_blank" rel="noopener" class="btn-pixel btn-terracotta">
+          ✅ 2027 簽到報到系統
+        </a>
+      </div>
+    </section>
 
     <!-- 主線進度看板 -->
     <section class="pixel-card">
@@ -198,7 +211,7 @@
       </section>
     </div>
 
-    <!-- 大型活動 + 日常小任務牆（電腦版左右並排，手機版上下堆疊） -->
+    <!-- 大型活動 + 日常小任務牆 -->
     <div class="tasks-two-col">
       <!-- 分區 1：大活動傳送門（外部連結） -->
       <section class="pixel-card">
@@ -208,13 +221,18 @@
         </div>
       </section>
 
-      <!-- 分區 2：日常小任務牆（團練／打卡／報名＋幹部發布） -->
+      <!-- 分區 2：日常小任務牆（團練／打卡／報名＋幹部發布＋初一十五回報） -->
       <section class="pixel-card">
         <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <span>📌 日常修辦・小任務牆</span>
-          <button type="button" class="btn-pixel btn-gold" style="font-size:0.78rem;padding:5px 12px;" onclick="openPublishModal()">
-            ＋ 發布任務
-          </button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-pixel btn-green" style="font-size:0.78rem;padding:5px 12px;" onclick="openOfferingModal()">
+              🍎 初一十五／大典回報
+            </button>
+            <button type="button" class="btn-pixel btn-gold" style="font-size:0.78rem;padding:5px 12px;" onclick="openPublishModal()">
+              ＋ 發布任務
+            </button>
+          </div>
         </div>
         <div class="filter-row" id="dailyFilterRow">
           <button type="button" class="filter-chip active" data-filter="all" onclick="filterDailyTasks('all', this)">全部</button>
@@ -226,6 +244,60 @@
           <div class="empty-hint">載入日常小任務中...</div>
         </div>
       </section>
+    </div>
+  </div>
+
+  <!-- 【新增】四季大典／初一十五回報彈窗（對應 A~F 欄 + 合照上傳） -->
+  <div class="modal-backdrop" id="offeringModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;color:#5A3A22;">🍎 四季大典／初一十五回報</h3>
+        <button type="button" onclick="closeOfferingModal()" style="background:none;border:none;font-size:1.3rem;cursor:pointer;color:#5A3A22;">✕</button>
+      </div>
+      <p style="font-size:0.78rem;color:#7C5B3E;margin:0 0 12px 0;">
+        可由一位代表填寫並上傳合照；共同參與名單請以頓號「、」或逗號分隔，送出後將寫入「四季大典初一十五」分頁。
+      </p>
+
+      <form id="offeringForm" onsubmit="submitOfferingReport(event)">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>農曆／節日日期（B 欄，必填）</label>
+            <input type="text" id="offLunarDate" placeholder="例：農曆11/22、初一、清明大典" required />
+          </div>
+          <div class="form-group">
+            <label>任務項目（C 欄，必填）</label>
+            <select id="offTaskItem" required>
+              <option value="初一十五佛前獻供">初一十五佛前獻供</option>
+              <option value="虔心敬獻供果（買水果）">虔心敬獻供果（買水果）</option>
+              <option value="四季大典盛會護持">四季大典盛會護持</option>
+              <option value="擺供／善後服務">擺供／善後服務</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>執行代表人員（D 欄，必填）</label>
+          <input type="text" id="offExecutor" placeholder="請輸入代表姓名" required />
+        </div>
+
+        <div class="form-group">
+          <label>共同參與名單（E 欄，多人請用「、」分隔）</label>
+          <textarea id="offParticipants" rows="2" placeholder="例：王小明、陳小華、林美玲（若只有代表一人可留空）"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>合照上傳（F 欄，建議附上）</label>
+          <input type="file" id="offPhotoInput" accept="image/*" capture="environment" onchange="handleOfferingPhotoChange(event)" />
+          <img id="offPhotoPreview" class="photo-preview" alt="合照預覽" />
+        </div>
+
+        <div id="offMsg" style="font-size:0.84rem;margin-bottom:10px;min-height:18px;"></div>
+
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn-pixel btn-cream" onclick="closeOfferingModal()">取消</button>
+          <button type="submit" class="btn-pixel btn-green" id="offSubmitBtn">送出回報</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -325,10 +397,11 @@
   </nav>
 
   <script>
-    // 請將下方網址換成您實際部署的 Google Apps Script Web App 網址
     const API_URL = 'https://script.google.com/macros/s/AKfycbzRGqnHn0JW-h2MzsmgULY6cT1lS_7DzGVNtRkb-6p_Giys2sKoSEax9tl71qzg0vS_/exec';
 
     let allDailyTasks = [];
+    let offeringPhotoBase64 = '';
+    let offeringPhotoMimeType = 'image/jpeg';
 
     document.addEventListener('DOMContentLoaded', () => {
       loadMissionStats();
@@ -336,7 +409,6 @@
       loadTopSquads();
     });
 
-    // 0. 自動抓取「渡眾回報紀錄」統計
     async function loadMissionStats() {
       if (!API_URL || API_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL') return;
       try {
@@ -364,7 +436,6 @@
       }
     }
 
-    // 1. 取得開放中活動，並依 E 欄拆成「大活動」與「日常小任務牆」
     async function loadActivities() {
       const majorBox = document.getElementById('majorEventList');
       const dailyBox = document.getElementById('dailyTaskList');
@@ -400,9 +471,18 @@
     }
 
     function renderQuestCard(act) {
-      const btnHtml = act.url
-        ? `<a href="${act.url}" target="_blank" rel="noopener" class="btn-pixel btn-gold" style="font-size:0.82rem;padding:7px 14px;">前往報名</a>`
-        : `<a href="card.html" class="btn-pixel btn-cream" style="font-size:0.82rem;padding:7px 14px;">查看資格</a>`;
+      const combinedText = `${act.type || ''} ${act.name || ''}`;
+      const isOfferingTask = /初一|十五|獻供|大典|打卡|水果/.test(combinedText);
+
+      let btnHtml = '';
+      if (act.url) {
+        btnHtml = `<a href="${act.url}" target="_blank" rel="noopener" class="btn-pixel btn-gold" style="font-size:0.82rem;padding:7px 14px;">前往報名</a>`;
+      } else if (isOfferingTask) {
+        const safeName = String(act.name || '').replace(/'/g, "\\'");
+        btnHtml = `<button type="button" class="btn-pixel btn-green" style="font-size:0.82rem;padding:7px 14px;" onclick="openOfferingModal('${safeName}')">填寫回報</button>`;
+      } else {
+        btnHtml = `<a href="card.html" class="btn-pixel btn-cream" style="font-size:0.82rem;padding:7px 14px;">查看資格</a>`;
+      }
 
       return `
         <div class="quest-item">
@@ -441,7 +521,6 @@
         : '<div class="empty-hint">此分類目前尚無開放中的小任務。</div>';
     }
 
-    // 2. 取得小隊金庫排行榜前 4 名
     async function loadTopSquads() {
       const container = document.getElementById('topSquadList');
       if (!API_URL || API_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL') {
@@ -472,7 +551,115 @@
       }
     }
 
-    // 3. 幹部發布任務彈窗邏輯
+    // 四季大典／初一十五回報彈窗
+    function openOfferingModal(presetTitle) {
+      document.getElementById('offMsg').textContent = '';
+      if (presetTitle) {
+        const select = document.getElementById('offTaskItem');
+        const matchOpt = Array.from(select.options).find(o => presetTitle.includes(o.value) || o.value.includes(presetTitle));
+        if (matchOpt) select.value = matchOpt.value;
+      }
+      document.getElementById('offeringModal').classList.add('open');
+    }
+
+    function closeOfferingModal() {
+      document.getElementById('offeringModal').classList.remove('open');
+    }
+
+    function handleOfferingPhotoChange(event) {
+      const file = event.target.files && event.target.files[0];
+      const preview = document.getElementById('offPhotoPreview');
+      if (!file) {
+        offeringPhotoBase64 = '';
+        preview.classList.remove('show');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const maxDim = 1280;
+          let width = img.width;
+          let height = img.height;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          offeringPhotoBase64 = compressedDataUrl;
+          offeringPhotoMimeType = 'image/jpeg';
+          preview.src = compressedDataUrl;
+          preview.classList.add('show');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function submitOfferingReport(e) {
+      e.preventDefault();
+      const msgBox = document.getElementById('offMsg');
+      const btn = document.getElementById('offSubmitBtn');
+
+      const participantsRaw = document.getElementById('offParticipants').value || '';
+      const participants = participantsRaw
+        .split(/[、,，\n]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const payload = {
+        action: 'submitDailyOffering',
+        lunarDate: document.getElementById('offLunarDate').value.trim(),
+        taskItem: document.getElementById('offTaskItem').value,
+        executor: document.getElementById('offExecutor').value.trim(),
+        participants: participants,
+        photoBase64: offeringPhotoBase64,
+        photoMimeType: offeringPhotoMimeType
+      };
+
+      btn.disabled = true;
+      btn.textContent = '上傳回報中...';
+      msgBox.style.color = '#5A3A22';
+      msgBox.textContent = '正在上傳合照並寫入試算表...';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json.status === 'ok') {
+          msgBox.style.color = '#15803D';
+          msgBox.textContent = json.message || '回報已登記！';
+          document.getElementById('offeringForm').reset();
+          offeringPhotoBase64 = '';
+          document.getElementById('offPhotoPreview').classList.remove('show');
+          setTimeout(() => closeOfferingModal(), 1200);
+        } else {
+          msgBox.style.color = '#B91C1C';
+          msgBox.textContent = json.message || '回報失敗，請稍後再試。';
+        }
+      } catch (err) {
+        msgBox.style.color = '#B91C1C';
+        msgBox.textContent = '連線失敗，請確認 Apps Script 已重新部署。';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '送出回報';
+      }
+    }
+
+    // 幹部發布任務彈窗邏輯
     function openPublishModal() {
       document.getElementById('pubMsg').textContent = '';
       document.getElementById('publishModal').classList.add('open');
