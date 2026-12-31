@@ -9,18 +9,18 @@
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-sky: #f5ebd6;       /* 暖米羊皮紙底 */
-      --wood-dark: #4a2e1b;    /* 深木邊框 */
-      --wood-mid: #7c4d2b;     /* 中木框 */
-      --card: #fffdf7;         /* 溫暖奶油白卡片 */
-      --card-inner: #fdf0d5;   /* 內層任務框 */
-      --primary: #3b7a57;      /* 溫潤道院翠綠 */
+      --bg-sky: #f5ebd6;
+      --wood-dark: #4a2e1b;
+      --wood-mid: #7c4d2b;
+      --card: #fffdf7;
+      --card-inner: #fdf0d5;
+      --primary: #3b7a57;
       --primary-dark: #28563c;
-      --seal: #b83b32;         /* 溫潤燈籠紅 */
-      --gold: #e8a848;         /* 卷軸金橘 */
+      --seal: #b83b32;
+      --gold: #e8a848;
       --gold-dark: #b87314;
       --gold-light: #fef3c7;
-      --terracotta: #c86d44;   /* 暖磚紅書脊 */
+      --terracotta: #c86d44;
       --text: #3b2314;
       --muted: #6e4f3a;
       --shadow: 4px 4px 0px #4a2e1b;
@@ -235,7 +235,7 @@
       border-top: 1px dashed #d9cbb2;
     }
 
-    /* 學修進度（經典背誦書架 & 禮節 5 階階梯） */
+    /* 學修進度 */
     .study-stack {
       display: flex;
       flex-direction: column;
@@ -256,85 +256,93 @@
       margin-bottom: 8px;
     }
 
-    /* A. 經典背誦：書架點亮牆 */
-    /* ===== 方案 A：4 層藏經閣書架 ===== */
-.bookshelf-tier {
-  margin-bottom: 12px;
-}
-.bookshelf-tier:last-of-type {
-  margin-bottom: 8px;
-}
-.tier-label {
-  font-size: 0.78rem;
-  font-weight: 900;
-  color: var(--wood-mid);
-  margin-bottom: 5px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.bookshelf-wall {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 5px;
-  padding: 10px 8px 8px;
-  background: #fffdf7;
-  border: 2px solid var(--wood-dark);
-  border-bottom: 7px solid var(--wood-dark);
-  border-radius: 6px 6px 3px 3px;
-}
-.book-spine {
-  writing-mode: vertical-rl;
-  text-orientation: upright;
-  letter-spacing: 1px;
-  font-size: 0.68rem;
-  font-weight: 800;
-  padding: 6px 4px;
-  min-height: 76px;
-  border-radius: 3px 3px 2px 2px;
-  border: 1.5px dashed rgba(74, 46, 27, 0.35);
-  background: #f5ebd6;
-  color: var(--muted);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1.1;
-}
-.book-spine.lit {
-  border-style: solid;
-  border-color: var(--wood-dark);
-  background: linear-gradient(180deg, #d97a50 0%, var(--terracotta) 100%);
-  color: #fff9f0;
-  box-shadow: 0 2px 0 var(--wood-dark);
-}
-.book-spine.lit-gold {
-  border-style: solid;
-  border-color: var(--wood-dark);
-  background: linear-gradient(180deg, #f8d47c 0%, var(--gold) 100%);
-  color: var(--wood-dark);
-  box-shadow: 0 2px 0 var(--wood-dark);
-}
+    /* 右上角「電子讀經護照 →」按鈕 */
+    .progress-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .progress-card-head strong {
+      margin-bottom: 0;
+    }
+    .mini-passport-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #fffdf7;
+      background: var(--primary);
+      border: 2px solid var(--wood-dark);
+      border-radius: 6px;
+      box-shadow: 2px 2px 0 var(--wood-dark);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .mini-passport-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* A. 經典背誦：4 層藏經閣書架 */
+    .bookshelf-tier {
+      margin-bottom: 12px;
+    }
+    .bookshelf-tier:last-of-type {
+      margin-bottom: 8px;
+    }
+    .tier-label {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--wood-mid);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .bookshelf-wall {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 5px;
+      padding: 10px 8px 8px;
+      background: #fffdf7;
+      border: 2px solid var(--wood-dark);
+      border-bottom: 7px solid var(--wood-dark);
+      border-radius: 6px 6px 3px 3px;
+    }
+    .book-spine {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      letter-spacing: 1px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 6px 4px;
+      min-height: 76px;
+      border-radius: 3px 3px 2px 2px;
+      border: 1.5px dashed rgba(74, 46, 27, 0.35);
+      background: #f5ebd6;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+    }
     .book-spine.lit {
       border-style: solid;
       border-color: var(--wood-dark);
       background: linear-gradient(180deg, #d97a50 0%, var(--terracotta) 100%);
       color: #fff9f0;
-      box-shadow: 0 3px 0 var(--wood-dark);
+      box-shadow: 0 2px 0 var(--wood-dark);
     }
     .book-spine.lit-gold {
       border-style: solid;
       border-color: var(--wood-dark);
       background: linear-gradient(180deg, #f8d47c 0%, var(--gold) 100%);
       color: var(--wood-dark);
-      box-shadow: 0 3px 0 var(--wood-dark);
-    }
-    .passport-link {
-      display: inline-block;
-      font-size: 0.86rem;
-      font-weight: 900;
-      color: var(--primary-dark);
-      text-decoration: underline;
+      box-shadow: 0 2px 0 var(--wood-dark);
     }
 
     /* B. 禮節學習進度：5 階成長階梯 */
@@ -380,34 +388,22 @@
       margin-bottom: 3px;
     }
     @media (max-width: 520px) {
-  .etiquette-stairs {
-    grid-template-columns: 1fr;
-    gap: 6px;
-    align-items: start;
-  }
-  .stair-step[data-level] {
-    min-height: 42px;
-    flex-direction: row;
-    justify-content: space-between;
-    padding: 8px 12px;
-  }
-  .stair-step[data-level="1"] { width: 52%; }
-  .stair-step[data-level="2"] { width: 64%; }
-  .stair-step[data-level="3"] { width: 76%; }
-  .stair-step[data-level="4"] { width: 88%; }
-  .stair-step[data-level="5"] { width: 100%; }
-  .stair-badge {
-    margin-bottom: 0;
-    order: 2;
-  }
-}
+      .etiquette-stairs {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        align-items: start;
       }
       .stair-step[data-level] {
-        min-height: 44px;
+        min-height: 42px;
         flex-direction: row;
         justify-content: space-between;
         padding: 8px 12px;
       }
+      .stair-step[data-level="1"] { width: 52%; }
+      .stair-step[data-level="2"] { width: 64%; }
+      .stair-step[data-level="3"] { width: 76%; }
+      .stair-step[data-level="4"] { width: 88%; }
+      .stair-step[data-level="5"] { width: 100%; }
       .stair-badge {
         margin-bottom: 0;
         order: 2;
@@ -583,15 +579,15 @@
       <div class="track-title">📚 學修進度（經典背誦・禮節）</div>
       <div class="study-stack">
         <div class="progress-card">
-  <div class="progress-card-head">
-    <strong>📖 經典背誦進度（書架點亮牆）</strong>
-    <a href="https://catlucy2001-star.github.io/dujing-hub/passport.html" target="_blank" rel="noopener" class="mini-passport-btn">
-      電子讀經護照 →
-    </a>
-  </div>
-  <div class="bookshelf-wall" id="bookshelfWall"></div>
-  <div id="mClassics">尚無紀錄（持續累積中）</div>
-</div>
+          <div class="progress-card-head">
+            <strong>📖 經典背誦進度（書架點亮牆）</strong>
+            <a href="https://catlucy2001-star.github.io/dujing-hub/passport.html" target="_blank" rel="noopener" class="mini-passport-btn">
+              電子讀經護照 →
+            </a>
+          </div>
+          <div class="bookshelf-wall" id="bookshelfWall"></div>
+          <div id="mClassics"></div>
+        </div>
 
         <div class="progress-card">
           <strong>🙏 禮節學習進度（5 階成長階梯）</strong>
@@ -644,8 +640,73 @@
 
     // 禮節 5 階清單
     const ETIQUETTE_STEPS = ["參辭駕禮", "每日燒香禮", "請壇禮", "辦道禮", "開壇禮"];
-    // 經典書架預設書脊清單
-    const CLASSIC_BOOKS = ["心經", "大學", "中庸", "道德經", "論語", "金剛經"];
+
+    // 方案 A：4 層藏經閣（43 本經典＋簡稱自動比對）
+    const CLASSIC_TIERS = [
+      {
+        title: "第一層｜基礎與五部經典",
+        books: [
+          { label: "禮運大同篇", keys: ["禮運大同篇", "禮運大同", "五部經典"] },
+          { label: "道之宗旨", keys: ["道之宗旨", "一貫道宗旨", "五部經典"] },
+          { label: "心經", keys: ["心經", "五部經典"] },
+          { label: "太上清靜經", keys: ["太上清靜經", "清靜經", "五部經典"] },
+          { label: "彌勒救苦真經", keys: ["彌勒救苦真經", "救苦經", "五部經典"] }
+        ]
+      },
+      {
+        title: "第二層｜蒙學與修身",
+        books: [
+          { label: "弟子規", keys: ["弟子規"] },
+          { label: "百孝經", keys: ["百孝經"] },
+          { label: "三字經", keys: ["三字經"] },
+          { label: "朱子治家格言", keys: ["朱子治家格言", "治家格言"] },
+          { label: "千字文", keys: ["千字文"] },
+          { label: "孝經(上)", keys: ["孝經（上）", "孝經(上)"] },
+          { label: "孝經(下)", keys: ["孝經（下)", "孝經（下）", "孝經(下)"] },
+          { label: "唐詩(五言)", keys: ["唐詩(五言)", "唐詩五言"] },
+          { label: "唐詩(七言)", keys: ["唐詩(七言)", "唐詩七言"] },
+          { label: "諸葛亮誡子書", keys: ["諸葛亮誡子書", "誡子書"] },
+          { label: "正氣歌", keys: ["正氣歌"] },
+          { label: "太上感應篇", keys: ["太上感應篇", "感應篇"] },
+          { label: "百家姓", keys: ["百家姓"] },
+          { label: "二十四孝", keys: ["二十四孝"] },
+          { label: "常禮舉要", keys: ["常禮舉要"] }
+        ]
+      },
+      {
+        title: "第三層｜四書與大部經典",
+        books: [
+          { label: "大學(全)", keys: ["大學(全)", "大學"] },
+          { label: "中庸(上)", keys: ["中庸 （上）", "中庸(上)", "中庸（上）"] },
+          { label: "中庸(下)", keys: ["中庸（下)", "中庸(下)", "中庸（下）"] },
+          { label: "論語(上)", keys: ["論語（上）", "論語(上)"] },
+          { label: "論語(中)", keys: ["論語（中）", "論語(中)"] },
+          { label: "論語(下)", keys: ["論語（下）", "論語(下)"] },
+          { label: "孟子(上)", keys: ["孟子 （上）", "孟子(上)", "孟子（上）"] },
+          { label: "孟子(中)", keys: ["孟子 （中）", "孟子(中)", "孟子（中）"] },
+          { label: "孟子(下)", keys: ["孟子 （下）", "孟子(下)", "孟子（下）"] },
+          { label: "道德經(上)", keys: ["道德經(上)", "道德經（上）"] },
+          { label: "道德經(中)", keys: ["道德經(中)", "道德經（中）"] },
+          { label: "道德經(下)", keys: ["道德經(下)", "道德經（下）"] },
+          { label: "六祖壇經(上)", keys: ["六祖壇經(上)", "六祖壇經（上）"] },
+          { label: "六祖壇經(中)", keys: ["六祖壇經(中)", "六祖壇經（中）"] },
+          { label: "六祖壇經(下)", keys: ["六祖壇經(下)", "六祖壇經（下）"] },
+          { label: "金剛經(上)", keys: ["金剛經(上)", "金剛經（上）"] },
+          { label: "金剛經(下)", keys: ["金剛經(下)", "金剛經（下）"] }
+        ]
+      },
+      {
+        title: "第四層｜佛規與禮節",
+        books: [
+          { label: "十五條佛規", keys: ["十五條佛規"] },
+          { label: "請壇經", keys: ["請壇經"] },
+          { label: "求道與引保愿文", keys: ["求道與引保愿文", "引保愿文"] },
+          { label: "求道表文", keys: ["求道表文"] },
+          { label: "辦事員精神守則", keys: ["辦事員精神守則"] },
+          { label: "每日燒香禮", keys: ["每日燒香禮"] }
+        ]
+      }
+    ];
 
     function calculateNextTarget(curClass, minor, duty) {
       const cls = (curClass || '').trim();
@@ -689,29 +750,51 @@
       }).join('');
     }
 
-    // 繪製經典背誦：書架點亮牆
+    // 繪製經典背誦：4 層藏經閣書架（不再重複印出 AA 欄長文字）
     function renderBookshelf(rawText) {
       const wall = document.getElementById('bookshelfWall');
       const linkBox = document.getElementById('mClassics');
       if (!wall || !linkBox) return;
       const text = (rawText || '').trim();
+      const isUrl = text.startsWith('http');
 
-      // 若欄位是讀經電子護照網址，顯示書架視覺＋連結
-      if (text.startsWith('http')) {
-        wall.innerHTML = CLASSIC_BOOKS.map((book, idx) => {
-          return `<div class="book-spine ${idx < 3 ? (idx === 1 ? 'lit-gold' : 'lit') : ''}">${book}</div>`;
+      let litCount = 0;
+      let totalCount = 0;
+
+      wall.style.display = 'block';
+      wall.style.border = 'none';
+      wall.style.padding = '0';
+      wall.style.background = 'transparent';
+
+      wall.innerHTML = CLASSIC_TIERS.map((tier) => {
+        let tierLit = 0;
+        const spinesHtml = tier.books.map((book, idx) => {
+          totalCount++;
+          const done = !isUrl && text && book.keys.some(k => text.includes(k));
+          if (done) {
+            litCount++;
+            tierLit++;
+          }
+          const cls = done ? (idx % 2 === 1 ? 'lit-gold' : 'lit') : '';
+          return `<div class="book-spine ${cls}" title="${book.label}">${book.label}</div>`;
         }).join('');
-        linkBox.innerHTML = `<a href="${text}" target="_blank" rel="noopener" class="passport-link">前往讀經電子護照查詢 →</a>`;
-        return;
-      }
 
-      // 若欄位改填經名文字（如：心經｜大學｜中庸），自動點亮對應書脊
-      wall.innerHTML = CLASSIC_BOOKS.map((book, idx) => {
-        const done = text && text.includes(book);
-        const cls = done ? (idx % 2 === 1 ? 'lit-gold' : 'lit') : '';
-        return `<div class="book-spine ${cls}">${book}</div>`;
+        return `
+          <div class="bookshelf-tier">
+            <div class="tier-label">
+              <span>${tier.title}</span>
+              <span>${tierLit} / ${tier.books.length}</span>
+            </div>
+            <div class="bookshelf-wall">${spinesHtml}</div>
+          </div>
+        `;
       }).join('');
-      linkBox.textContent = text || '尚無紀錄（持續累積中）';
+
+      if (isUrl) {
+        linkBox.innerHTML = '';
+      } else {
+        linkBox.innerHTML = `<div style="font-size:0.84rem;font-weight:700;color:var(--wood-dark);text-align:right;margin-top:4px;">已點亮：${litCount} / ${totalCount} 本</div>`;
+      }
     }
 
     // 將歷年修辦足跡文字拆成左側紅條時間軸清單
@@ -724,28 +807,6 @@
       }
       const items = text.split(/[｜\|→\n]+/).map(s => s.trim()).filter(Boolean);
       container.innerHTML = items.map(item => `<div class="timeline-item">${item}</div>`).join('');
-    }
-
-    // 同步向志工時數系統抓取衛福部時數
-    async function fetchVolunteerHours(name, baseHours) {
-      const hoursEl = document.getElementById('mHours');
-      const noteEl = document.getElementById('mHoursNote');
-      hoursEl.textContent = baseHours || 0;
-      noteEl.textContent = "同步自志工系統中...";
-
-      try {
-        const res = await fetch(`${VOLUNTEER_API_URL}?action=search&name=${encodeURIComponent(name)}`);
-        const json = await res.json();
-        const mohwHours = Number(json.mohwHours || json.totalHours || json.hours || (json.data && (json.data.mohwHours || json.data.totalHours || json.data.hours)) || 0);
-        if (mohwHours > 0) {
-          hoursEl.textContent = mohwHours + (baseHours ? baseHours : 0);
-          noteEl.textContent = `同步自志工系統（衛福部 ${mohwHours}h）`;
-        } else {
-          noteEl.textContent = "同步自志工系統";
-        }
-      } catch (e) {
-        noteEl.textContent = "同步自志工系統";
-      }
     }
 
     async function handleSearch() {
