@@ -261,11 +261,11 @@
       <form id="offeringForm" onsubmit="submitOfferingReport(event)">
         <div class="form-row-2">
           <div class="form-group">
-            <label>農曆／節日日期（B 欄，必填）</label>
+            <label>農曆／節日日期（必填）</label>
             <input type="text" id="offLunarDate" placeholder="例：農曆11/22、初一、清明大典" required />
           </div>
           <div class="form-group">
-            <label>任務項目（C 欄，必填）</label>
+            <label>任務項目（必填）</label>
             <select id="offTaskItem" required>
               <option value="初一十五佛前獻供">初一十五佛前獻供</option>
               <option value="虔心敬獻供果（買水果）">虔心敬獻供果（買水果）</option>
@@ -276,17 +276,17 @@
         </div>
 
         <div class="form-group">
-          <label>執行代表人員（D 欄，必填）</label>
+          <label>執行代表人員（必填）</label>
           <input type="text" id="offExecutor" placeholder="請輸入代表姓名" required />
         </div>
 
         <div class="form-group">
-          <label>共同參與名單（E 欄，多人請用「、」分隔）</label>
+          <label>共同參與名單（多人請用「、」分隔）</label>
           <textarea id="offParticipants" rows="2" placeholder="例：王小明、陳小華、林美玲（若只有代表一人可留空）"></textarea>
         </div>
 
         <div class="form-group">
-          <label>合照上傳（F 欄，建議附上）</label>
+          <label>合照上傳（建議附上）</label>
           <input type="file" id="offPhotoInput" accept="image/*" capture="environment" onchange="handleOfferingPhotoChange(event)" />
           <img id="offPhotoPreview" class="photo-preview" alt="合照預覽" />
         </div>
