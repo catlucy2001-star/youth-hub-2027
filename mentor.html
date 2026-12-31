@@ -257,34 +257,64 @@
     }
 
     /* A. 經典背誦：書架點亮牆 */
-    .bookshelf-wall {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      gap: 8px;
-      padding: 14px 12px 10px;
-      background: #fffdf7;
-      border: 2px solid var(--wood-dark);
-      border-bottom: 8px solid var(--wood-dark);
-      border-radius: 8px 8px 4px 4px;
-      margin-bottom: 10px;
-    }
-    .book-spine {
-      writing-mode: vertical-rl;
-      text-orientation: upright;
-      letter-spacing: 2px;
-      font-size: 0.8rem;
-      font-weight: 900;
-      padding: 10px 7px;
-      min-height: 88px;
-      border-radius: 4px 4px 2px 2px;
-      border: 2px dashed rgba(74, 46, 27, 0.35);
-      background: #f5ebd6;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    /* ===== 方案 A：4 層藏經閣書架 ===== */
+.bookshelf-tier {
+  margin-bottom: 12px;
+}
+.bookshelf-tier:last-of-type {
+  margin-bottom: 8px;
+}
+.tier-label {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--wood-mid);
+  margin-bottom: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.bookshelf-wall {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 5px;
+  padding: 10px 8px 8px;
+  background: #fffdf7;
+  border: 2px solid var(--wood-dark);
+  border-bottom: 7px solid var(--wood-dark);
+  border-radius: 6px 6px 3px 3px;
+}
+.book-spine {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 1px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 6px 4px;
+  min-height: 76px;
+  border-radius: 3px 3px 2px 2px;
+  border: 1.5px dashed rgba(74, 46, 27, 0.35);
+  background: #f5ebd6;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+}
+.book-spine.lit {
+  border-style: solid;
+  border-color: var(--wood-dark);
+  background: linear-gradient(180deg, #d97a50 0%, var(--terracotta) 100%);
+  color: #fff9f0;
+  box-shadow: 0 2px 0 var(--wood-dark);
+}
+.book-spine.lit-gold {
+  border-style: solid;
+  border-color: var(--wood-dark);
+  background: linear-gradient(180deg, #f8d47c 0%, var(--gold) 100%);
+  color: var(--wood-dark);
+  box-shadow: 0 2px 0 var(--wood-dark);
+}
     .book-spine.lit {
       border-style: solid;
       border-color: var(--wood-dark);
