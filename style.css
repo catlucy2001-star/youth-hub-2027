@@ -325,3 +325,13 @@ body {
   font-size: 0.85rem;
   padding: 18px 8px;
 }
+.btn-pixel.btn-terracotta {
+  background-color: #C86D44;
+  color: #FFF9F0;
+  border-color: #4A2714;
+  box-shadow: 0 4px 0 #4A2714;
+}
+
+.btn-pixel.btn-terracotta:hover {
+  background-color: #B55D36;
+}
