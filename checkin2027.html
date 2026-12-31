@@ -206,6 +206,57 @@
       white-space: nowrap;
       text-align: center;
     }
+    /* 表頭下方可摺疊使用說明 */
+    .guide-details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+    .guide-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #fffafa;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    .guide-summary::-webkit-details-marker { display: none; }
+    .guide-summary::after {
+      content: "展開說明 ▾";
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .guide-details[open] .guide-summary::after {
+      content: "收合說明 ▴";
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      padding: 12px 16px 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+    .guide-box h3 {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .guide-box ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #374151;
+    }
     /* 方案 B：平日隱藏「★ 線上」按鈕；颱風天可在 body 加上 show-online-btn 一鍵顯示 */
     .btn-online { display: none; }
     body.show-online-btn .btn-online { display: block; }
