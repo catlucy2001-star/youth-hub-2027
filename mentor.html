@@ -20,6 +20,7 @@
       --gold: #e8a848;         /* 卷軸金橘 */
       --gold-dark: #b87314;
       --gold-light: #fef3c7;
+      --terracotta: #c86d44;   /* 暖磚紅書脊 */
       --text: #3b2314;
       --muted: #6e4f3a;
       --shadow: 4px 4px 0px #4a2e1b;
@@ -234,32 +235,135 @@
       border-top: 1px dashed #d9cbb2;
     }
 
-    /* 經典背誦與禮節進度 */
-    .progress-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    /* 學修進度（經典背誦書架 & 禮節 5 階階梯） */
+    .study-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
       margin-top: 6px;
-    }
-    @media (max-width: 480px) {
-      .progress-grid { grid-template-columns: 1fr; }
     }
     .progress-card {
       background: #fdf6e7;
       border: 2px solid var(--wood-dark);
-      border-radius: 6px;
-      padding: 10px 12px;
+      border-radius: 8px;
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
     }
     .progress-card strong {
       display: block;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: #7c2d12;
-      margin-bottom: 4px;
+      margin-bottom: 8px;
     }
-    .progress-card span {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text);
+
+    /* A. 經典背誦：書架點亮牆 */
+    .bookshelf-wall {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 14px 12px 10px;
+      background: #fffdf7;
+      border: 2px solid var(--wood-dark);
+      border-bottom: 8px solid var(--wood-dark);
+      border-radius: 8px 8px 4px 4px;
+      margin-bottom: 10px;
+    }
+    .book-spine {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      letter-spacing: 2px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 10px 7px;
+      min-height: 88px;
+      border-radius: 4px 4px 2px 2px;
+      border: 2px dashed rgba(74, 46, 27, 0.35);
+      background: #f5ebd6;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .book-spine.lit {
+      border-style: solid;
+      border-color: var(--wood-dark);
+      background: linear-gradient(180deg, #d97a50 0%, var(--terracotta) 100%);
+      color: #fff9f0;
+      box-shadow: 0 3px 0 var(--wood-dark);
+    }
+    .book-spine.lit-gold {
+      border-style: solid;
+      border-color: var(--wood-dark);
+      background: linear-gradient(180deg, #f8d47c 0%, var(--gold) 100%);
+      color: var(--wood-dark);
+      box-shadow: 0 3px 0 var(--wood-dark);
+    }
+    .passport-link {
+      display: inline-block;
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    /* B. 禮節學習進度：5 階成長階梯 */
+    .etiquette-stairs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      align-items: end;
+      padding: 16px 10px 10px;
+      background: #fffdf7;
+      border: 2px solid var(--wood-dark);
+      border-radius: 8px;
+    }
+    .stair-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 4px;
+      border-radius: 6px 6px 3px 3px;
+      border: 2px dashed rgba(74, 46, 27, 0.35);
+      background: #f5ebd6;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+    .stair-step[data-level="1"] { min-height: 56px; }
+    .stair-step[data-level="2"] { min-height: 76px; }
+    .stair-step[data-level="3"] { min-height: 96px; }
+    .stair-step[data-level="4"] { min-height: 116px; }
+    .stair-step[data-level="5"] { min-height: 136px; }
+    .stair-step.done {
+      border-style: solid;
+      border-color: var(--wood-dark);
+      background: linear-gradient(180deg, #f8d47c 0%, var(--gold) 100%);
+      color: var(--wood-dark);
+      box-shadow: 0 3px 0 var(--wood-dark);
+    }
+    .stair-badge {
+      font-size: 0.9rem;
+      margin-bottom: 3px;
+    }
+    @media (max-width: 520px) {
+      .etiquette-stairs {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+      }
+      .stair-step[data-level] {
+        min-height: 44px;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 8px 12px;
+      }
+      .stair-badge {
+        margin-bottom: 0;
+        order: 2;
+      }
     }
 
     /* 統計雙格 */
@@ -313,7 +417,7 @@
       position: relative;
       margin: 10px 0 4px 6px;
       padding-left: 20px;
-      border-left: 4px solid var(--seal); /* 左側直線紅條 */
+      border-left: 4px solid var(--seal);
     }
     .timeline-item {
       position: relative;
@@ -338,7 +442,7 @@
       border: 3px solid var(--seal);
     }
     .timeline-item:last-child::before {
-      background: var(--seal); /* 最新一筆實心紅點 */
+      background: var(--seal);
     }
 
     .hidden { display: none; }
@@ -371,7 +475,7 @@
   </style>
 </head>
 <body>
-  <!-- 舊版主視覺橫幅（已移至最上方，完整比例顯示不裁切） -->
+  <!-- 舊版主視覺橫幅 -->
   <div class="top-banner-wrap">
     <div class="top-banner-box">
       <img src="banner-old.jpeg" alt="修辦道程圖" onerror="this.parentElement.parentElement.style.display='none';" />
@@ -384,7 +488,7 @@
   </header>
 
   <div class="container">
-    <!-- 查詢區（所有人皆可查詢，免密碼） -->
+    <!-- 查詢區 -->
     <div class="card">
       <h2><span class="pixel-font">🔍 查詢個人修辦道程軌跡</span></h2>
       <div class="row">
@@ -427,16 +531,18 @@
         </div>
       </div>
 
-      <!-- 二、經典背誦與禮節進度 -->
+      <!-- 二、學修進度：經典背誦書架點亮牆 + 禮節 5 階成長階梯 -->
       <div class="track-title">📚 學修進度（經典背誦・禮節）</div>
-      <div class="progress-grid">
+      <div class="study-stack">
         <div class="progress-card">
-          <strong>📖 經典背誦進度</strong>
-          <span id="mClassics">尚無紀錄（持續累積中）</span>
+          <strong>📖 經典背誦進度（書架點亮牆）</strong>
+          <div class="bookshelf-wall" id="bookshelfWall"></div>
+          <div id="mClassics">尚無紀錄（持續累積中）</div>
         </div>
+
         <div class="progress-card">
-          <strong>🙏 禮節學習進度</strong>
-          <span id="mEtiquette">尚無紀錄（持續學習中）</span>
+          <strong>🙏 禮節學習進度（5 階成長階梯）</strong>
+          <div class="etiquette-stairs" id="etiquetteStairs"></div>
         </div>
       </div>
 
@@ -465,7 +571,7 @@
         <div id="mTarget"></div>
       </div>
 
-      <!-- 五、歷年修辦足跡（左側直線紅條時間軸） -->
+      <!-- 五、歷年修辦足跡 -->
       <div class="timeline-box">
         <div class="track-title" style="margin:0;">📜 歷年修辦足跡（成長軌跡）</div>
         <div id="mTimeline" class="timeline-list">
@@ -482,6 +588,11 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzRGqnHn0JW-h2MzsmgULY6cT1lS_7DzGVNtRkb-6p_Giys2sKoSEax9tl71qzg0vS_/exec";
     const VOLUNTEER_API_URL = "https://script.google.com/macros/s/AKfycbzeEgJHFJUPLGV8LwRAJYbvDtzsU_XkQw8HfnnwYON3udNbNPUz5v92MtzX9dNLS6dW8w/exec";
+
+    // 禮節 5 階清單
+    const ETIQUETTE_STEPS = ["參辭駕禮", "每日燒香禮", "請壇禮", "辦道禮", "開壇禮"];
+    // 經典書架預設書脊清單
+    const CLASSIC_BOOKS = ["心經", "大學", "中庸", "道德經", "論語", "金剛經"];
 
     function calculateNextTarget(curClass, minor, duty) {
       const cls = (curClass || '').trim();
@@ -509,6 +620,47 @@
       return "💫 依序進修班程、累積經典背誦與禮節學習、發心投入十組行功實務。";
     }
 
+    // 繪製禮節 5 階成長階梯（自動連動試算表 AB 欄文字）
+    function renderEtiquetteStairs(rawText) {
+      const container = document.getElementById('etiquetteStairs');
+      if (!container) return;
+      const text = (rawText || '').trim();
+      container.innerHTML = ETIQUETTE_STEPS.map((step, idx) => {
+        const done = text.includes(step);
+        return `
+          <div class="stair-step ${done ? 'done' : ''}" data-level="${idx + 1}">
+            <span class="stair-badge">${done ? '✅' : '🔒'}</span>
+            <span>${step}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 繪製經典背誦：書架點亮牆
+    function renderBookshelf(rawText) {
+      const wall = document.getElementById('bookshelfWall');
+      const linkBox = document.getElementById('mClassics');
+      if (!wall || !linkBox) return;
+      const text = (rawText || '').trim();
+
+      // 若欄位是讀經電子護照網址，顯示書架視覺＋連結
+      if (text.startsWith('http')) {
+        wall.innerHTML = CLASSIC_BOOKS.map((book, idx) => {
+          return `<div class="book-spine ${idx < 3 ? (idx === 1 ? 'lit-gold' : 'lit') : ''}">${book}</div>`;
+        }).join('');
+        linkBox.innerHTML = `<a href="${text}" target="_blank" rel="noopener" class="passport-link">前往讀經電子護照查詢 →</a>`;
+        return;
+      }
+
+      // 若欄位改填經名文字（如：心經｜大學｜中庸），自動點亮對應書脊
+      wall.innerHTML = CLASSIC_BOOKS.map((book, idx) => {
+        const done = text && text.includes(book);
+        const cls = done ? (idx % 2 === 1 ? 'lit-gold' : 'lit') : '';
+        return `<div class="book-spine ${cls}">${book}</div>`;
+      }).join('');
+      linkBox.textContent = text || '尚無紀錄（持續累積中）';
+    }
+
     // 將歷年修辦足跡文字拆成左側紅條時間軸清單
     function renderTimeline(rawText) {
       const container = document.getElementById('mTimeline');
@@ -517,7 +669,6 @@
         container.innerHTML = '<div class="timeline-item">尚無紀錄</div>';
         return;
       }
-      // 依 ｜、→、換行符號拆分
       const items = text.split(/[｜\|→\n]+/).map(s => s.trim()).filter(Boolean);
       container.innerHTML = items.map(item => `<div class="timeline-item">${item}</div>`).join('');
     }
@@ -579,16 +730,10 @@
         document.getElementById('mMinor').textContent = `進階副修：${m.minorClass || '尚無紀錄'}`;
         document.getElementById('mGroups').textContent = m.tenGroups || '尚未參與十組';
 
-        // 經典背誦與禮節
-        const classicsEl = document.getElementById('mClassics');
-        const classicsVal = (m.classics || '').trim();
-        if (classicsVal.startsWith('http')) {
-          classicsEl.innerHTML = `<a href="${classicsVal}" target="_blank" style="color:var(--primary-dark);font-weight:900;text-decoration:underline;">前往讀經電子護照查詢 →</a>`;
-        } else {
-          classicsEl.textContent = classicsVal || '尚無紀錄（持續累積中）';
-        }
-        document.getElementById('mEtiquette').textContent = m.etiquette || '尚無紀錄（持續學習中）';
-        
+        // 經典背誦書架點亮牆 & 禮節 5 階成長階梯
+        renderBookshelf(m.classics || '');
+        renderEtiquetteStairs(m.etiquette || '');
+
         // 雙年志工時數對比
         document.getElementById('mHours2026').textContent = m.hours2026 || 0;
         document.getElementById('mHours2027').textContent = m.hours2027 || 0;
@@ -602,9 +747,6 @@
         renderTimeline(m.fullFootprint || m.footprint2026 || '尚無紀錄');
 
         card.classList.remove('hidden');
-
-        // 非同步抓取衛福部志工時數
-        // fetchVolunteerHours(m.name, Number(m.hours2027) || 0);
       } catch (e) {
         msg.innerHTML = '<div class="status-msg status-err">連線失敗，請稍後再試。</div>';
       }
