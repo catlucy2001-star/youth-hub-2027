@@ -768,6 +768,10 @@
     const nextStatus = current === targetStatus ? '取消' : targetStatus;
     const prevRecord = state.records[name];
 
+    if (nextStatus === '公假') {
+      alert(`【公假提醒】${name}（${className}）\n公假人員請務必向點傳師報告核備。`);
+    }
+
     if (nextStatus === '取消') delete state.records[name];
     else state.records[name] = { status: nextStatus, note: '' };
     renderList();
