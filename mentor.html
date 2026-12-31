@@ -380,9 +380,27 @@
       margin-bottom: 3px;
     }
     @media (max-width: 520px) {
-      .etiquette-stairs {
-        grid-template-columns: 1fr;
-        align-items: stretch;
+  .etiquette-stairs {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    align-items: start;
+  }
+  .stair-step[data-level] {
+    min-height: 42px;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 8px 12px;
+  }
+  .stair-step[data-level="1"] { width: 52%; }
+  .stair-step[data-level="2"] { width: 64%; }
+  .stair-step[data-level="3"] { width: 76%; }
+  .stair-step[data-level="4"] { width: 88%; }
+  .stair-step[data-level="5"] { width: 100%; }
+  .stair-badge {
+    margin-bottom: 0;
+    order: 2;
+  }
+}
       }
       .stair-step[data-level] {
         min-height: 44px;
