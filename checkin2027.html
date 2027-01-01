@@ -680,17 +680,21 @@
       `<option value="${e.id}" ${e.id === state.currentEventId ? 'selected' : ''}>${e.name} (${e.type})</option>`
     ).join('');
 
-    const classes = [...new Set(state.members.map(m => m.className))].sort();
-    const clsSel = document.getElementById('classSelect');
-    const prevCls = clsSel.value;
-    clsSel.innerHTML = `<option value="">全部班級</option>` + classes.map(c => `<option value="${c}">${c}</option>`).join('');
-    if (classes.includes(prevCls)) clsSel.value = prevCls;
+    const classes = [...new Set(
+  state.members.map(m => String(m.className || '').trim()).filter(Boolean)
+)].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+const clsSel = document.getElementById('classSelect');
+const prevCls = clsSel.value;
+clsSel.innerHTML = `<option value="">全部班級</option>` + classes.map(c => `<option value="${c}">${c}</option>`).join('');
+if (classes.includes(prevCls)) clsSel.value = prevCls;
 
-    const fams = [...new Set(state.members.map(m => m.family))].sort();
-    const famSel = document.getElementById('familySelect');
-    const prevFam = famSel.value;
-    famSel.innerHTML = `<option value="">全部家族</option>` + fams.map(f => `<option value="${f}">${f}</option>`).join('');
-    if (fams.includes(prevFam)) famSel.value = prevFam;
+const fams = [...new Set(
+  state.members.map(m => String(m.family || '').trim()).filter(Boolean)
+)].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+const famSel = document.getElementById('familySelect');
+const prevFam = famSel.value;
+famSel.innerHTML = `<option value="">全部家族</option>` + fams.map(f => `<option value="${f}">${f}</option>`).join('');
+if (fams.includes(prevFam)) famSel.value = prevFam;
 
     renderList();
   }
