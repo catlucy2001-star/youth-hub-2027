@@ -322,8 +322,11 @@
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(payload)
           });
+          if (!res.ok) throw new Error('網路回應異常（HTTP ' + res.status + '）');
           const json = await res.json();
-          if (!json.ok) throw new Error(json.message || '寫入失敗');
+          if (!(json.ok === true || json.status === 'ok')) {
+            throw new Error(json.message || '寫入失敗');
+          }
         }
 
         resultBox.innerHTML = `
