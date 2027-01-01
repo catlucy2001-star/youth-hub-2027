@@ -178,7 +178,8 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      margin-bottom: 14px;
+      margin: 14px auto 0;
+      max-width: 960px;
       overflow: hidden;
     }
     .guide-summary {
@@ -192,16 +193,33 @@
     }
     .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; padding: 12px 16px; border-top: 1px solid var(--border); font-size: 0.88rem; }
 
-    .quick-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .q-card {
-      background: #fff; border: 2px solid var(--border); border-radius: 12px; padding: 12px 10px;
-      text-align: center; cursor: pointer; transition: all 0.15s;
+    /* 修正：強制多欄小框排列，避免被撐成大長條 */
+    .quick-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
     }
+    @media (max-width: 640px) {
+      .quick-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .q-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+      min-width: 0;
+    }
+    .q-card:hover { border-color: #fca5a5; }
     .q-card.active { border-color: var(--primary); background: var(--primary); color: #fff; }
-    .q-card-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 4px; }
-    .q-card-sub { font-size: 0.78rem; color: var(--muted); }
+    .q-card-title { font-size: 0.98rem; font-weight: 800; margin-bottom: 3px; }
+    .q-card-sub { font-size: 0.74rem; color: var(--muted); line-height: 1.3; }
     .q-card.active .q-card-sub { color: #fee2e2; }
     .q-card-summary { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
+    .q-card-summary .q-card-sub { color: #1e40af; }
 
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none;
@@ -222,6 +240,8 @@
     .empty { text-align: center; color: var(--muted); padding: 32px 12px; }
     .cadre-only { display: none; }
     body.cadre-mode .cadre-only { display: block; }
+    /* 修正：quick-cards 在幹部模式必須是 grid，不能被 .cadre-only 的 display: block 蓋掉 */
+    body.cadre-mode .quick-cards.cadre-only { display: grid; }
   </style>
 </head>
 <body>
@@ -393,8 +413,8 @@
 
   let activeQuickClass = '';
   let isCadreMode = false;
-  let verifiedSession = null; // { anchorName, visibleNames: Set }
-  const localBoundPhone3 = {}; // 首次綁定暫存
+  let verifiedSession = null;
+  const localBoundPhone3 = {};
 
   let state = {
     events: [
@@ -525,7 +545,6 @@
       return;
     }
 
-    // 首次綁定（主檔 C 欄原本空白）
     if (!existing3) {
       localBoundPhone3[anchor.name] = phone3Input;
       try {
@@ -536,7 +555,6 @@
       showToast(`已完成 ${anchor.name} 末三碼綁定（${phone3Input}）`);
     }
 
-    // 優先用「家族名稱」帶出全家；無家族則補帶「同區域＋同末三碼」
     const famName = String(anchor.family || '').trim();
     const areaName = String(anchor.area || '').trim();
     const familySet = new Set([anchor.name]);
@@ -599,7 +617,6 @@
   function renderList() {
     const box = document.getElementById('memberList');
 
-    // 統計（幹部模式）
     if (isCadreMode) {
       const cls = document.getElementById('classSelect').value;
       const fam = document.getElementById('familySelect').value;
