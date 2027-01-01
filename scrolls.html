@@ -212,7 +212,7 @@
       border-radius: 12px;
     }
 
-    /* 閱讀燈箱 */
+    /* 閱讀與影片燈箱 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -292,19 +292,15 @@
       <h1 class="main-title">🏮 渡人心法・玉簡閣</h1>
       <div class="subtitle-ribbon">2027 青年修辦道程圖｜公開渡眾故事牆</div>
     </header>
-    </header>
 
-    <!-- 新增：點開才載入的點傳師影片卡片 -->
+    <!-- 點開才載入的點傳師影片卡片 -->
     <section class="pixel-card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
       <div>
         <div class="card-title" style="border:none;margin:0;padding:0;">🎬 點傳師 2027 渡人勉勵</div>
-        <div style="font-size:0.82rem;color:var(--text-muted);">點開後再載入影片，不拖慢進度條與玉簡</div>
+        <div style="font-size:0.82rem;color:var(--text-muted);">點開後再載入影片，省流量、不卡頁</div>
       </div>
       <button type="button" class="btn-pixel btn-gold" id="openMentorVideoBtn">▶ 點開看影片</button>
     </section>
-
-    <section class="pixel-card">
-      <div class="card-title">📊 百眾進度與三階段統計</div>
 
     <section class="pixel-card">
       <div class="card-title">📊 百眾進度與三階段統計</div>
@@ -336,6 +332,7 @@
     </section>
   </div>
 
+  <!-- 玉簡閱讀燈箱 -->
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
     <div class="modal">
       <span class="badge" id="modalStage"></span>
@@ -344,6 +341,18 @@
       <div class="story" id="modalStory"></div>
       <div class="modal-actions">
         <button type="button" class="btn-pixel btn-terracotta" id="closeModalBtn">關閉玉簡</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 點傳師影片燈箱（點開才載入、關閉即清空） -->
+  <div class="modal-backdrop" id="videoModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <span class="badge">道統法語</span>
+      <h2>🎬 點傳師 2027 渡人勉勵</h2>
+      <div id="videoPlayerSlot" style="margin:12px 0 16px;"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-pixel btn-terracotta" id="closeVideoModalBtn">關閉影片</button>
       </div>
     </div>
   </div>
@@ -360,7 +369,7 @@
     </a>
     <a href="scrolls.html" class="nav-item active">
       <span class="nav-icon">🏮</span>
-      玉簡閣
+      玉簡閣｜渡人心法
     </a>
     <a href="ranking.html" class="nav-item">
       <span class="nav-icon">🏆</span>
@@ -374,6 +383,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbzRGqnHn0JW-h2MzsmgULY6cT1lS_7DzGVNtRkb-6p_Giys2sKoSEax9tl71qzg0vS_/exec';
+    const MENTOR_VIDEO_SRC = './mentor-2027.mp4';
 
     let allScrolls = [];
     let currentStage = 'ALL';
@@ -382,6 +392,8 @@
     const statusEl = document.getElementById('statusMsg');
     const searchEl = document.getElementById('searchInput');
     const modalBackdrop = document.getElementById('modalBackdrop');
+    const videoModal = document.getElementById('videoModalBackdrop');
+    const videoSlot = document.getElementById('videoPlayerSlot');
 
     function escapeHtml(str) {
       return String(str || '')
@@ -436,6 +448,24 @@
     document.getElementById('closeModalBtn').addEventListener('click', () => modalBackdrop.classList.remove('open'));
     modalBackdrop.addEventListener('click', (e) => {
       if (e.target === modalBackdrop) modalBackdrop.classList.remove('open');
+    });
+
+    document.getElementById('openMentorVideoBtn').addEventListener('click', () => {
+      videoSlot.innerHTML = `
+        <video controls autoplay playsinline preload="metadata" style="width:100%;border-radius:10px;border:2.5px solid var(--border-brown);background:#000;">
+          <source src="${MENTOR_VIDEO_SRC}" type="video/mp4" />
+        </video>`;
+      videoModal.classList.add('open');
+    });
+
+    function closeVideoModal() {
+      videoModal.classList.remove('open');
+      videoSlot.innerHTML = '';
+    }
+
+    document.getElementById('closeVideoModalBtn').addEventListener('click', closeVideoModal);
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) closeVideoModal();
     });
 
     document.querySelectorAll('#filterChips .btn-pixel').forEach((btn) => {
