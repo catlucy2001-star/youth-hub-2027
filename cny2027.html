@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 新春團拜表演報名｜青年《修辦道程圖》</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .cny-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--border-dark);
+      margin-bottom: 6px;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2.5px solid var(--border-dark);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 0.95rem;
+      font-family: inherit;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      background: #fffbeb;
+      border-color: var(--green-btn);
+    }
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 480px) {
+      .check-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--card-sub-bg);
+      border: 2px solid var(--border-brown);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: background 0.15s ease;
+    }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #C86D44;
+      cursor: pointer;
+    }
+    .check-item:has(input:checked) {
+      background: var(--gold-light);
+      border-color: var(--border-dark);
+      box-shadow: 0 2px 0 var(--border-dark);
+    }
+    .section-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: -6px;
+      margin-bottom: 10px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .btn-row .btn-pixel {
+      flex: 1;
+      min-width: 140px;
+    }
+    .result-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      background: #DCFCE7;
+      border: 2.5px solid #166534;
+      border-radius: 10px;
+      color: #14532D;
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+    .err-box {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #FEE2E2;
+      border: 2px solid #991B1B;
+      border-radius: 8px;
+      color: #991B1B;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="cny-wrap">
+    <!-- 頂部標題 -->
+    <header class="site-header">
+      <h1 class="main-title">🧧 2027 新春團拜表演報名</h1>
+      <div class="subtitle-ribbon">✨ 初一先天道院 • 初五忠恕道院 • 團練調查 ✨</div>
+    </header>
+
+    <form id="cnyForm">
+      <!-- 基本資料 -->
+      <section class="pixel-card">
+        <div class="card-title">📝 基本資料</div>
+        <div class="form-group">
+          <label class="form-label" for="name">姓名 *</label>
+          <input class="form-input" type="text" id="name" placeholder="請輸入您的姓名" required />
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="area">所屬區別</label>
+            <input class="form-input" type="text" id="area" placeholder="例如：板橋區 / 新店區" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="phone">聯絡電話（選填）</label>
+            <input class="form-input" type="tel" id="phone" placeholder="方便團練通知" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 區塊一：大年初一 -->
+      <section class="pixel-card">
+        <div class="card-title">🏮 大年初一（2/6）先天道院團拜</div>
+        <div class="section-note">若要參加初一表演，請勾選下方項目</div>
+        <div class="check-grid" style="grid-template-columns: 1fr;">
+          <label class="check-item">
+            <input type="checkbox" name="day1" value="初一手語動唱表演" />
+            <span>🎵 手語動唱表演</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 區塊二：大年初五 -->
+      <section class="pixel-card">
+        <div class="card-title">🎭 大年初五（2/10）忠恕道院團拜</div>
+        <div class="section-note">可複選欲參與的表演組別</div>
+        <div class="check-grid">
+          <label class="check-item">
+            <input type="checkbox" name="day5" value="戲劇" />
+            <span>🎭 戲劇</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" name="day5" value="八卦拳" />
+            <span>🥋 八卦拳</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" name="day5" value="鼓隊" />
+            <span>🥁 鼓隊</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" name="day5" value="手語動唱" />
+            <span>🎵 手語動唱</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 區塊三：團練出席意願 -->
+      <section class="pixel-card">
+        <div class="card-title">📅 團練出席意願調查</div>
+        <div class="section-note">請勾選您可以配合出席的團練場次（可複選）</div>
+        <div class="check-grid">
+          <label class="check-item">
+            <input type="checkbox" name="rehearsal" value="1/3（先天）" />
+            <span>1/3（先天）</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" name="rehearsal" value="1/10（忠恕）" />
+            <span>1/10（忠恕）</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" name="rehearsal" value="1/30（中和堂）" />
+            <span>1/30（中和堂）</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" name="rehearsal" value="2/9（初四全真忠恕）" />
+            <span>2/9（初四全真忠恕）</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 備註與送出 -->
+      <section class="pixel-card">
+        <div class="form-group">
+          <label class="form-label" for="note">備註（選填）</label>
+          <textarea class="form-textarea" id="note" rows="2" placeholder="例如：1/10 會晚半小時到、想先了解戲劇角色等"></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn-pixel btn-terracotta" id="submitBtn">✅ 送出報名</button>
+          <a href="index.html" class="btn-pixel btn-cream">← 回大廳首頁</a>
+        </div>
+
+        <div id="errBox" class="err-box"></div>
+        <div id="resultBox" class="result-box"></div>
+      </section>
+    </form>
+  </main>
+
+  <script>
+    // 若後續要串接 Google 試算表 GAS，將網址貼在這裡即可；留空則先呈現前端確認卡片
+    const CNY_API_URL = "";
+
+    document.getElementById('cnyForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const area = document.getElementById('area').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const note = document.getElementById('note').value.trim();
+
+      const day1 = Array.from(document.querySelectorAll('input[name="day1"]:checked')).map(el => el.value);
+      const day5 = Array.from(document.querySelectorAll('input[name="day5"]:checked')).map(el => el.value);
+      const rehearsals = Array.from(document.querySelectorAll('input[name="rehearsal"]:checked')).map(el => el.value);
+
+      const errBox = document.getElementById('errBox');
+      const resultBox = document.getElementById('resultBox');
+      const submitBtn = document.getElementById('submitBtn');
+      errBox.style.display = 'none';
+      resultBox.style.display = 'none';
+
+      if (!name) {
+        errBox.textContent = '請先填寫姓名喔！';
+        errBox.style.display = 'block';
+        return;
+      }
+      if (day1.length === 0 && day5.length === 0 && rehearsals.length === 0) {
+        errBox.textContent = '請至少勾選一項初一表演、初五組別或團練場次！';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      const payload = {
+        action: 'cnySignup',
+        name,
+        area,
+        phone,
+        day1: day1.join('、') || '未報名',
+        day5: day5.join('、') || '未報名',
+        rehearsals: rehearsals.join('、') || '皆待確認',
+        note
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = '送出中...';
+
+      try {
+        if (CNY_API_URL) {
+          const res = await fetch(CNY_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const json = await res.json();
+          if (!json.ok) throw new Error(json.message || '寫入失敗');
+        }
+
+        resultBox.innerHTML = `
+          <div>🎉 <strong>${name}</strong> 您好，已完成新春團拜報名！</div>
+          <div>🏮 初一（2/6）：${payload.day1}</div>
+          <div>🎭 初五（2/10）：${payload.day5}</div>
+          <div>📅 團練場次：${payload.rehearsals}</div>
+          ${note ? `<div>📝 備註：${note}</div>` : ''}
+          <div style="margin-top:6px;font-size:0.8rem;color:#166534;">${CNY_API_URL ? '資料已同步寫入試算表。' : '（目前為前端預覽模式，串接 GAS 後即會自動寫入試算表）'}</div>
+        `;
+        resultBox.style.display = 'block';
+      } catch (err) {
+        errBox.textContent = '送出失敗：' + err.message;
+        errBox.style.display = 'block';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '✅ 送出報名';
+      }
+    });
+  </script>
+</body>
+</html>
