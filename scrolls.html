@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>渡人心法・玉簡閣｜2027 Youth Hub</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --card: #fffdf9;
+      --ink: #2c2a26;
+      --muted: #6c665d;
+      --accent: #2f5d50;
+      --accent-soft: #e7f0ed;
+      --gold: #a67c37;
+      --border: #e5decb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #24473d, #3a6b5c);
+      color: #fff;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(36, 71, 61, 0.16);
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 1.6rem; }
+    .hero p { margin: 0; opacity: 0.92; font-size: 0.95rem; }
+    .stats-bar {
+      margin-top: 16px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+    .toolbar {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .search-box {
+      flex: 1 1 220px;
+      max-width: 300px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.92rem;
+    }
+    .grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .scroll-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .scroll-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(44, 42, 38, 0.08);
+    }
+    .tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .title { margin: 0; font-size: 1.1rem; color: var(--ink); }
+    .meta { font-size: 0.84rem; color: var(--muted); }
+    .excerpt {
+      margin: 0;
+      font-size: 0.93rem;
+      color: #3f3b35;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      white-space: pre-line;
+    }
+    .btn-read {
+      align-self: flex-start;
+      border: none;
+      background: transparent;
+      color: var(--gold);
+      font-weight: 700;
+      padding: 0;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .empty, .status-msg {
+      margin-top: 24px;
+      text-align: center;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 32px 16px;
+    }
+    /* 閱讀燈箱 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 22, 19, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border-radius: 20px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+      border: 1px solid var(--border);
+    }
+    .modal h2 { margin: 6px 0 8px; font-size: 1.35rem; }
+    .modal .story {
+      white-space: pre-line;
+      font-size: 1rem;
+      margin: 14px 0 20px;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+    .btn-close {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>渡人心法・玉簡閣</h1>
+      <p>彙整青年夥伴公開分享的渡眾心得、陪伴故事與心法筆記（依「渡眾回報紀錄」L~N 欄公開清單同步）</p>
+      <div class="stats-bar" id="statsBar">
+        <div>引路圓滿：<strong id="statGuided">0</strong></div>
+        <div>撒種同行：<strong id="statSeeded">0</strong></div>
+        <div>護持陪跑：<strong id="statAccompany">0</strong></div>
+        <div>百眾進度：<strong id="statPct">0%</strong></div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="filters" id="filterChips">
+        <button class="chip active" data-stage="ALL">全部玉簡</button>
+        <button class="chip" data-stage="引路">引路圓滿</button>
+        <button class="chip" data-stage="撒種">撒種同行</button>
+        <button class="chip" data-stage="護持">護持陪跑</button>
+      </div>
+      <input id="searchInput" class="search-box" type="search" placeholder="搜尋標題、道號、小隊或內容..." />
+    </div>
+
+    <div id="statusMsg" class="status-msg">正在載入公開玉簡...</div>
+    <section class="grid" id="scrollGrid" hidden></section>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <span class="tag" id="modalStage"></span>
+      <h2 id="modalTitle"></h2>
+      <div class="meta" id="modalMeta"></div>
+      <div class="story" id="modalStory"></div>
+      <div class="modal-actions">
+        <button class="btn-close" id="closeModalBtn">關閉玉簡</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 請替換為你的 Google Apps Script Web App 部署網址
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzRGqnHn0JW-h2MzsmgULY6cT1lS_7DzGVNtRkb-6p_Giys2sKoSEax9tl71qzg0vS_/exec';
+
+    const FALLBACK_SCROLLS = [
+      {
+        id: 'demo-1',
+        title: '從一杯熱茶開始的陪伴',
+        author: '清風行者',
+        squad: '板橋小隊',
+        stage: '撒種同行（活動）',
+        date: '2027/01/01',
+        story: '原本只是約老同學出來喝杯茶，聊到最近生活壓力與家庭節奏。沒有急著講道理，只先聽完對方的心事，後來她也願意一起參加下一次的讀經與聚會。'
+      }
+    ];
+
+    let allScrolls = [];
+    let currentStage = 'ALL';
+
+    const gridEl = document.getElementById('scrollGrid');
+    const statusEl = document.getElementById('statusMsg');
+    const searchEl = document.getElementById('searchInput');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderScrolls() {
+      const kw = searchEl.value.trim().toLowerCase();
+      const filtered = allScrolls.filter((item) => {
+        const matchStage = currentStage === 'ALL' || String(item.stage || '').includes(currentStage);
+        const hay = `${item.title} ${item.author} ${item.squad} ${item.story}`.toLowerCase();
+        const matchKw = !kw || hay.includes(kw);
+        return matchStage && matchKw;
+      });
+
+      if (!filtered.length) {
+        gridEl.hidden = true;
+        statusEl.hidden = false;
+        statusEl.className = 'empty';
+        statusEl.textContent = '目前沒有符合條件的公開玉簡，可切換分類或清除關鍵字。';
+        return;
+      }
+
+      statusEl.hidden = true;
+      gridEl.hidden = false;
+      gridEl.innerHTML = filtered.map((item, idx) => `
+        <article class="scroll-card" data-idx="${idx}">
+          <div>
+            <span class="tag">${escapeHtml(item.stage || '渡人心法')}</span>
+            <h3 class="title">${escapeHtml(item.title)}</h3>
+            <div class="meta">${escapeHtml(item.author)}・${escapeHtml(item.squad || '未分隊')}・${escapeHtml(item.date || '')}</div>
+          </div>
+          <p class="excerpt">${escapeHtml(item.story)}</p>
+          <button class="btn-read" type="button">展開全文 →</button>
+        </article>
+      `).join('');
+
+      gridEl.querySelectorAll('.scroll-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const item = filtered[Number(card.dataset.idx)];
+          if (item) openModal(item);
+        });
+      });
+    }
+
+    function openModal(item) {
+      document.getElementById('modalStage').textContent = item.stage || '渡人心法';
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalMeta').textContent = `${item.author}｜${item.squad || '未分隊'}｜${item.date || ''}`;
+      document.getElementById('modalStory').textContent = item.story || '（尚無內文）';
+      modalBackdrop.classList.add('open');
+    }
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      modalBackdrop.classList.remove('open');
+    });
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove('open');
+    });
+
+    document.querySelectorAll('#filterChips .chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#filterChips .chip').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentStage = btn.dataset.stage;
+        renderScrolls();
+      });
+    });
+
+    searchEl.addEventListener('input', renderScrolls);
+
+    async function loadData() {
+      if (!API_URL || API_URL === 'YOUR_GAS_WEB_APP_URL') {
+        allScrolls = FALLBACK_SCROLLS;
+        renderScrolls();
+        return;
+      }
+
+      try {
+        const [statsRes, scrollsRes] = await Promise.all([
+          fetch(`${API_URL}?action=getMissionStats`),
+          fetch(`${API_URL}?action=getJadeScrolls`)
+        ]);
+
+        const statsJson = await statsRes.json();
+        if (statsJson.status === 'ok') {
+          document.getElementById('statGuided').textContent = statsJson.guided ?? 0;
+          document.getElementById('statSeeded').textContent = statsJson.seeded ?? 0;
+          document.getElementById('statAccompany').textContent = statsJson.accompany ?? 0;
+          document.getElementById('statPct').textContent = `${statsJson.totalPct ?? 0}%`;
+        }
+
+        const scrollsJson = await scrollsRes.json();
+        if (scrollsJson.status === 'ok') {
+          allScrolls = Array.isArray(scrollsJson.data) ? scrollsJson.data : [];
+          renderScrolls();
+        } else {
+          throw new Error(scrollsJson.message || '讀取失敗');
+        }
+      } catch (err) {
+        statusEl.hidden = false;
+        gridEl.hidden = true;
+        statusEl.className = 'empty';
+        statusEl.textContent = `暫時無法連線至玉簡資料庫（${err.message}）。請確認 Apps Script 部署權限為「所有人」。`;
+      }
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
