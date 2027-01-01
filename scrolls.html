@@ -3,239 +3,364 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>渡人心法・玉簡閣｜2027 Youth Hub</title>
+  <title>渡人心法・玉簡閣｜2027 青年修辦道程圖</title>
   <style>
+    /* ===== 2027 青年修辦道程圖 - 暖米格紋像素風共用樣式 ===== */
     :root {
-      --bg: #f6f3ec;
-      --card: #fffdf9;
-      --ink: #2c2a26;
-      --muted: #6c665d;
-      --accent: #2f5d50;
-      --accent-soft: #e7f0ed;
-      --gold: #a67c37;
-      --border: #e5decb;
+      --bg-cream: #FBF6E9;
+      --grid-line: rgba(214, 199, 169, 0.45);
+      --border-brown: #5A3A22;
+      --border-dark: #3D2514;
+      --card-bg: #FFFDF7;
+      --card-sub-bg: #F6EFE0;
+      --gold-main: #E6A93B;
+      --gold-light: #FCE4A6;
+      --gold-dark: #B47412;
+      --green-btn: #3B7A57;
+      --green-btn-dark: #255238;
+      --text-main: #3B2616;
+      --text-muted: #7C624C;
+      --accent-red: #D9534F;
     }
-    * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      margin: 0;
-      font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.65;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-cream);
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      line-height: 1.55;
+      padding-bottom: 88px;
     }
-    .wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 24px 16px 64px;
+
+    .container { max-width: 960px; margin: 0 auto; padding: 16px 14px 24px; }
+
+    /* 頂部標題區 */
+    .site-header { text-align: center; margin-bottom: 16px; }
+    .main-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--border-dark);
+      text-shadow: 2px 2px 0 var(--gold-light);
+      letter-spacing: 1px;
+      margin-bottom: 8px;
     }
-    .hero {
-      background: linear-gradient(135deg, #24473d, #3a6b5c);
-      color: #fff;
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 10px 28px rgba(36, 71, 61, 0.16);
+    .subtitle-ribbon {
+      display: inline-block;
+      background: var(--gold-light);
+      border: 2.5px solid var(--border-brown);
+      border-radius: 6px;
+      padding: 4px 16px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--border-dark);
+      box-shadow: 0 3px 0 var(--border-brown);
     }
-    .hero h1 { margin: 0 0 6px; font-size: 1.6rem; }
-    .hero p { margin: 0; opacity: 0.92; font-size: 0.95rem; }
-    .stats-bar {
-      margin-top: 16px;
-      background: rgba(255, 255, 255, 0.14);
+
+    /* 像素風通用卡片 */
+    .pixel-card {
+      background: var(--card-bg);
+      border: 3px solid var(--border-brown);
       border-radius: 14px;
-      padding: 12px 16px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-      font-size: 0.9rem;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 0 var(--border-brown);
     }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--border-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px dashed rgba(90, 58, 34, 0.25);
+    }
+
+    /* 像素進度條 */
+    .progress-bar-bg {
+      width: 100%;
+      height: 20px;
+      background: #EDE1C8;
+      border: 2.5px solid var(--border-brown);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 10px 0 8px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #F5B841 0%, #E07A2E 100%);
+      border-right: 2px solid var(--border-dark);
+      transition: width 0.6s ease;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .stat-box {
+      background: var(--card-sub-bg);
+      border: 2px solid var(--border-brown);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .stat-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+    .stat-value { font-size: 1.25rem; font-weight: 800; color: var(--border-dark); margin-top: 2px; }
+
+    /* 像素按鈕與篩選列 */
     .toolbar {
-      margin-top: 18px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
       justify-content: space-between;
+      margin-bottom: 14px;
     }
     .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--ink);
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-    .chip.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .search-box {
-      flex: 1 1 220px;
-      max-width: 300px;
+    .btn-pixel {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      font-size: 0.92rem;
+      border-radius: 10px;
+      border: 2.5px solid var(--border-dark);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
+    .btn-pixel:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--border-dark) !important; }
+    .btn-cream { background: var(--card-sub-bg); color: var(--border-dark); box-shadow: 0 3px 0 var(--border-brown); }
+    .btn-gold { background: linear-gradient(180deg, #F8D47C 0%, #E6A93B 100%); color: var(--border-dark); box-shadow: 0 3px 0 var(--border-dark); }
+    .btn-terracotta { background: #C86D44; color: #FFF9F0; border-color: #4A2714; box-shadow: 0 3px 0 #4A2714; }
+
+    .search-box {
+      flex: 1 1 200px;
+      max-width: 280px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 2.5px solid var(--border-brown);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      box-shadow: inset 0 2px 0 rgba(90, 58, 34, 0.08);
+    }
+
+    /* 玉簡卡片網格 */
     .grid {
-      margin-top: 18px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
     }
     .scroll-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+      background: var(--card-bg);
+      border: 3px solid var(--border-brown);
+      border-radius: 14px;
+      padding: 15px;
+      box-shadow: 0 4px 0 var(--border-brown);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.12s ease;
     }
-    .scroll-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(44, 42, 38, 0.08);
-    }
-    .tag {
+    .scroll-card:hover { transform: translateY(-2px); }
+    .badge {
       display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      border: 1.5px solid var(--border-brown);
+      background: var(--gold-light);
+      color: var(--border-dark);
+      margin-bottom: 6px;
     }
-    .title { margin: 0; font-size: 1.1rem; color: var(--ink); }
-    .meta { font-size: 0.84rem; color: var(--muted); }
+    .title { font-size: 1.05rem; font-weight: 800; color: var(--border-dark); margin-bottom: 4px; }
+    .meta { font-size: 0.78rem; color: var(--text-muted); font-weight: 700; }
     .excerpt {
-      margin: 0;
-      font-size: 0.93rem;
-      color: #3f3b35;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      background: var(--card-sub-bg);
+      border: 1.5px dashed rgba(90, 58, 34, 0.25);
+      border-radius: 8px;
+      padding: 8px 10px;
       display: -webkit-box;
       -webkit-line-clamp: 4;
       -webkit-box-orient: vertical;
       overflow: hidden;
       white-space: pre-line;
     }
-    .btn-read {
-      align-self: flex-start;
-      border: none;
-      background: transparent;
-      color: var(--gold);
-      font-weight: 700;
-      padding: 0;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-    .empty, .status-msg {
-      margin-top: 24px;
+    .read-hint { font-size: 0.82rem; font-weight: 800; color: #B45309; text-align: right; }
+
+    .empty-hint {
       text-align: center;
-      color: var(--muted);
-      background: var(--card);
-      border: 1px dashed var(--border);
-      border-radius: 16px;
-      padding: 32px 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      padding: 24px 12px;
+      background: var(--card-sub-bg);
+      border: 2px dashed var(--border-brown);
+      border-radius: 12px;
     }
+
     /* 閱讀燈箱 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(24, 22, 19, 0.55);
+      background: rgba(61, 37, 20, 0.6);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 50;
+      z-index: 1000;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: var(--card);
-      border-radius: 20px;
-      max-width: 620px;
+      background: var(--card-bg);
+      border: 3px solid var(--border-dark);
+      border-radius: 16px;
+      box-shadow: 0 6px 0 var(--border-dark);
+      max-width: 600px;
       width: 100%;
-      max-height: 85vh;
+      max-height: 84vh;
       overflow-y: auto;
-      padding: 24px;
-      border: 1px solid var(--border);
+      padding: 20px;
     }
-    .modal h2 { margin: 6px 0 8px; font-size: 1.35rem; }
+    .modal h2 { font-size: 1.25rem; font-weight: 800; color: var(--border-dark); margin: 6px 0; }
     .modal .story {
       white-space: pre-line;
-      font-size: 1rem;
-      margin: 14px 0 20px;
-    }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
-    .btn-close {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 9px 18px;
+      background: var(--card-sub-bg);
+      border: 2px solid var(--border-brown);
       border-radius: 10px;
-      cursor: pointer;
-      font-size: 0.92rem;
+      padding: 14px;
+      margin: 12px 0 16px;
+      font-size: 0.95rem;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; }
+
+    /* 底部固定 5 頁導覽列 */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #FFF9EC;
+      border-top: 3px solid var(--border-brown);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px env(safe-area-inset-bottom, 6px);
+      z-index: 999;
+      box-shadow: 0 -2px 8px rgba(61, 37, 20, 0.12);
+    }
+    .nav-item {
+      text-align: center;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 2px;
+      border-radius: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-item .nav-icon { display: block; font-size: 1.15rem; line-height: 1.2; margin-bottom: 2px; }
+    .nav-item.active {
+      background: var(--gold-light);
+      color: var(--border-dark);
+      border: 2px solid var(--border-brown);
+    }
+
+    @media (max-width: 640px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .main-title { font-size: 1.25rem; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <section class="hero">
-      <h1>渡人心法・玉簡閣</h1>
-      <p>彙整青年夥伴公開分享的渡眾心得、陪伴故事與心法筆記（依「渡眾回報紀錄」L~N 欄公開清單同步）</p>
-      <div class="stats-bar" id="statsBar">
-        <div>引路圓滿：<strong id="statGuided">0</strong></div>
-        <div>撒種同行：<strong id="statSeeded">0</strong></div>
-        <div>護持陪跑：<strong id="statAccompany">0</strong></div>
-        <div>百眾進度：<strong id="statPct">0%</strong></div>
+  <div class="container">
+    <header class="site-header">
+      <h1 class="main-title">🏮 渡人心法・玉簡閣</h1>
+      <div class="subtitle-ribbon">2027 青年修辦道程圖｜公開渡眾故事牆</div>
+    </header>
+
+    <section class="pixel-card">
+      <div class="card-title">📊 百眾進度與三階段統計</div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill" style="width: 0%;"></div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-label">引路圓滿</div><div class="stat-value" id="statGuided">0</div></div>
+        <div class="stat-box"><div class="stat-label">撒種同行</div><div class="stat-value" id="statSeeded">0</div></div>
+        <div class="stat-box"><div class="stat-label">護持陪跑</div><div class="stat-value" id="statAccompany">0</div></div>
+        <div class="stat-box"><div class="stat-label">百眾進度</div><div class="stat-value" id="statPct">0%</div></div>
       </div>
     </section>
 
-    <div class="toolbar">
-      <div class="filters" id="filterChips">
-        <button class="chip active" data-stage="ALL">全部玉簡</button>
-        <button class="chip" data-stage="引路">引路圓滿</button>
-        <button class="chip" data-stage="撒種">撒種同行</button>
-        <button class="chip" data-stage="護持">護持陪跑</button>
+    <section class="pixel-card">
+      <div class="card-title">📜 玉簡典藏</div>
+      <div class="toolbar">
+        <div class="filters" id="filterChips">
+          <button type="button" class="btn-pixel btn-gold" data-stage="ALL">全部</button>
+          <button type="button" class="btn-pixel btn-cream" data-stage="引路">引路圓滿</button>
+          <button type="button" class="btn-pixel btn-cream" data-stage="撒種">撒種同行</button>
+          <button type="button" class="btn-pixel btn-cream" data-stage="護持">護持陪跑</button>
+        </div>
+        <input id="searchInput" class="search-box" type="search" placeholder="搜尋標題、道號、小隊..." />
       </div>
-      <input id="searchInput" class="search-box" type="search" placeholder="搜尋標題、道號、小隊或內容..." />
-    </div>
 
-    <div id="statusMsg" class="status-msg">正在載入公開玉簡...</div>
-    <section class="grid" id="scrollGrid" hidden></section>
+      <div id="statusMsg" class="empty-hint">正在載入公開玉簡...</div>
+      <div class="grid" id="scrollGrid" hidden></div>
+    </section>
   </div>
 
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
     <div class="modal">
-      <span class="tag" id="modalStage"></span>
+      <span class="badge" id="modalStage"></span>
       <h2 id="modalTitle"></h2>
       <div class="meta" id="modalMeta"></div>
       <div class="story" id="modalStory"></div>
       <div class="modal-actions">
-        <button class="btn-close" id="closeModalBtn">關閉玉簡</button>
+        <button type="button" class="btn-pixel btn-terracotta" id="closeModalBtn">關閉玉簡</button>
       </div>
     </div>
   </div>
 
-  <script>
-    // 請替換為你的 Google Apps Script Web App 部署網址
-    const API_URL = 'https://script.google.com/macros/s/AKfycbzRGqnHn0JW-h2MzsmgULY6cT1lS_7DzGVNtRkb-6p_Giys2sKoSEax9tl71qzg0vS_/exec';
+  <!-- 底部固定 5 頁導覽列 -->
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item">
+      <span class="nav-icon">🏠</span>
+      首頁｜任務牆
+    </a>
+    <a href="card.html" class="nav-item">
+      <span class="nav-icon">🎴</span>
+      仙籍卡｜冒險小隊
+    </a>
+    <a href="scrolls.html" class="nav-item active">
+      <span class="nav-icon">🏮</span>
+      玉簡閣
+    </a>
+    <a href="ranking.html" class="nav-item">
+      <span class="nav-icon">🏆</span>
+      排行榜
+    </a>
+    <a href="wall.html" class="nav-item">
+      <span class="nav-icon">📜</span>
+      留言牆
+    </a>
+  </nav>
 
-    const FALLBACK_SCROLLS = [
-      {
-        id: 'demo-1',
-        title: '從一杯熱茶開始的陪伴',
-        author: '清風行者',
-        squad: '板橋小隊',
-        stage: '撒種同行（活動）',
-        date: '2027/01/01',
-        story: '原本只是約老同學出來喝杯茶，聊到最近生活壓力與家庭節奏。沒有急著講道理，只先聽完對方的心事，後來她也願意一起參加下一次的讀經與聚會。'
-      }
-    ];
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzRGqnHn0JW-h2MzsmgULY6cT1lS_7DzGVNtRkb-6p_Giys2sKoSEax9tl71qzg0vS_/exec';
 
     let allScrolls = [];
     let currentStage = 'ALL';
@@ -258,15 +383,13 @@
       const filtered = allScrolls.filter((item) => {
         const matchStage = currentStage === 'ALL' || String(item.stage || '').includes(currentStage);
         const hay = `${item.title} ${item.author} ${item.squad} ${item.story}`.toLowerCase();
-        const matchKw = !kw || hay.includes(kw);
-        return matchStage && matchKw;
+        return matchStage && (!kw || hay.includes(kw));
       });
 
       if (!filtered.length) {
         gridEl.hidden = true;
         statusEl.hidden = false;
-        statusEl.className = 'empty';
-        statusEl.textContent = '目前沒有符合條件的公開玉簡，可切換分類或清除關鍵字。';
+        statusEl.textContent = '目前沒有符合條件的公開玉簡。';
         return;
       }
 
@@ -275,42 +398,41 @@
       gridEl.innerHTML = filtered.map((item, idx) => `
         <article class="scroll-card" data-idx="${idx}">
           <div>
-            <span class="tag">${escapeHtml(item.stage || '渡人心法')}</span>
+            <span class="badge">${escapeHtml(item.stage || '渡人心法')}</span>
             <h3 class="title">${escapeHtml(item.title)}</h3>
             <div class="meta">${escapeHtml(item.author)}・${escapeHtml(item.squad || '未分隊')}・${escapeHtml(item.date || '')}</div>
           </div>
           <p class="excerpt">${escapeHtml(item.story)}</p>
-          <button class="btn-read" type="button">展開全文 →</button>
+          <div class="read-hint">展開全文 →</div>
         </article>
       `).join('');
 
       gridEl.querySelectorAll('.scroll-card').forEach((card) => {
         card.addEventListener('click', () => {
           const item = filtered[Number(card.dataset.idx)];
-          if (item) openModal(item);
+          if (!item) return;
+          document.getElementById('modalStage').textContent = item.stage || '渡人心法';
+          document.getElementById('modalTitle').textContent = item.title;
+          document.getElementById('modalMeta').textContent = `${item.author}｜${item.squad || '未分隊'}｜${item.date || ''}`;
+          document.getElementById('modalStory').textContent = item.story || '（尚無內文）';
+          modalBackdrop.classList.add('open');
         });
       });
     }
 
-    function openModal(item) {
-      document.getElementById('modalStage').textContent = item.stage || '渡人心法';
-      document.getElementById('modalTitle').textContent = item.title;
-      document.getElementById('modalMeta').textContent = `${item.author}｜${item.squad || '未分隊'}｜${item.date || ''}`;
-      document.getElementById('modalStory').textContent = item.story || '（尚無內文）';
-      modalBackdrop.classList.add('open');
-    }
-
-    document.getElementById('closeModalBtn').addEventListener('click', () => {
-      modalBackdrop.classList.remove('open');
-    });
+    document.getElementById('closeModalBtn').addEventListener('click', () => modalBackdrop.classList.remove('open'));
     modalBackdrop.addEventListener('click', (e) => {
       if (e.target === modalBackdrop) modalBackdrop.classList.remove('open');
     });
 
-    document.querySelectorAll('#filterChips .chip').forEach((btn) => {
+    document.querySelectorAll('#filterChips .btn-pixel').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('#filterChips .chip').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
+        document.querySelectorAll('#filterChips .btn-pixel').forEach((b) => {
+          b.classList.remove('btn-gold');
+          b.classList.add('btn-cream');
+        });
+        btn.classList.remove('btn-cream');
+        btn.classList.add('btn-gold');
         currentStage = btn.dataset.stage;
         renderScrolls();
       });
@@ -319,12 +441,6 @@
     searchEl.addEventListener('input', renderScrolls);
 
     async function loadData() {
-      if (!API_URL || API_URL === 'YOUR_GAS_WEB_APP_URL') {
-        allScrolls = FALLBACK_SCROLLS;
-        renderScrolls();
-        return;
-      }
-
       try {
         const [statsRes, scrollsRes] = await Promise.all([
           fetch(`${API_URL}?action=getMissionStats`),
@@ -333,10 +449,12 @@
 
         const statsJson = await statsRes.json();
         if (statsJson.status === 'ok') {
+          const pct = Number(statsJson.totalPct) || 0;
           document.getElementById('statGuided').textContent = statsJson.guided ?? 0;
           document.getElementById('statSeeded').textContent = statsJson.seeded ?? 0;
           document.getElementById('statAccompany').textContent = statsJson.accompany ?? 0;
-          document.getElementById('statPct').textContent = `${statsJson.totalPct ?? 0}%`;
+          document.getElementById('statPct').textContent = `${pct}%`;
+          document.getElementById('progressFill').style.width = `${Math.min(100, Math.max(0, pct))}%`;
         }
 
         const scrollsJson = await scrollsRes.json();
@@ -347,10 +465,9 @@
           throw new Error(scrollsJson.message || '讀取失敗');
         }
       } catch (err) {
-        statusEl.hidden = false;
         gridEl.hidden = true;
-        statusEl.className = 'empty';
-        statusEl.textContent = `暫時無法連線至玉簡資料庫（${err.message}）。請確認 Apps Script 部署權限為「所有人」。`;
+        statusEl.hidden = false;
+        statusEl.textContent = `暫時無法載入玉簡（${err.message}）。`;
       }
     }
 
