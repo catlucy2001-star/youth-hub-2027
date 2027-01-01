@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 青年《修辦道程圖》練等／修練升等 報到點名系統（II）</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #b91c1c;
+      --primary-light: #fef2f2;
+      --blue: #0284c7;
+      --blue-bg: #e0f2fe;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --star: #1f2937;
+      --amber: #b45309;
+      --official: #6d28d9;
+      --border: #e5e7eb;
+      --text: #1f2937;
+      --muted: #6b7280;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 48px;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .header-row {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header h1 { margin: 0; font-size: 1.12rem; letter-spacing: 0.4px; }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-white { background: #fff; color: var(--primary); }
+    .btn-white:hover { background: var(--primary-light); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .container { max-width: 960px; margin: 16px auto; padding: 0 14px; }
+    .panel {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    select, input[type="text"], input[type="date"] {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    .verify-box {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr auto auto;
+      gap: 10px;
+      align-items: end;
+    }
+    @media (max-width: 720px) {
+      .verify-box { grid-template-columns: 1fr 1fr; }
+    }
+    .hint { font-size: 0.82rem; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+    .pill-note {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-right: 6px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+    @media (max-width: 720px) { .stats { grid-template-columns: repeat(3, 1fr); } }
+    .stat-box { padding: 10px 4px; border-radius: 10px; background: #f9fafb; border: 1px solid var(--border); }
+    .stat-num { font-size: 1.25rem; font-weight: 800; }
+    .stat-lbl { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .stat-will .stat-num { color: var(--blue); }
+    .stat-present .stat-num { color: var(--green); }
+    .stat-star .stat-num { color: var(--star); }
+    .stat-leave .stat-num { color: var(--amber); }
+    .stat-official .stat-num { color: var(--official); }
+    .stat-absent .stat-num { color: var(--primary); }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid #d1d5db;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card.status-我會到 { border-left-color: var(--blue); background: #f0f9ff; }
+    .card.status-實體出席 { border-left-color: var(--green); background: #f0fdf4; }
+    .card.status-線上黑星星 { border-left-color: var(--star); background: #f3f4f6; }
+    .card.status-請假 { border-left-color: var(--amber); background: #fffbeb; }
+    .card.status-公假 { border-left-color: var(--official); background: #f5f3ff; }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .member-name { font-size: 1.05rem; font-weight: 700; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .badge { font-size: 0.72rem; padding: 2px 7px; border-radius: 99px; background: #eef2ff; color: #3730a3; font-weight: 600; }
+    .badge-fam { background: #fce7f3; color: #9d174d; }
+    .badge-self { background: #dbeafe; color: #1d4ed8; }
+    .actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    body.show-online-btn .actions { grid-template-columns: repeat(5, 1fr); }
+    .act-btn {
+      padding: 7px 2px;
+      border-radius: 7px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .btn-online { display: none; }
+    body.show-online-btn .btn-online { display: block; }
+    .act-btn.active-will { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .act-btn.active-present { background: var(--green); color: #fff; border-color: var(--green); }
+    .act-btn.active-star { background: var(--star); color: #fff; border-color: var(--star); }
+    .act-btn.active-leave { background: var(--amber); color: #fff; border-color: var(--amber); }
+    .act-btn.active-official { background: var(--official); color: #fff; border-color: var(--official); }
+
+    .guide-details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .guide-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #fffafa;
+    }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; padding: 12px 16px; border-top: 1px solid var(--border); font-size: 0.88rem; }
+
+    .quick-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .q-card {
+      background: #fff; border: 2px solid var(--border); border-radius: 12px; padding: 12px 10px;
+      text-align: center; cursor: pointer; transition: all 0.15s;
+    }
+    .q-card.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+    .q-card-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 4px; }
+    .q-card-sub { font-size: 0.78rem; color: var(--muted); }
+    .q-card.active .q-card-sub { color: #fee2e2; }
+    .q-card-summary { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none;
+      align-items: center; justify-content: center; z-index: 50; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #fff; width: 100%; max-width: 420px; border-radius: 14px; padding: 20px; }
+    .summary-modal { max-width: 96vw; width: 1120px; max-height: 88vh; display: flex; flex-direction: column; }
+    .table-wrap { overflow: auto; border: 1px solid #d1d5db; border-radius: 10px; }
+    .sum-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; text-align: center; white-space: nowrap; }
+    .sum-table th, .sum-table td { border: 1px solid #cbd5e1; padding: 6px 8px; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #111827; color: #fff; padding: 10px 18px; border-radius: 99px;
+      font-size: 0.88rem; opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 60;
+    }
+    .toast.show { opacity: 1; }
+    .empty { text-align: center; color: var(--muted); padding: 32px 12px; }
+    .cadre-only { display: none; }
+    body.cadre-mode .cadre-only { display: block; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-row">
+    <h1>2027 青年《修辦道程圖》練等／修練升等 報到點名（II）</h1>
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-white" onclick="toggleCadreMode()" id="cadreToggleBtn">切換：幹部全班點名</button>
+      <button class="btn btn-white" onclick="openModal()">＋ 新增場次</button>
+      <a href="index.html" class="btn btn-white" style="text-decoration:none;">← 回到修辦道程圖</a>
+    </div>
+  </div>
+</header>
+
+<details class="guide-details">
+  <summary class="guide-summary">📖 練等／修練升等 查詢與點名說明（含特殊練等任務／團練）</summary>
+  <div class="guide-grid">
+    <div>
+      <strong>🙋 班員／家族查詢：</strong>
+      <ul>
+        <li>班務屬於「練等／修練升等」；團練定位為「特殊練等任務」（綜合修練）。</li>
+        <li>輸入<strong>姓名 ＋ 手機末三碼</strong>（孩童請輸入家長手機末三碼），驗證後會一併帶出同家族成員。</li>
+        <li>若主檔尚未有末三碼，輸入後會協助完成首次綁定並開放報到。</li>
+      </ul>
+    </div>
+    <div>
+      <strong>🛠️ 幹部模式：</strong>
+      <ul>
+        <li>助理、講師、壇主、點傳師可點上方「切換：幹部全班點名」檢視全班總覽與未到名單。</li>
+        <li>公假請務必向點傳師報告核備。</li>
+      </ul>
+    </div>
+  </div>
+</details>
+
+<div class="container">
+  <!-- 幹部模式才顯示班級快捷卡與全班篩選 -->
+  <div class="quick-cards cadre-only">
+    <div class="q-card" id="qcard-2-1" onclick="selectQuickClass('2-1')"><div class="q-card-title">2-1 班</div><div class="q-card-sub" id="qstat-2-1">載入中...</div></div>
+    <div class="q-card" id="qcard-2-2" onclick="selectQuickClass('2-2')"><div class="q-card-title">2-2 班</div><div class="q-card-sub" id="qstat-2-2">載入中...</div></div>
+    <div class="q-card" id="qcard-2-3" onclick="selectQuickClass('2-3')"><div class="q-card-title">2-3 班</div><div class="q-card-sub" id="qstat-2-3">載入中...</div></div>
+    <div class="q-card" id="qcard-幼幼" onclick="selectQuickClass('幼幼')"><div class="q-card-title">幼幼班</div><div class="q-card-sub" id="qstat-幼幼">載入中...</div></div>
+    <div class="q-card" id="qcard-國小" onclick="selectQuickClass('國小')"><div class="q-card-title">國小班</div><div class="q-card-sub" id="qstat-國小">載入中...</div></div>
+    <div class="q-card" id="qcard-學青" onclick="selectQuickClass('學青')"><div class="q-card-title">學青班</div><div class="q-card-sub" id="qstat-學青">載入中...</div></div>
+    <div class="q-card" id="qcard-社青" onclick="selectQuickClass('社青')"><div class="q-card-title">社青班</div><div class="q-card-sub" id="qstat-社青">載入中...</div></div>
+    <div class="q-card q-card-summary" onclick="openSummaryModal()"><div class="q-card-title">📊 當日各區各班</div><div class="q-card-sub" id="qstat-summary">點擊檢視</div></div>
+  </div>
+
+  <!-- 場次與「姓名＋末三碼」查詢區 -->
+  <div class="panel">
+    <div class="controls" style="margin-bottom:12px;">
+      <div>
+        <label for="eventSelect">班程／練等場次</label>
+        <select id="eventSelect" onchange="changeEvent()"></select>
+      </div>
+      <div id="eventModeBadge" style="font-size:0.85rem; font-weight:700; color:#b91c1c; padding:8px 0;"></div>
+    </div>
+
+    <div class="verify-box" id="memberVerifyBox">
+      <div>
+        <label for="verifyName">姓名（必填）</label>
+        <input type="text" id="verifyName" placeholder="例如：王小明" />
+      </div>
+      <div>
+        <label for="verifyPhone3">手機末三碼（孩童填家長末三碼）</label>
+        <input type="text" id="verifyPhone3" maxlength="3" inputmode="numeric" placeholder="例如：787" />
+      </div>
+      <button class="btn btn-primary" onclick="verifyAndLoadFamily()">查詢並帶出家族</button>
+      <button class="btn btn-outline" onclick="clearVerifiedFamily()">清除查詢</button>
+    </div>
+
+    <div class="controls cadre-only" style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+      <div>
+        <label for="classSelect">依「班別」篩選</label>
+        <select id="classSelect" onchange="activeQuickClass=''; renderList()"></select>
+      </div>
+      <div>
+        <label for="familySelect">依「家族」篩選</label>
+        <select id="familySelect" onchange="renderList()"></select>
+      </div>
+      <div>
+        <label for="searchInput">搜尋姓名</label>
+        <input type="text" id="searchInput" placeholder="輸入姓名關鍵字..." oninput="renderList()" />
+      </div>
+    </div>
+
+    <div class="hint">
+      <span class="pill-note">個資保護</span>
+      一般班員不顯示全班名單；驗證成功後，系統會優先帶出<strong>同家族名稱</strong>成員（無家族者補帶同區同末三碼），方便一家人一次完成報到。
+    </div>
+
+    <div class="toolbar cadre-only">
+      <label style="display:flex; align-items:center; gap:8px; font-weight:600; cursor:pointer;">
+        <input type="checkbox" id="absentOnly" onchange="renderList()" /> 只看未到名單
+      </label>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-outline" onclick="copyAbsentList()">複製未到名單</button>
+        <button class="btn btn-outline" onclick="refreshData()">重新整理</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 即時統計 -->
+  <div class="panel cadre-only">
+    <div class="stats">
+      <div class="stat-box stat-will"><div class="stat-num" id="cntWill">0</div><div class="stat-lbl">🙋 我會到</div></div>
+      <div class="stat-box stat-present"><div class="stat-num" id="cntPresent">0</div><div class="stat-lbl">實體出席</div></div>
+      <div class="stat-box stat-star"><div class="stat-num" id="cntStar">0</div><div class="stat-lbl">★ 線上黑星星</div></div>
+      <div class="stat-box stat-leave"><div class="stat-num" id="cntLeave">0</div><div class="stat-lbl">請假</div></div>
+      <div class="stat-box stat-official"><div class="stat-num" id="cntOfficial">0</div><div class="stat-lbl">公假</div></div>
+      <div class="stat-box stat-absent"><div class="stat-num" id="cntAbsent">0</div><div class="stat-lbl">未到（不含未分班）</div></div>
+    </div>
+  </div>
+
+  <!-- 名單卡片區 -->
+  <div id="memberList" class="list"></div>
+</div>
+
+<!-- 新增場次 Modal -->
+<div class="modal-backdrop" id="eventModal">
+  <div class="modal">
+    <h2 style="margin:0 0 14px;">新增練等／活動場次</h2>
+    <div style="margin-bottom:12px;">
+      <label>日期</label>
+      <input type="date" id="newDate" value="2027-01-02" />
+    </div>
+    <div style="margin-bottom:12px;">
+      <label>場次名稱（例如：1/16 壇務培訓）</label>
+      <input type="text" id="newName" placeholder="請輸入場次名稱" />
+    </div>
+    <div style="margin-bottom:12px;">
+      <label>活動類型</label>
+      <select id="newType">
+        <option value="例行上課">例行上課（練等／升等）</option>
+        <option value="合併活動">特殊練等任務（團練／跨班）</option>
+        <option value="營隊">營隊</option>
+      </select>
+    </div>
+    <div style="margin-bottom:12px;">
+      <label>適用範圍</label>
+      <input type="text" id="newScope" value="全班級 / 跨班" />
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+      <button class="btn btn-outline" onclick="closeModal()">取消</button>
+      <button class="btn btn-primary" onclick="submitNewEvent()">建立場次</button>
+    </div>
+  </div>
+</div>
+
+<!-- 當日各區各班人數 Modal -->
+<div class="modal-backdrop" id="summaryModal">
+  <div class="modal summary-modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+      <h2 id="summaryTitle" style="margin:0;">當日各區各班人數總計</h2>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-outline" onclick="copySummaryText()">複製總表文字</button>
+        <button class="btn btn-primary" onclick="closeSummaryModal()">關閉</button>
+      </div>
+    </div>
+    <div class="table-wrap" id="summaryTableWrap"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const GAS_URL = 'https://script.google.com/macros/s/AKfycbzRGqnHn0JW-h2MzsmgULY6cT1lS_7DzGVNtRkb-6p_Giys2sKoSEax9tl71qzg0vS_/exec';
+
+  let activeQuickClass = '';
+  let isCadreMode = false;
+  let verifiedSession = null; // { anchorName, visibleNames: Set }
+  const localBoundPhone3 = {}; // 首次綁定暫存
+
+  let state = {
+    events: [
+      { id: 'E2027-0102', date: '2027/01/02', name: '1/2 正常開班', type: '例行上課', scope: '全班級' },
+      { id: 'E2027-0103', date: '2027/01/03', name: '1/3 壇主班動唱', type: '合併活動', scope: '跨班' },
+      { id: 'E2027-0109', date: '2027/01/09', name: '1/9 正常開班', type: '例行上課', scope: '全班級' },
+      { id: 'E2027-0110', date: '2027/01/10', name: '1/10 團練', type: '合併活動', scope: '跨班' }
+    ],
+    members: [],
+    records: {},
+    currentEventId: 'E2027-0102'
+  };
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 2500);
+  }
+
+  function isUnassignedClass(className) {
+    const c = String(className || '').trim();
+    return !c || c === '未分班';
+  }
+
+  function isValidFamily(fam) {
+    const f = String(fam || '').trim();
+    return Boolean(f) && !['無', '-', '—', '未分組', '未分班'].includes(f);
+  }
+
+  function normalizePhone3(m) {
+    const raw = m.phone3 ?? m.last3 ?? m.phoneLast3 ?? m.phone ?? '';
+    const digits = String(raw).replace(/\D/g, '');
+    return digits.length >= 3 ? digits.slice(-3) : (localBoundPhone3[m.name] || '');
+  }
+
+  async function postToGas(payload) {
+    const res = await fetch(GAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      redirect: 'follow'
+    });
+    const text = await res.text();
+    return JSON.parse(text);
+  }
+
+  async function refreshData(eventId) {
+    const targetId = eventId || state.currentEventId;
+    try {
+      const res = await fetch(`${GAS_URL}?action=getCheckinInitData&eventId=${encodeURIComponent(targetId)}`, { redirect: 'follow' });
+      const data = await res.json();
+      if (data && Array.isArray(data.events)) {
+        state.events = data.events;
+        state.members = data.members || [];
+        state.records = data.records || {};
+        state.currentEventId = data.currentEventId || (data.events[0]?.id || targetId);
+        showToast(`已同步（${state.members.length} 人）`);
+      }
+    } catch (err) {
+      console.error(err);
+      showToast('連線失敗：' + err.message);
+    } finally {
+      initUI();
+    }
+  }
+
+  function initUI() {
+    const evSel = document.getElementById('eventSelect');
+    evSel.innerHTML = state.events.map(e =>
+      `<option value="${e.id}" ${e.id === state.currentEventId ? 'selected' : ''}>${e.name} (${e.type})</option>`
+    ).join('');
+
+    const ev = state.events.find(e => e.id === state.currentEventId);
+    const badge = document.getElementById('eventModeBadge');
+    if (ev) {
+      const isGroupPractice = String(ev.name).includes('團練') || ev.type === '合併活動';
+      badge.textContent = isGroupPractice
+        ? '定位：特殊練等任務（綜合修練）'
+        : '定位：練等／修練升等（班務點名）';
+    }
+
+    const classes = [...new Set(state.members.map(m => String(m.className || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+    const clsSel = document.getElementById('classSelect');
+    clsSel.innerHTML = `<option value="">全部班級</option>` + classes.map(c => `<option value="${c}">${c}</option>`).join('');
+
+    const fams = [...new Set(state.members.map(m => String(m.family || '').trim()).filter(isValidFamily))].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+    const famSel = document.getElementById('familySelect');
+    famSel.innerHTML = `<option value="">全部家族</option>` + fams.map(f => `<option value="${f}">${f}</option>`).join('');
+
+    renderList();
+  }
+
+  function changeEvent() {
+    state.currentEventId = document.getElementById('eventSelect').value;
+    refreshData(state.currentEventId);
+  }
+
+  function toggleCadreMode() {
+    if (!isCadreMode) {
+      const pass = prompt('請輸入幹部驗證碼（或直接按確定進入測試）：');
+      if (pass === null) return;
+    }
+    isCadreMode = !isCadreMode;
+    document.body.classList.toggle('cadre-mode', isCadreMode);
+    document.getElementById('cadreToggleBtn').textContent = isCadreMode ? '切回：班員家族查詢' : '切換：幹部全班點名';
+    renderList();
+  }
+
+  async function verifyAndLoadFamily() {
+    const nameInput = document.getElementById('verifyName').value.trim();
+    const phone3Input = document.getElementById('verifyPhone3').value.replace(/\D/g, '').slice(-3);
+
+    if (!nameInput || phone3Input.length !== 3) {
+      showToast('請輸入完整姓名與手機末三碼');
+      return;
+    }
+
+    const anchor = state.members.find(m => String(m.name || '').trim() === nameInput);
+    if (!anchor) {
+      showToast('查無此姓名，請確認是否已列入年度人員主檔');
+      return;
+    }
+
+    const existing3 = normalizePhone3(anchor);
+    if (existing3 && existing3 !== phone3Input) {
+      showToast('手機末三碼不符，請確認本人或家長末三碼');
+      return;
+    }
+
+    // 首次綁定（主檔 C 欄原本空白）
+    if (!existing3) {
+      localBoundPhone3[anchor.name] = phone3Input;
+      try {
+        await postToGas({ action: 'bindPhoneLast3', name: anchor.name, phone3: phone3Input });
+      } catch (e) {
+        console.warn('首次綁定寫回略過：', e.message);
+      }
+      showToast(`已完成 ${anchor.name} 末三碼綁定（${phone3Input}）`);
+    }
+
+    // 優先用「家族名稱」帶出全家；無家族則補帶「同區域＋同末三碼」
+    const famName = String(anchor.family || '').trim();
+    const areaName = String(anchor.area || '').trim();
+    const familySet = new Set([anchor.name]);
+
+    state.members.forEach(m => {
+      const mFam = String(m.family || '').trim();
+      const mArea = String(m.area || '').trim();
+      const m3 = normalizePhone3(m);
+
+      const sameFamily = isValidFamily(famName) && mFam === famName;
+      const sameAreaAndPhone3 = areaName && mArea === areaName && m3 && m3 === phone3Input;
+      if (sameFamily || sameAreaAndPhone3) {
+        familySet.add(m.name);
+      }
+    });
+
+    verifiedSession = { anchorName: anchor.name, visibleNames: familySet };
+    renderList();
+  }
+
+  function clearVerifiedFamily() {
+    verifiedSession = null;
+    document.getElementById('verifyName').value = '';
+    document.getElementById('verifyPhone3').value = '';
+    renderList();
+  }
+
+  function selectQuickClass(prefix) {
+    activeQuickClass = (activeQuickClass === prefix) ? '' : prefix;
+    if (activeQuickClass) document.getElementById('classSelect').value = '';
+    renderList();
+  }
+
+  function matchClassFilter(className, clsDropdown) {
+    if (activeQuickClass) return String(className || '').startsWith(activeQuickClass);
+    if (clsDropdown) return className === clsDropdown;
+    return true;
+  }
+
+  function updateQuickCards() {
+    if (!isCadreMode) return;
+    ['2-1', '2-2', '2-3', '幼幼', '國小', '學青', '社青'].forEach(prefix => {
+      const card = document.getElementById(`qcard-${prefix}`);
+      const sub = document.getElementById(`qstat-${prefix}`);
+      if (!card || !sub) return;
+      card.classList.toggle('active', activeQuickClass === prefix);
+      const group = state.members.filter(m => String(m.className || '').startsWith(prefix));
+      let arrived = 0, absent = 0;
+      group.forEach(m => {
+        const s = state.records[m.name]?.status;
+        if (s === '實體出席' || s === '線上黑星星') arrived++;
+        else if (!s) absent++;
+      });
+      sub.textContent = `已到 ${arrived} / ${group.length}（未到 ${absent}）`;
+    });
+    const totalArrived = state.members.filter(m => ['實體出席', '線上黑星星'].includes(state.records[m.name]?.status)).length;
+    document.getElementById('qstat-summary').textContent = `目前共到 ${totalArrived} 人`;
+  }
+
+  function renderList() {
+    const box = document.getElementById('memberList');
+
+    // 統計（幹部模式）
+    if (isCadreMode) {
+      const cls = document.getElementById('classSelect').value;
+      const fam = document.getElementById('familySelect').value;
+      const baseList = state.members.filter(m => matchClassFilter(m.className, cls) && (!fam || m.family === fam));
+      let will = 0, present = 0, star = 0, leave = 0, official = 0, absent = 0;
+      baseList.forEach(m => {
+        const s = state.records[m.name]?.status;
+        if (s === '我會到') will++;
+        else if (s === '實體出席') present++;
+        else if (s === '線上黑星星') star++;
+        else if (s === '請假') leave++;
+        else if (s === '公假') official++;
+        else if (!isUnassignedClass(m.className)) absent++;
+      });
+      document.getElementById('cntWill').textContent = will;
+      document.getElementById('cntPresent').textContent = present;
+      document.getElementById('cntStar').textContent = star;
+      document.getElementById('cntLeave').textContent = leave;
+      document.getElementById('cntOfficial').textContent = official;
+      document.getElementById('cntAbsent').textContent = absent;
+    }
+
+    let list = [];
+    if (!isCadreMode) {
+      if (!verifiedSession) {
+        box.innerHTML = `<div class="panel empty" style="grid-column:1/-1;">請先輸入「姓名＋手機末三碼」查詢，系統會自動帶出同家族成員。</div>`;
+        return;
+      }
+      list = state.members.filter(m => verifiedSession.visibleNames.has(m.name));
+      list.sort((a, b) => (a.name === verifiedSession.anchorName ? -1 : b.name === verifiedSession.anchorName ? 1 : 0));
+    } else {
+      const cls = document.getElementById('classSelect').value;
+      const fam = document.getElementById('familySelect').value;
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const absentOnly = document.getElementById('absentOnly').checked;
+      list = state.members.filter(m => {
+        if (!matchClassFilter(m.className, cls)) return false;
+        if (fam && m.family !== fam) return false;
+        if (q && !String(m.name || '').toLowerCase().includes(q)) return false;
+        const rec = state.records[m.name];
+        if (absentOnly) {
+          if (rec && rec.status) return false;
+          if (!cls && !activeQuickClass && isUnassignedClass(m.className)) return false;
+        }
+        return true;
+      });
+    }
+
+    if (!list.length) {
+      box.innerHTML = `<div class="panel empty" style="grid-column:1/-1;">目前沒有符合的人員</div>`;
+      updateQuickCards();
+      return;
+    }
+
+    box.innerHTML = list.map(m => {
+      const st = state.records[m.name]?.status || '';
+      const safeName = String(m.name).replace(/'/g, "\\'");
+      const safeClass = String(m.className || '').replace(/'/g, "\\'");
+      const safeFam = String(m.family || '').replace(/'/g, "\\'");
+      const isAnchor = verifiedSession && m.name === verifiedSession.anchorName;
+
+      let statusLabel = '未到', statusColor = '#b91c1c';
+      if (st === '我會到') { statusLabel = '🙋 我會到'; statusColor = '#0284c7'; }
+      else if (st === '線上黑星星') { statusLabel = '★ 線上出席'; statusColor = '#374151'; }
+      else if (st === '公假') { statusLabel = '公假'; statusColor = '#6d28d9'; }
+      else if (st) { statusLabel = st; statusColor = '#374151'; }
+
+      return `
+        <div class="card status-${st}">
+          <div class="card-head">
+            <div>
+              <div class="member-name">${m.name}</div>
+              <div class="badges">
+                ${isAnchor ? '<span class="badge badge-self">查詢本人</span>' : ''}
+                <span class="badge">${m.className || '未分班'}</span>
+                ${isValidFamily(m.family) ? `<span class="badge badge-fam">${m.family}</span>` : ''}
+              </div>
+            </div>
+            <div style="font-size:0.8rem;font-weight:700;color:${statusColor}">${statusLabel}</div>
+          </div>
+          <div class="actions">
+            <button class="act-btn ${st === '我會到' ? 'active-will' : ''}" onclick="toggleStatus('${safeName}','${safeClass}','${safeFam}','我會到')">我會到</button>
+            <button class="act-btn ${st === '實體出席' ? 'active-present' : ''}" onclick="toggleStatus('${safeName}','${safeClass}','${safeFam}','實體出席')">實體報到</button>
+            <button class="act-btn btn-online ${st === '線上黑星星' ? 'active-star' : ''}" onclick="toggleStatus('${safeName}','${safeClass}','${safeFam}','線上黑星星')">★ 線上</button>
+            <button class="act-btn ${st === '請假' ? 'active-leave' : ''}" onclick="toggleStatus('${safeName}','${safeClass}','${safeFam}','請假')">請假</button>
+            <button class="act-btn ${st === '公假' ? 'active-official' : ''}" onclick="toggleStatus('${safeName}','${safeClass}','${safeFam}','公假')">公假</button>
+          </div>
+        </div>`;
+    }).join('');
+
+    updateQuickCards();
+  }
+
+  async function toggleStatus(name, className, family, targetStatus) {
+    const current = state.records[name]?.status || '';
+    const nextStatus = current === targetStatus ? '取消' : targetStatus;
+    const prevRecord = state.records[name];
+
+    if (nextStatus === '公假') {
+      alert(`【公假提醒】${name}（${className}）\n公假人員請務必向點傳師報告核備。`);
+    }
+
+    if (nextStatus === '取消') delete state.records[name];
+    else state.records[name] = { status: nextStatus, note: '' };
+    renderList();
+
+    const ev = state.events.find(e => e.id === state.currentEventId);
+    try {
+      const data = await postToGas({
+        action: 'saveAttendance',
+        eventId: state.currentEventId,
+        dateStr: ev ? ev.date : '',
+        name, className, family, status: nextStatus
+      });
+      if (data && data.success) {
+        showToast(`已更新：${name} → ${nextStatus === '取消' ? '未到' : nextStatus}`);
+      } else {
+        throw new Error(data?.message || '寫入失敗');
+      }
+    } catch (e) {
+      if (prevRecord) state.records[name] = prevRecord;
+      else delete state.records[name];
+      renderList();
+      showToast('儲存失敗：' + e.message);
+    }
+  }
+
+  function copyAbsentList() {
+    const ev = state.events.find(e => e.id === state.currentEventId);
+    const cls = document.getElementById('classSelect').value;
+    const fam = document.getElementById('familySelect').value;
+    const absents = state.members.filter(m => {
+      if (!matchClassFilter(m.className, cls)) return false;
+      if (fam && m.family !== fam) return false;
+      if (state.records[m.name]?.status) return false;
+      if (!cls && !activeQuickClass && isUnassignedClass(m.className)) return false;
+      return true;
+    }).map(m => m.name);
+
+    const text = `【${ev ? ev.name : ''} 未到名單】\n未到（${absents.length}人）：${absents.length ? absents.join('、') : '全員已到！'}`;
+    navigator.clipboard.writeText(text).then(() => showToast('已複製未到名單'));
+  }
+
+  function openModal() { document.getElementById('eventModal').classList.add('open'); }
+  function closeModal() { document.getElementById('eventModal').classList.remove('open'); }
+
+  async function submitNewEvent() {
+    const rawDate = document.getElementById('newDate').value;
+    const name = document.getElementById('newName').value.trim();
+    const type = document.getElementById('newType').value;
+    const scope = document.getElementById('newScope').value.trim();
+    if (!rawDate || !name) { showToast('請填寫日期與場次名稱'); return; }
+    const data = await postToGas({ action: 'addEventSession', dateStr: rawDate.replace(/-/g, '/'), name, type, scope });
+    if (data && data.success) {
+      closeModal();
+      document.getElementById('newName').value = '';
+      await refreshData(data.id);
+    }
+  }
+
+  const SUMMARY_COLS = ['2-1(幹部)','2-1(學員)','2-2(幹部)','2-2(學員)','2-3(幹部)','2-3(學員)','幼幼(師資)','幼幼(學員)','社青(幹部)','社青(學員)','國小(幹部)','國小(學員)','學青(幹部)','學青(學員)'];
+
+  function openSummaryModal() {
+    const ev = state.events.find(e => e.id === state.currentEventId);
+    document.getElementById('summaryTitle').textContent = `📊 ${ev ? ev.name : '當日'}｜各區各班出席人數總計`;
+    const arrived = state.members.filter(m => ['實體出席', '線上黑星星'].includes(state.records[m.name]?.status));
+    const areas = [...new Set(state.members.map(m => m.area || '未分區'))].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+    const matrix = {};
+    areas.forEach(a => { matrix[a] = {}; SUMMARY_COLS.forEach(c => matrix[a][c] = 0); });
+    arrived.forEach(m => { const a = m.area || '未分區'; if (matrix[a]?.[m.className] !== undefined) matrix[a][m.className]++; });
+
+    let html = `<table class="sum-table"><thead><tr><th>區域</th>${SUMMARY_COLS.map(c => `<th>${c}</th>`).join('')}<th>小計</th></tr></thead><tbody>`;
+    let grand = 0;
+    areas.forEach(a => {
+      const sum = SUMMARY_COLS.reduce((acc, c) => acc + matrix[a][c], 0);
+      grand += sum;
+      html += `<tr><td>${a}</td>${SUMMARY_COLS.map(c => `<td>${matrix[a][c]}</td>`).join('')}<td><strong>${sum}</strong></td></tr>`;
+    });
+    html += `<tr><td><strong>總和</strong></td>${SUMMARY_COLS.map(c => `<td><strong>${areas.reduce((acc, a) => acc + matrix[a][c], 0)}</strong></td>`).join('')}<td><strong>${grand}</strong></td></tr></tbody></table>`;
+    document.getElementById('summaryTableWrap').innerHTML = html;
+    document.getElementById('summaryModal').classList.add('open');
+  }
+  function closeSummaryModal() { document.getElementById('summaryModal').classList.remove('open'); }
+  function copySummaryText() {
+    const arrived = state.members.filter(m => ['實體出席', '線上黑星星'].includes(state.records[m.name]?.status));
+    navigator.clipboard.writeText(`總出席：${arrived.length} 人`).then(() => showToast('已複製摘要'));
+  }
+
+  refreshData();
+</script>
+</body>
+</html>
