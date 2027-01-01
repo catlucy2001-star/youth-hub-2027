@@ -375,7 +375,7 @@
     <div class="modal">
       <span class="badge">傳功投稿</span>
       <h2>✍️ 分享渡人心法玉簡</h2>
-      <p class="meta" style="margin-top:4px;">填寫後會同步記錄至「渡眾回報紀錄」；若希望公開上牆，可勾選下方選項或由幹部審核。</p>
+      <p class="meta" style="margin-top:4px;">填寫後會獨立記錄至「渡人心法玉簡」（不計入渡眾回報統計）；若希望公開上牆，可勾選下方選項或由幹部審核。</p>
       <form id="shareScrollForm" style="display:grid;gap:10px;margin-top:12px;">
         <input name="reporterName" class="search-box form-field" placeholder="你的姓名（必填，對照主檔）" required />
         <input name="alias" class="search-box form-field" placeholder="分享者道號／暱稱（選填，如：金剛不壞）" />
@@ -390,7 +390,7 @@
         <textarea name="story" rows="5" class="search-box form-field" style="resize:vertical;" placeholder="寫下破冰開場、互動過程與渡友故事..." required></textarea>
         <label class="form-check">
           <input type="checkbox" name="publicScroll" />
-          申請公開於玉簡閣（需經幹部於試算表 L 欄確認審核）
+          申請公開於玉簡閣（需經幹部於「渡人心法玉簡」I 欄確認審核）
         </label>
         <div class="modal-actions">
           <button type="button" class="btn-pixel btn-cream" id="closeShareModalBtn">取消</button>
@@ -533,7 +533,7 @@
 
       try {
         const payload = {
-          action: 'submitMissionReport',
+          action: 'submitJadeScroll',
           reporterName: String(fd.get('reporterName') || '').trim(),
           squad: String(fd.get('squad') || '未分隊').trim(),
           stage: String(fd.get('stage') || '撒種同行（活動）').trim(),
@@ -553,7 +553,7 @@
         });
 
         shareForm.reset();
-        shareMsg.textContent = '已送出！可至「渡眾回報紀錄」確認；公開玉簡需於 L 欄確認「是」後上牆。';
+        shareMsg.textContent = '已送出！可至「渡人心法玉簡」確認；公開玉簡需於 I 欄確認「是」後上牆。';
       } catch (err) {
         shareMsg.textContent = `送出失敗：${err.message}`;
       } finally {
