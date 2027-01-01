@@ -212,7 +212,7 @@
       border-radius: 12px;
     }
 
-    /* 閱讀與影片燈箱 */
+    /* 閱讀、影片與投稿燈箱 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -245,7 +245,17 @@
       margin: 12px 0 16px;
       font-size: 0.95rem;
     }
-    .modal-actions { display: flex; justify-content: flex-end; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .form-field { width: 100%; max-width: none; }
+    .form-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--border-dark);
+      cursor: pointer;
+    }
 
     /* 底部固定 5 頁導覽列 */
     .bottom-nav {
@@ -316,7 +326,10 @@
     </section>
 
     <section class="pixel-card">
-      <div class="card-title">📜 玉簡典藏</div>
+      <div class="card-title" style="justify-content:space-between;">
+        <span>📜 玉簡典藏</span>
+        <button type="button" class="btn-pixel btn-gold" id="openShareModalBtn" style="padding:5px 12px;font-size:0.82rem;">✍️ 分享玉簡</button>
+      </div>
       <div class="toolbar">
         <div class="filters" id="filterChips">
           <button type="button" class="btn-pixel btn-gold" data-stage="ALL">全部</button>
@@ -357,6 +370,37 @@
     </div>
   </div>
 
+  <!-- 分享玉簡／留言投稿燈箱 -->
+  <div class="modal-backdrop" id="shareModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <span class="badge">傳功投稿</span>
+      <h2>✍️ 分享渡人心法玉簡</h2>
+      <p class="meta" style="margin-top:4px;">填寫後會同步記錄至「渡眾回報紀錄」；若希望公開上牆，可勾選下方選項或由幹部審核。</p>
+      <form id="shareScrollForm" style="display:grid;gap:10px;margin-top:12px;">
+        <input name="reporterName" class="search-box form-field" placeholder="你的姓名（必填，對照主檔）" required />
+        <input name="alias" class="search-box form-field" placeholder="分享者道號／暱稱（選填，如：金剛不壞）" />
+        <input name="squad" class="search-box form-field" placeholder="所屬小隊（選填，如：板橋小隊）" />
+        <select name="stage" class="search-box form-field">
+          <option value="撒種同行（活動）">撒種同行（活動）</option>
+          <option value="護持陪跑（班程）">護持陪跑（班程）</option>
+          <option value="引路圓滿（求道）">引路圓滿（求道）</option>
+        </select>
+        <input name="title" class="search-box form-field" placeholder="玉簡標題（心法一句話，必填）" required />
+        <input name="friendName" class="search-box form-field" placeholder="新朋友／眾生稱呼（選填）" />
+        <textarea name="story" rows="5" class="search-box form-field" style="resize:vertical;" placeholder="寫下破冰開場、互動過程與渡友故事..." required></textarea>
+        <label class="form-check">
+          <input type="checkbox" name="publicScroll" />
+          申請公開於玉簡閣（需經幹部於試算表 L 欄確認審核）
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn-pixel btn-cream" id="closeShareModalBtn">取消</button>
+          <button type="submit" class="btn-pixel btn-gold" id="submitShareBtn">送出玉簡</button>
+        </div>
+        <div id="shareMsg" class="meta"></div>
+      </form>
+    </div>
+  </div>
+
   <!-- 底部固定 5 頁導覽列 -->
   <nav class="bottom-nav">
     <a href="index.html" class="nav-item">
@@ -394,6 +438,9 @@
     const modalBackdrop = document.getElementById('modalBackdrop');
     const videoModal = document.getElementById('videoModalBackdrop');
     const videoSlot = document.getElementById('videoPlayerSlot');
+    const shareModal = document.getElementById('shareModalBackdrop');
+    const shareForm = document.getElementById('shareScrollForm');
+    const shareMsg = document.getElementById('shareMsg');
 
     function escapeHtml(str) {
       return String(str || '')
@@ -414,7 +461,7 @@
       if (!filtered.length) {
         gridEl.hidden = true;
         statusEl.hidden = false;
-        statusEl.textContent = '目前沒有符合條件的公開玉簡。';
+        statusEl.textContent = '目前沒有符合條件的公開玉簡，可點右上角「✍️ 分享玉簡」投稿。';
         return;
       }
 
@@ -466,6 +513,52 @@
     document.getElementById('closeVideoModalBtn').addEventListener('click', closeVideoModal);
     videoModal.addEventListener('click', (e) => {
       if (e.target === videoModal) closeVideoModal();
+    });
+
+    document.getElementById('openShareModalBtn').addEventListener('click', () => {
+      shareMsg.textContent = '';
+      shareModal.classList.add('open');
+    });
+    document.getElementById('closeShareModalBtn').addEventListener('click', () => shareModal.classList.remove('open'));
+    shareModal.addEventListener('click', (e) => {
+      if (e.target === shareModal) shareModal.classList.remove('open');
+    });
+
+    shareForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(shareForm);
+      const btn = document.getElementById('submitShareBtn');
+      btn.disabled = true;
+      shareMsg.textContent = '傳送中...';
+
+      try {
+        const payload = {
+          action: 'submitMissionReport',
+          reporterName: String(fd.get('reporterName') || '').trim(),
+          squad: String(fd.get('squad') || '未分隊').trim(),
+          stage: String(fd.get('stage') || '撒種同行（活動）').trim(),
+          friendName: String(fd.get('friendName') || '').trim(),
+          eventDate: new Date().toISOString().slice(0, 10).replace(/-/g, '/'),
+          note: String(fd.get('story') || '').trim(),
+          alias: String(fd.get('alias') || '').trim(),
+          scrollTitle: String(fd.get('title') || '').trim(),
+          publicScroll: Boolean(fd.get('publicScroll'))
+        };
+
+        await fetch(API_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        shareForm.reset();
+        shareMsg.textContent = '已送出！可至「渡眾回報紀錄」確認；公開玉簡需於 L 欄確認「是」後上牆。';
+      } catch (err) {
+        shareMsg.textContent = `送出失敗：${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
     });
 
     document.querySelectorAll('#filterChips .btn-pixel').forEach((btn) => {
