@@ -76,7 +76,7 @@
       align-items: end;
     }
     label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
-    select, input[type="text"], input[type="date"] {
+    select, input[type="text"], input[type="password"], input[type="date"] {
       width: 100%;
       padding: 9px 10px;
       border: 1px solid #d1d5db;
@@ -193,7 +193,6 @@
     }
     .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; padding: 12px 16px; border-top: 1px solid var(--border); font-size: 0.88rem; }
 
-    /* 修正：強制多欄小框排列，避免被撐成大長條 */
     .quick-cards {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -231,6 +230,48 @@
     .table-wrap { overflow: auto; border: 1px solid #d1d5db; border-radius: 10px; }
     .sum-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; text-align: center; white-space: nowrap; }
     .sum-table th, .sum-table td { border: 1px solid #cbd5e1; padding: 6px 8px; }
+    .sum-table tr.total-row td { background: #f8fafc; }
+
+    /* 手機版各區各班直式卡片（避免橫向截斷） */
+    .mobile-summary { display: none; flex-direction: column; gap: 10px; }
+    .area-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      background: #fff;
+    }
+    .area-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .area-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .area-chip {
+      font-size: 0.8rem;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .area-total-card {
+      border: 2px solid #2563eb;
+      background: #eff6ff;
+      border-radius: 10px;
+      padding: 12px;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+    @media (max-width: 768px) {
+      .table-wrap { border: none; overflow: visible; }
+      .sum-table { display: none; }
+      .mobile-summary { display: flex; }
+    }
+
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
       background: #111827; color: #fff; padding: 10px 18px; border-radius: 99px;
@@ -240,8 +281,8 @@
     .empty { text-align: center; color: var(--muted); padding: 32px 12px; }
     .cadre-only { display: none; }
     body.cadre-mode .cadre-only { display: block; }
-    /* 修正：quick-cards 在幹部模式必須是 grid，不能被 .cadre-only 的 display: block 蓋掉 */
     body.cadre-mode .quick-cards.cadre-only { display: grid; }
+    .err-msg { color: #b91c1c; font-size: 0.84rem; margin-top: 6px; min-height: 1.2em; }
   </style>
 </head>
 <body>
@@ -250,7 +291,7 @@
   <div class="header-row">
     <h1>2027 青年《修辦道程圖》練等／修練升等 報到點名（II）</h1>
     <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-      <button class="btn btn-white" onclick="toggleCadreMode()" id="cadreToggleBtn">切換：幹部全班點名</button>
+      <button class="btn btn-white" onclick="handleCadreButton()" id="cadreToggleBtn">🔒 幹部全班點名</button>
       <button class="btn btn-white" onclick="openModal()">＋ 新增場次</button>
       <a href="index.html" class="btn btn-white" style="text-decoration:none;">← 回到修辦道程圖</a>
     </div>
@@ -271,7 +312,7 @@
     <div>
       <strong>🛠️ 幹部模式：</strong>
       <ul>
-        <li>助理、講師、壇主、點傳師可點上方「切換：幹部全班點名」檢視全班總覽與未到名單。</li>
+        <li>助理、講師、壇主、點傳師需輸入幹部密碼才可進入全班點名。</li>
         <li>公假請務必向點傳師報告核備。</li>
       </ul>
     </div>
@@ -279,7 +320,6 @@
 </details>
 
 <div class="container">
-  <!-- 幹部模式才顯示班級快捷卡與全班篩選 -->
   <div class="quick-cards cadre-only">
     <div class="q-card" id="qcard-2-1" onclick="selectQuickClass('2-1')"><div class="q-card-title">2-1 班</div><div class="q-card-sub" id="qstat-2-1">載入中...</div></div>
     <div class="q-card" id="qcard-2-2" onclick="selectQuickClass('2-2')"><div class="q-card-title">2-2 班</div><div class="q-card-sub" id="qstat-2-2">載入中...</div></div>
@@ -291,7 +331,6 @@
     <div class="q-card q-card-summary" onclick="openSummaryModal()"><div class="q-card-title">📊 當日各區各班</div><div class="q-card-sub" id="qstat-summary">點擊檢視</div></div>
   </div>
 
-  <!-- 場次與「姓名＋末三碼」查詢區 -->
   <div class="panel">
     <div class="controls" style="margin-bottom:12px;">
       <div>
@@ -338,14 +377,14 @@
       <label style="display:flex; align-items:center; gap:8px; font-weight:600; cursor:pointer;">
         <input type="checkbox" id="absentOnly" onchange="renderList()" /> 只看未到名單
       </label>
-      <div style="display:flex; gap:8px;">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn btn-outline" onclick="copyAbsentList()">複製未到名單</button>
         <button class="btn btn-outline" onclick="refreshData()">重新整理</button>
+        <button class="btn btn-outline" onclick="lockCadreMode()">鎖定幹部模式</button>
       </div>
     </div>
   </div>
 
-  <!-- 即時統計 -->
   <div class="panel cadre-only">
     <div class="stats">
       <div class="stat-box stat-will"><div class="stat-num" id="cntWill">0</div><div class="stat-lbl">🙋 我會到</div></div>
@@ -357,8 +396,22 @@
     </div>
   </div>
 
-  <!-- 名單卡片區 -->
   <div id="memberList" class="list"></div>
+</div>
+
+<!-- 幹部密碼驗證 Modal -->
+<div class="modal-backdrop" id="cadreAuthModal">
+  <div class="modal">
+    <h2 style="margin:0 0 8px;">🔒 幹部全班點名驗證</h2>
+    <p style="margin:0 0 12px; font-size:0.88rem; color:var(--muted);">請輸入幹部密碼以解鎖全班名單與統計。</p>
+    <label for="cadrePwdInput">幹部密碼</label>
+    <input type="password" id="cadrePwdInput" placeholder="請輸入密碼" onkeydown="if(event.key==='Enter') submitCadreAuth()" />
+    <div class="err-msg" id="cadrePwdErr"></div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+      <button class="btn btn-outline" onclick="closeCadreAuthModal()">取消</button>
+      <button class="btn btn-primary" onclick="submitCadreAuth()">驗證解鎖</button>
+    </div>
+  </div>
 </div>
 
 <!-- 新增場次 Modal -->
@@ -395,8 +448,8 @@
 <!-- 當日各區各班人數 Modal -->
 <div class="modal-backdrop" id="summaryModal">
   <div class="modal summary-modal">
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
-      <h2 id="summaryTitle" style="margin:0;">當日各區各班人數總計</h2>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
+      <h2 id="summaryTitle" style="margin:0; font-size:1.1rem;">當日各區各班人數總計</h2>
       <div style="display:flex; gap:8px;">
         <button class="btn btn-outline" onclick="copySummaryText()">複製總表文字</button>
         <button class="btn btn-primary" onclick="closeSummaryModal()">關閉</button>
@@ -410,6 +463,8 @@
 
 <script>
   const GAS_URL = 'https://script.google.com/macros/s/AKfycbzRGqnHn0JW-h2MzsmgULY6cT1lS_7DzGVNtRkb-6p_Giys2sKoSEax9tl71qzg0vS_/exec';
+  const CADRE_PASSCODE = '2027'; // 如需更換幹部密碼，請修改此處（或改由 GAS 驗證）
+  const CADRE_SESSION_KEY = 'youth_2027_cadre_unlocked';
 
   let activeQuickClass = '';
   let isCadreMode = false;
@@ -513,14 +568,65 @@
     refreshData(state.currentEventId);
   }
 
-  function toggleCadreMode() {
-    if (!isCadreMode) {
-      const pass = prompt('請輸入幹部驗證碼（或直接按確定進入測試）：');
-      if (pass === null) return;
+  function syncCadreBtnLabel() {
+    const btn = document.getElementById('cadreToggleBtn');
+    btn.textContent = isCadreMode ? '切回：班員家族查詢' : '🔒 幹部全班點名';
+  }
+
+  function handleCadreButton() {
+    if (isCadreMode) {
+      isCadreMode = false;
+      document.body.classList.remove('cadre-mode');
+      syncCadreBtnLabel();
+      renderList();
+      return;
     }
-    isCadreMode = !isCadreMode;
-    document.body.classList.toggle('cadre-mode', isCadreMode);
-    document.getElementById('cadreToggleBtn').textContent = isCadreMode ? '切回：班員家族查詢' : '切換：幹部全班點名';
+    if (sessionStorage.getItem(CADRE_SESSION_KEY) === '1') {
+      isCadreMode = true;
+      document.body.classList.add('cadre-mode');
+      syncCadreBtnLabel();
+      renderList();
+      return;
+    }
+    openCadreAuthModal();
+  }
+
+  function openCadreAuthModal() {
+    document.getElementById('cadrePwdInput').value = '';
+    document.getElementById('cadrePwdErr').textContent = '';
+    document.getElementById('cadreAuthModal').classList.add('open');
+    setTimeout(() => document.getElementById('cadrePwdInput').focus(), 50);
+  }
+
+  function closeCadreAuthModal() {
+    document.getElementById('cadreAuthModal').classList.remove('open');
+  }
+
+  function submitCadreAuth() {
+    const pwd = document.getElementById('cadrePwdInput').value.trim();
+    if (!pwd) {
+      document.getElementById('cadrePwdErr').textContent = '請輸入幹部密碼，不可空白。';
+      return;
+    }
+    if (pwd !== CADRE_PASSCODE) {
+      document.getElementById('cadrePwdErr').textContent = '密碼錯誤，請重新輸入。';
+      return;
+    }
+    sessionStorage.setItem(CADRE_SESSION_KEY, '1');
+    isCadreMode = true;
+    document.body.classList.add('cadre-mode');
+    closeCadreAuthModal();
+    syncCadreBtnLabel();
+    showToast('已解鎖幹部全班點名模式');
+    renderList();
+  }
+
+  function lockCadreMode() {
+    sessionStorage.removeItem(CADRE_SESSION_KEY);
+    isCadreMode = false;
+    document.body.classList.remove('cadre-mode');
+    syncCadreBtnLabel();
+    showToast('已鎖定幹部模式');
     renderList();
   }
 
@@ -779,32 +885,97 @@
 
   const SUMMARY_COLS = ['2-1(幹部)','2-1(學員)','2-2(幹部)','2-2(學員)','2-3(幹部)','2-3(學員)','幼幼(師資)','幼幼(學員)','社青(幹部)','社青(學員)','國小(幹部)','國小(學員)','學青(幹部)','學青(學員)'];
 
-  function openSummaryModal() {
-    const ev = state.events.find(e => e.id === state.currentEventId);
-    document.getElementById('summaryTitle').textContent = `📊 ${ev ? ev.name : '當日'}｜各區各班出席人數總計`;
+  function buildSummaryRows() {
     const arrived = state.members.filter(m => ['實體出席', '線上黑星星'].includes(state.records[m.name]?.status));
     const areas = [...new Set(state.members.map(m => m.area || '未分區'))].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
     const matrix = {};
     areas.forEach(a => { matrix[a] = {}; SUMMARY_COLS.forEach(c => matrix[a][c] = 0); });
-    arrived.forEach(m => { const a = m.area || '未分區'; if (matrix[a]?.[m.className] !== undefined) matrix[a][m.className]++; });
-
-    let html = `<table class="sum-table"><thead><tr><th>區域</th>${SUMMARY_COLS.map(c => `<th>${c}</th>`).join('')}<th>小計</th></tr></thead><tbody>`;
-    let grand = 0;
-    areas.forEach(a => {
-      const sum = SUMMARY_COLS.reduce((acc, c) => acc + matrix[a][c], 0);
-      grand += sum;
-      html += `<tr><td>${a}</td>${SUMMARY_COLS.map(c => `<td>${matrix[a][c]}</td>`).join('')}<td><strong>${sum}</strong></td></tr>`;
+    arrived.forEach(m => {
+      const a = m.area || '未分區';
+      if (matrix[a]?.[m.className] !== undefined) matrix[a][m.className]++;
     });
-    html += `<tr><td><strong>總和</strong></td>${SUMMARY_COLS.map(c => `<td><strong>${areas.reduce((acc, a) => acc + matrix[a][c], 0)}</strong></td>`).join('')}<td><strong>${grand}</strong></td></tr></tbody></table>`;
-    document.getElementById('summaryTableWrap').innerHTML = html;
+
+    const activeAreas = areas
+      .map(area => {
+        const counts = SUMMARY_COLS.map(col => matrix[area][col]);
+        const total = counts.reduce((acc, n) => acc + n, 0);
+        return { area, counts, total };
+      })
+      .filter(row => row.total > 0);
+
+    const colTotals = SUMMARY_COLS.map((_, idx) =>
+      activeAreas.reduce((acc, row) => acc + row.counts[idx], 0)
+    );
+    const grandTotal = activeAreas.reduce((acc, row) => acc + row.total, 0);
+
+    return { activeAreas, colTotals, grandTotal };
+  }
+
+  function openSummaryModal() {
+    const ev = state.events.find(e => e.id === state.currentEventId);
+    document.getElementById('summaryTitle').textContent = `📊 ${ev ? ev.name : '當日'}｜各區各班出席人數總計`;
+
+    const { activeAreas, colTotals, grandTotal } = buildSummaryRows();
+
+    if (!activeAreas.length) {
+      document.getElementById('summaryTableWrap').innerHTML =
+        `<div class="empty">今日尚無出席紀錄（出席為 0 的區域已自動隱藏）。</div>`;
+      document.getElementById('summaryModal').classList.add('open');
+      return;
+    }
+
+    const tableHtml = `
+      <table class="sum-table">
+        <thead><tr><th>區域</th>${SUMMARY_COLS.map(c => `<th>${c}</th>`).join('')}<th>小計</th></tr></thead>
+        <tbody>
+          ${activeAreas.map(row =>
+            `<tr><td><strong>${row.area}</strong></td>${row.counts.map(n => `<td>${n || ''}</td>`).join('')}<td><strong>${row.total}</strong></td></tr>`
+          ).join('')}
+          <tr class="total-row"><td><strong>總和</strong></td>${colTotals.map(n => `<td><strong>${n}</strong></td>`).join('')}<td><strong>${grandTotal}</strong></td></tr>
+        </tbody>
+      </table>`;
+
+    const mobileHtml = `
+      <div class="mobile-summary">
+        <div class="area-total-card">當日總出席：${grandTotal} 人（僅顯示有出席之 ${activeAreas.length} 區）</div>
+        ${activeAreas.map(row => {
+          const chips = SUMMARY_COLS
+            .map((col, idx) => row.counts[idx] > 0 ? `<span class="area-chip">${col}：${row.counts[idx]}</span>` : '')
+            .filter(Boolean)
+            .join('');
+          return `
+            <div class="area-card">
+              <div class="area-card-head"><span>${row.area}</span><span>小計 ${row.total} 人</span></div>
+              <div class="area-chips">${chips}</div>
+            </div>`;
+        }).join('')}
+      </div>`;
+
+    document.getElementById('summaryTableWrap').innerHTML = tableHtml + mobileHtml;
     document.getElementById('summaryModal').classList.add('open');
   }
+
   function closeSummaryModal() { document.getElementById('summaryModal').classList.remove('open'); }
+
   function copySummaryText() {
-    const arrived = state.members.filter(m => ['實體出席', '線上黑星星'].includes(state.records[m.name]?.status));
-    navigator.clipboard.writeText(`總出席：${arrived.length} 人`).then(() => showToast('已複製摘要'));
+    const ev = state.events.find(e => e.id === state.currentEventId);
+    const { activeAreas, grandTotal } = buildSummaryRows();
+    if (!activeAreas.length) {
+      navigator.clipboard.writeText(`【${ev ? ev.name : '當日'}】尚無出席紀錄`).then(() => showToast('已複製摘要'));
+      return;
+    }
+    const lines = activeAreas.map(row => {
+      const detail = SUMMARY_COLS
+        .map((col, idx) => row.counts[idx] > 0 ? `${col} ${row.counts[idx]}` : '')
+        .filter(Boolean)
+        .join('、');
+      return `${row.area}（${row.total}）：${detail}`;
+    });
+    const text = `【${ev ? ev.name : '當日'} 各區各班出席】總計 ${grandTotal} 人\n` + lines.join('\n');
+    navigator.clipboard.writeText(text).then(() => showToast('已複製總表文字'));
   }
 
+  syncCadreBtnLabel();
   refreshData();
 </script>
 </body>
