@@ -167,7 +167,9 @@
       text-align: center;
     }
     .btn-online { display: none; }
-    body.show-online-btn .btn-online { display: block; }
+    body.show-online-btn .btn-online,
+    body.cadre-mode .btn-online { display: block; }
+    body.cadre-mode .actions { grid-template-columns: repeat(5, 1fr); }
     .act-btn.active-will { background: var(--blue); color: #fff; border-color: var(--blue); }
     .act-btn.active-present { background: var(--green); color: #fff; border-color: var(--green); }
     .act-btn.active-star { background: var(--star); color: #fff; border-color: var(--star); }
