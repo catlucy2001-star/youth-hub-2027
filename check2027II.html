@@ -245,9 +245,6 @@
     .sum-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; text-align: center; white-space: nowrap; }
     .sum-table th, .sum-table td { border: 1px solid #cbd5e1; padding: 6px 8px; }
     .sum-table tr.total-row td { background: #f8fafc; }
-    .sum-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; text-align: center; white-space: nowrap; }
-    .sum-table th, .sum-table td { border: 1px solid #cbd5e1; padding: 6px 8px; }
-    .sum-table tr.total-row td { background: #f8fafc; }
 
     /* 手機版各區各班直式卡片（避免橫向截斷） */
     .mobile-summary { display: none; flex-direction: column; gap: 10px; }
@@ -283,7 +280,7 @@
       font-weight: 800;
       color: #1e3a8a;
     }
-   @media (max-width: 768px) {
+    @media (max-width: 768px) {
       .summary-modal { max-height: 86vh; padding: 14px; }
       .table-wrap { border: none; padding-right: 0; }
       .sum-table { display: none; }
@@ -393,10 +390,10 @@
 
     <div class="toolbar cadre-only">
       <label style="display:flex; align-items:center; gap:8px; font-weight:600; cursor:pointer;">
-        <input type="checkbox" id="absentOnly" onchange="renderList()" /> 只看未到名單
+        <input type="checkbox" id="absentOnly" onchange="onAbsentOnlyChange()" /> 只看未到名單
       </label>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-outline" onclick="copyAbsentList()">複製未到名單</button>
+        <button class="btn btn-outline" onclick="copyAbsentList()" id="copyAbsentBtn">複製未到名單</button>
         <button class="btn btn-outline" onclick="refreshData()">重新整理</button>
         <button class="btn btn-outline" onclick="lockCadreMode()">鎖定幹部模式</button>
       </div>
@@ -405,7 +402,10 @@
 
   <div class="panel cadre-only">
     <div class="stats">
-      <div class="stat-box stat-will" id="statWillBox" onclick="toggleWillOnlyFilter()"><div class="stat-num" id="cntWill">0</div><div class="stat-lbl">🙋 我會到（點我看名單）</div></div>
+      <div class="stat-box stat-will" id="statWillBox" onclick="toggleWillOnlyFilter()">
+        <div class="stat-num" id="cntWill">0</div>
+        <div class="stat-lbl">🙋 我會到（點看名單）</div>
+      </div>
       <div class="stat-box stat-present"><div class="stat-num" id="cntPresent">0</div><div class="stat-lbl">實體出席</div></div>
       <div class="stat-box stat-star"><div class="stat-num" id="cntStar">0</div><div class="stat-lbl">★ 線上黑星星</div></div>
       <div class="stat-box stat-leave"><div class="stat-num" id="cntLeave">0</div><div class="stat-lbl">請假</div></div>
@@ -587,6 +587,13 @@
     refreshData(state.currentEventId);
   }
 
+  function resetCadreFilters() {
+    willOnlyFilter = false;
+    document.getElementById('statWillBox')?.classList.remove('active-filter');
+    const absentEl = document.getElementById('absentOnly');
+    if (absentEl) absentEl.checked = false;
+  }
+
   function syncCadreBtnLabel() {
     const btn = document.getElementById('cadreToggleBtn');
     btn.textContent = isCadreMode ? '切回：班員家族查詢' : '🔒 幹部全班點名';
@@ -594,6 +601,7 @@
 
   function handleCadreButton() {
     if (isCadreMode) {
+      resetCadreFilters();
       isCadreMode = false;
       document.body.classList.remove('cadre-mode');
       syncCadreBtnLabel();
@@ -642,10 +650,32 @@
 
   function lockCadreMode() {
     sessionStorage.removeItem(CADRE_SESSION_KEY);
+    resetCadreFilters();
     isCadreMode = false;
     document.body.classList.remove('cadre-mode');
     syncCadreBtnLabel();
     showToast('已鎖定幹部模式');
+    renderList();
+  }
+
+  function toggleWillOnlyFilter() {
+    if (!isCadreMode) return;
+    willOnlyFilter = !willOnlyFilter;
+    document.getElementById('statWillBox')?.classList.toggle('active-filter', willOnlyFilter);
+    if (willOnlyFilter) {
+      document.getElementById('absentOnly').checked = false;
+      showToast('已篩選：「我會到」尚未報到名單（再點一次取消）');
+    } else {
+      showToast('已取消「我會到」篩選');
+    }
+    renderList();
+  }
+
+  function onAbsentOnlyChange() {
+    if (document.getElementById('absentOnly').checked && willOnlyFilter) {
+      willOnlyFilter = false;
+      document.getElementById('statWillBox')?.classList.remove('active-filter');
+    }
     renderList();
   }
 
@@ -762,6 +792,9 @@
       document.getElementById('cntLeave').textContent = leave;
       document.getElementById('cntOfficial').textContent = official;
       document.getElementById('cntAbsent').textContent = absent;
+
+      const copyBtn = document.getElementById('copyAbsentBtn');
+      if (copyBtn) copyBtn.textContent = willOnlyFilter ? '複製「我會到」名單' : '複製未到名單';
     }
 
     let list = [];
@@ -782,6 +815,7 @@
         if (fam && m.family !== fam) return false;
         if (q && !String(m.name || '').toLowerCase().includes(q)) return false;
         const rec = state.records[m.name];
+        if (willOnlyFilter && rec?.status !== '我會到') return false;
         if (absentOnly) {
           if (rec && rec.status) return false;
           if (!cls && !activeQuickClass && isUnassignedClass(m.className)) return false;
@@ -791,7 +825,10 @@
     }
 
     if (!list.length) {
-      box.innerHTML = `<div class="panel empty" style="grid-column:1/-1;">目前沒有符合的人員</div>`;
+      const emptyMsg = willOnlyFilter
+        ? '目前沒有狀態為「我會到」（尚未報到）的人員'
+        : '目前沒有符合的人員';
+      box.innerHTML = `<div class="panel empty" style="grid-column:1/-1;">${emptyMsg}</div>`;
       updateQuickCards();
       return;
     }
@@ -873,6 +910,19 @@
     const ev = state.events.find(e => e.id === state.currentEventId);
     const cls = document.getElementById('classSelect').value;
     const fam = document.getElementById('familySelect').value;
+
+    if (willOnlyFilter) {
+      const willList = state.members.filter(m => {
+        if (!matchClassFilter(m.className, cls)) return false;
+        if (fam && m.family !== fam) return false;
+        return state.records[m.name]?.status === '我會到';
+      }).map(m => `${m.name}（${m.className || '未分班'}）`);
+
+      const text = `【${ev ? ev.name : ''} 預計要來但未到／我會到】\n共 ${willList.length} 人：${willList.length ? willList.join('、') : '無'}`;
+      navigator.clipboard.writeText(text).then(() => showToast('已複製「我會到」名單'));
+      return;
+    }
+
     const absents = state.members.filter(m => {
       if (!matchClassFilter(m.className, cls)) return false;
       if (fam && m.family !== fam) return false;
